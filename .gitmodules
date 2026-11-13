@@ -6,4 +6,4 @@
 	url = https://github.com/alugowski/fast_matrix_market
 [submodule "deps/cuBool"]
 	path = deps/cuBool
-	url = https://github.com/mitya-y/cuBool
+	url = https://github.com/talubik/cuBool

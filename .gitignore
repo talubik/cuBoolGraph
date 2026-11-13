@@ -34,3 +34,6 @@
 build/*
 .cache/*
 .vscode/*
+
+# Local full-size RPQBench dataset
+rpqbench-mm/
