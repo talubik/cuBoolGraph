@@ -1,0 +1,4 @@
+1,<Article1> <journal> <1940>
+2,<Article1> <journal> <Article2>
+3,<Article1> (<journal>)* <Article1>
+4,<1940> ^<journal> <Article1>

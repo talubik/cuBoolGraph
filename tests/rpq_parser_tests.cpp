@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <set>
 #include <string>
 #include <vector>
@@ -62,6 +63,61 @@ TEST(RpqParser, CompilesKleeneStarAndPlus) {
     EXPECT_FALSE(accepts(plus, {}));
     EXPECT_TRUE(accepts(plus, {"a"}));
     EXPECT_TRUE(accepts(plus, {"a", "a"}));
+}
+
+TEST(RpqParser, CompilesOptionalPath) {
+    const auto optional = parse_rpqbench_query("1,?sub (<a>)? ?obj").automaton;
+
+    EXPECT_TRUE(accepts(optional, {}));
+    EXPECT_TRUE(accepts(optional, {"a"}));
+    EXPECT_FALSE(accepts(optional, {"a", "a"}));
+    EXPECT_FALSE(accepts(optional, {"b"}));
+}
+
+TEST(RpqParser, ComposesOptionalPathAndAlternation) {
+    const auto concatenated =
+            parse_rpqbench_query("1,?sub (<a>)?/<b> ?obj").automaton;
+    const auto alternation =
+            parse_rpqbench_query("1,?sub ((<a>|<b>))? ?obj").automaton;
+
+    EXPECT_TRUE(accepts(concatenated, {"b"}));
+    EXPECT_TRUE(accepts(concatenated, {"a", "b"}));
+    EXPECT_FALSE(accepts(concatenated, {"a"}));
+    EXPECT_FALSE(accepts(concatenated, {"a", "a", "b"}));
+
+    EXPECT_TRUE(accepts(alternation, {}));
+    EXPECT_TRUE(accepts(alternation, {"a"}));
+    EXPECT_TRUE(accepts(alternation, {"b"}));
+    EXPECT_FALSE(accepts(alternation, {"a", "b"}));
+}
+
+TEST(RpqParser, ParsesWikidataOptionalChain) {
+    const auto automaton = parse_rpqbench_query(
+            "3,<Q111> (((<P31>/(<P279>)?)/(<P279>)?)/(<P279>)?) ?x1")
+                                   .automaton;
+
+    EXPECT_TRUE(accepts(automaton, {"P31"}));
+    EXPECT_TRUE(accepts(automaton, {"P31", "P279", "P279", "P279"}));
+    EXPECT_FALSE(accepts(automaton, {}));
+    EXPECT_FALSE(accepts(automaton, {"P31", "P279", "P279", "P279", "P279"}));
+}
+
+TEST(RpqParser, PreservesInverseDirectionThroughEpsilonRemoval) {
+    const auto automaton =
+            parse_rpqbench_query("1,?sub (^<a>)/(<a>)? ?obj").automaton;
+
+    const bool has_inverse = std::any_of(
+            automaton.transitions.begin(), automaton.transitions.end(),
+            [](const RpqAutomatonTransition& transition) {
+                return transition.label == "a" && transition.inverted;
+            });
+    const bool has_forward = std::any_of(
+            automaton.transitions.begin(), automaton.transitions.end(),
+            [](const RpqAutomatonTransition& transition) {
+                return transition.label == "a" && !transition.inverted;
+            });
+    EXPECT_TRUE(has_inverse);
+    EXPECT_TRUE(has_forward);
 }
 
 TEST(RpqParser, RejectsMalformedInput) {

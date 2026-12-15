@@ -268,3 +268,43 @@ TEST(RPQSourceBatch, ReverseTraversalPreservesPairs) {
     cuBool_Matrix_Free(graph);
     EXPECT_EQ(cuBool_Finalize(), CUBOOL_STATUS_SUCCESS);
 }
+
+TEST(RPQSourceBatch, FollowsInverseTransitions) {
+    ASSERT_EQ(cuBool_Initialize(CUBOOL_HINT_CPU_BACKEND), CUBOOL_STATUS_SUCCESS);
+
+    cuBool_Matrix graph = nullptr;
+    cuBool_Matrix transposed = nullptr;
+    ASSERT_EQ(cuBool_Matrix_New(&graph, 3, 3), CUBOOL_STATUS_SUCCESS);
+    ASSERT_EQ(cuBool_Matrix_New(&transposed, 3, 3), CUBOOL_STATUS_SUCCESS);
+    const std::vector<cuBool_Index> rows{0, 2};
+    const std::vector<cuBool_Index> cols{1, 1};
+    ASSERT_EQ(cuBool_Matrix_Build(
+                      graph, rows.data(), cols.data(), rows.size(), CUBOOL_HINT_NO),
+              CUBOOL_STATUS_SUCCESS);
+    ASSERT_EQ(cuBool_Matrix_Transpose(transposed, graph, CUBOOL_HINT_NO),
+              CUBOOL_STATUS_SUCCESS);
+
+    const RpqExecutionPlan plan = build_rpq_execution_plan(
+            {{{0, 1, true}}}, 2);
+    auto answer = regular_path_query_source_batch_with_plan(
+            {graph}, {0, 1, 2}, plan, {0}, {transposed});
+
+    cuBool_Index count = 2;
+    std::vector<cuBool_Index> result_rows(count);
+    std::vector<cuBool_Index> result_cols(count);
+    ASSERT_EQ(cuBool_Matrix_ExtractPairs(
+                      answer[1], result_rows.data(), result_cols.data(), &count),
+              CUBOOL_STATUS_SUCCESS);
+    std::vector<std::pair<cuBool_Index, cuBool_Index>> actual;
+    for (cuBool_Index i = 0; i < count; ++i) {
+        actual.emplace_back(result_rows[i], result_cols[i]);
+    }
+    std::sort(actual.begin(), actual.end());
+    EXPECT_EQ(actual, (std::vector<std::pair<cuBool_Index, cuBool_Index>>{
+                              {1, 0}, {1, 2}}));
+
+    for (cuBool_Matrix matrix : answer) cuBool_Matrix_Free(matrix);
+    cuBool_Matrix_Free(transposed);
+    cuBool_Matrix_Free(graph);
+    EXPECT_EQ(cuBool_Finalize(), CUBOOL_STATUS_SUCCESS);
+}

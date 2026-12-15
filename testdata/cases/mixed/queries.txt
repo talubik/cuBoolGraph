@@ -1,0 +1,4 @@
+1,<Article70> <references>/<cite>/<creator> ?obj
+1,?sub <references>/<cite>/<creator> <Taliyah_Jafari>
+1,?sub (<coauthor>)*/<predecessor> ?obj
+1,<Article1> <journal> <1940>

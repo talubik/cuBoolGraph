@@ -22,7 +22,11 @@ cuBool_Matrix regular_path_query(
 
         const std::vector<bool>& inversed_labels = {}, bool all_labels_are_inversed = false);
 
-using RpqStateTransition = std::pair<cuBool_Index, cuBool_Index>;
+struct RpqStateTransition {
+    cuBool_Index from{};
+    cuBool_Index to{};
+    bool inverted{};
+};
 
 struct RpqTransitionGroup {
     cuBool_Index key{};
@@ -30,6 +34,8 @@ struct RpqTransitionGroup {
 };
 
 struct RpqLabelExecutionPlan {
+    cuBool_Index graph_label{};
+    bool inverted{};
     std::vector<RpqTransitionGroup> by_source;
     std::vector<RpqTransitionGroup> by_destination;
 };

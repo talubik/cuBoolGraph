@@ -19,6 +19,7 @@ struct RpqAutomatonTransition {
     uint32_t    from{};
     uint32_t    to{};
     std::string label;
+    bool        inverted{};
 };
 
 // Epsilon-free NFA. A transition (u, label, v) becomes an entry (u, v)
@@ -38,6 +39,19 @@ struct RpqQuery {
     RpqAutomaton automaton;
 };
 
-// Parses one RPQBench query, including '/', '|', parentheses, '*' and '+'.
+// Parses one RPQBench query, including '/', '|', parentheses, '*', '+', '?'
+// and inverse labels written as '^<label>'.
 // Vertex and label names are returned without angle brackets.
 RpqQuery parse_rpqbench_query(std::string_view line);
+
+struct RpqAutomatonOptimization {
+    RpqAutomaton automaton;
+    bool fallback{};
+    std::string reason;
+};
+
+// Reverse word order; graph orientation is handled by the execution plan.
+RpqAutomaton reverse_rpq_automaton(const RpqAutomaton& automaton);
+RpqAutomatonOptimization minimize_rpq_automaton(
+        const RpqAutomaton& automaton, uint32_t max_states = 4096,
+        uint32_t max_transitions = 65536);

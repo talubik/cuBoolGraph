@@ -12,6 +12,7 @@ target_compile_definitions(${TESTS_TARGET} PUBLIC
 # tests files
 target_sources(${TESTS_TARGET} PUBLIC "rpq_tests.cpp")
 target_sources(${TESTS_TARGET} PUBLIC "rpq_parser_tests.cpp")
+target_sources(${TESTS_TARGET} PUBLIC "rpq_automaton_tests.cpp")
 target_sources(${TESTS_TARGET} PUBLIC "vector_operations_tests.cpp")
 target_sources(${TESTS_TARGET} PUBLIC "batch_rpq_tests.cpp")
 target_sources(${TESTS_TARGET} PUBLIC "spgemm_regression_tests.cpp")

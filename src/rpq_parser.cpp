@@ -35,6 +35,7 @@ struct Edge {
     uint32_t    from{};
     uint32_t    to{};
     std::string label; // Empty label means epsilon.
+    bool        inverted{};
 };
 
 struct Fragment {
@@ -123,6 +124,13 @@ private:
                 m_edges.push_back({value.final, value.start, {}});
                 m_edges.push_back({value.final, final, {}});
                 value = {start, final};
+            } else if (consume('?')) {
+                const uint32_t start = new_state();
+                const uint32_t final = new_state();
+                m_edges.push_back({start, value.start, {}});
+                m_edges.push_back({start, final, {}});
+                m_edges.push_back({value.final, final, {}});
+                value = {start, final};
             } else {
                 break;
             }
@@ -140,6 +148,7 @@ private:
             return value;
         }
 
+        const bool inverted = consume('^');
         skip_spaces();
         if (m_position >= m_input.size() || m_input[m_position] != '<') {
             fail("expected label or '('");
@@ -156,7 +165,7 @@ private:
         m_position = closing + 1;
         const uint32_t start = new_state();
         const uint32_t final = new_state();
-        m_edges.push_back({start, final, std::move(label)});
+        m_edges.push_back({start, final, std::move(label), inverted});
         return {start, final};
     }
 
@@ -186,7 +195,7 @@ private:
             }
         }
 
-        std::set<std::tuple<uint32_t, uint32_t, std::string>> transitions;
+        std::set<std::tuple<uint32_t, uint32_t, std::string, bool>> transitions;
         for (uint32_t from = 0; from < m_states_count; ++from) {
             for (uint32_t epsilon_state : closure[from]) {
                 for (const Edge& edge : m_edges) {
@@ -194,7 +203,7 @@ private:
                         continue;
                     }
                     for (uint32_t to : closure[edge.to]) {
-                        transitions.emplace(from, to, edge.label);
+                        transitions.emplace(from, to, edge.label, edge.inverted);
                     }
                 }
             }
@@ -209,8 +218,8 @@ private:
             }
         }
         result.transitions.reserve(transitions.size());
-        for (const auto& [from, to, label] : transitions) {
-            result.transitions.push_back({from, to, label});
+        for (const auto& [from, to, label, inverted] : transitions) {
+            result.transitions.push_back({from, to, label, inverted});
         }
         return result;
     }

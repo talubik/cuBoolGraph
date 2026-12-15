@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <iostream>
 #include <nvToolsExt.h>
-#include <print>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -271,37 +270,51 @@ RpqExecutionPlan build_rpq_execution_plan(
     RpqExecutionPlan plan{
             .automaton_states = automaton_states,
             .reversed = reversed,
-            .labels = std::vector<RpqLabelExecutionPlan>(transitions_by_label.size())};
+            .labels = {}};
 
-    for (size_t label = 0; label < transitions_by_label.size(); ++label) {
-        std::vector<std::vector<cuBool_Index>> destinations(automaton_states);
-        std::vector<std::vector<cuBool_Index>> sources(automaton_states);
-        for (const auto& [from_original, to_original] : transitions_by_label[label]) {
-            const cuBool_Index from = reversed ? to_original : from_original;
-            const cuBool_Index to = reversed ? from_original : to_original;
-            if (from >= automaton_states || to >= automaton_states) {
-                throw std::out_of_range("RPQ automaton transition is out of range");
+    auto make_groups = [](std::vector<std::vector<cuBool_Index>>& grouped) {
+        std::vector<RpqTransitionGroup> result;
+        for (cuBool_Index key = 0; key < grouped.size(); ++key) {
+            auto& states = grouped[key];
+            if (states.empty()) {
+                continue;
             }
-            destinations[from].push_back(to);
-            sources[to].push_back(from);
+            std::sort(states.begin(), states.end());
+            states.erase(std::unique(states.begin(), states.end()), states.end());
+            result.push_back({key, std::move(states)});
         }
+        return result;
+    };
 
-        auto make_groups = [](std::vector<std::vector<cuBool_Index>>& grouped) {
-            std::vector<RpqTransitionGroup> result;
-            for (cuBool_Index key = 0; key < grouped.size(); ++key) {
-                auto& states = grouped[key];
-                if (states.empty()) {
+    for (size_t graph_label = 0; graph_label < transitions_by_label.size(); ++graph_label) {
+        for (bool inverted : {false, true}) {
+            std::vector<std::vector<cuBool_Index>> destinations(automaton_states);
+            std::vector<std::vector<cuBool_Index>> sources(automaton_states);
+            bool has_transitions = false;
+            for (const RpqStateTransition& transition :
+                 transitions_by_label[graph_label]) {
+                if (transition.inverted != inverted) {
                     continue;
                 }
-                std::sort(states.begin(), states.end());
-                states.erase(std::unique(states.begin(), states.end()), states.end());
-                result.push_back({key, std::move(states)});
+                has_transitions = true;
+                const cuBool_Index from = reversed ? transition.to : transition.from;
+                const cuBool_Index to = reversed ? transition.from : transition.to;
+                if (from >= automaton_states || to >= automaton_states) {
+                    throw std::out_of_range("RPQ automaton transition is out of range");
+                }
+                destinations[from].push_back(to);
+                sources[to].push_back(from);
             }
-            return result;
-        };
+            if (!has_transitions) {
+                continue;
+            }
 
-        plan.labels[label].by_source = make_groups(destinations);
-        plan.labels[label].by_destination = make_groups(sources);
+            plan.labels.push_back({
+                    .graph_label = static_cast<cuBool_Index>(graph_label),
+                    .inverted = inverted,
+                    .by_source = make_groups(destinations),
+                    .by_destination = make_groups(sources)});
+        }
     }
     return plan;
 }
@@ -317,19 +330,24 @@ std::vector<cuBool_Vector> regular_path_query_state_vectors_with_plan(
     const cuBool_Index automaton_states = plan.automaton_states;
 
     cuBool_Index graph_nodes_number = 0;
-    for (cuBool_Matrix matrix : graph) {
-        if (matrix != nullptr) {
-            check_status(cuBool_Matrix_Nrows(matrix, &graph_nodes_number),
-                         "graph nrows");
+    for (const auto& matrices : {&graph, &graph_transposed}) {
+        for (cuBool_Matrix matrix : *matrices) {
+            if (matrix != nullptr) {
+                check_status(cuBool_Matrix_Nrows(matrix, &graph_nodes_number),
+                             "graph nrows");
+                break;
+            }
+        }
+        if (graph_nodes_number != 0) {
             break;
         }
+    }
+    if (graph_nodes_number == 0) {
+        throw std::invalid_argument("RPQ graph must contain a matrix");
     }
 
     std::vector<bool> inversed_labels = inversed_labels_input;
     inversed_labels.resize(graph.size());
-    for (size_t i = 0; i < inversed_labels.size(); ++i) {
-        inversed_labels[i] = inversed_labels[i] != plan.reversed;
-    }
 
     std::vector<cuBool_Vector> reachable(automaton_states, nullptr);
     std::vector<cuBool_Vector> frontier(automaton_states, nullptr);
@@ -383,7 +401,6 @@ std::vector<cuBool_Vector> regular_path_query_state_vectors_with_plan(
 
     cuBool_Index active = start_states.empty() || source_vertices.empty() ? 0 : 1;
     uint32_t iteration = 0;
-    const size_t label_count = std::min(graph.size(), plan.labels.size());
     while (active > 0) {
         const NvtxRange iteration_range("rpq_vectors/iteration/" + std::to_string(iteration));
         frontier.swap(next_frontier);
@@ -394,15 +411,24 @@ std::vector<cuBool_Vector> regular_path_query_state_vectors_with_plan(
             check_status(status, "clear next frontier vector");
         }
 
-        for (size_t label = 0; label < label_count; ++label) {
-            const RpqLabelExecutionPlan& label_plan = plan.labels[label];
-            if (graph[label] == nullptr || label_plan.by_source.empty()) {
+        for (const RpqLabelExecutionPlan& label_plan : plan.labels) {
+            const size_t graph_label = label_plan.graph_label;
+            if (graph_label >= graph.size()) {
+                throw std::out_of_range("RPQ graph label is out of range");
+            }
+            if (label_plan.by_source.empty()) {
                 continue;
             }
-            const NvtxRange label_range("rpq_vectors/label/" + std::to_string(label));
-            cuBool_Matrix graph_matrix = inversed_labels[label]
-                    ? graph_transposed[label]
-                    : graph[label];
+            const NvtxRange label_range(
+                    "rpq_vectors/label/" + std::to_string(graph_label));
+            const bool use_transpose = inversed_labels[graph_label] !=
+                    label_plan.inverted != plan.reversed;
+            cuBool_Matrix graph_matrix = use_transpose
+                    ? graph_transposed.at(graph_label)
+                    : graph[graph_label];
+            if (graph_matrix == nullptr) {
+                continue;
+            }
             std::fill(destination_active.begin(), destination_active.end(), false);
             active_destinations.clear();
 
@@ -567,9 +593,14 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
     }
 
     cuBool_Index graph_size = 0;
-    for (cuBool_Matrix matrix : graph) {
-        if (matrix != nullptr) {
-            check_status(cuBool_Matrix_Nrows(matrix, &graph_size), "graph nrows");
+    for (const auto& matrices : {&graph, &graph_transposed}) {
+        for (cuBool_Matrix matrix : *matrices) {
+            if (matrix != nullptr) {
+                check_status(cuBool_Matrix_Nrows(matrix, &graph_size), "graph nrows");
+                break;
+            }
+        }
+        if (graph_size != 0) {
             break;
         }
     }
@@ -632,9 +663,6 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
 
     std::vector<bool> inverted = inversed_labels_input;
     inverted.resize(graph.size(), false);
-    for (size_t label = 0; label < inverted.size(); ++label) {
-        inverted[label] = inverted[label] != plan.reversed;
-    }
 
     std::vector<bool> frontier_active(states_count, false);
     std::vector<bool> next_active(states_count, false);
@@ -645,11 +673,10 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
     }
 
     uint64_t active = start_states.empty() ? 0 : batch_size;
-    const size_t label_count = std::min(graph.size(), plan.labels.size());
-    std::vector<bool> coalesce_label(label_count, false);
-    for (size_t label = 0; label < label_count; ++label) {
-        const auto& label_plan = plan.labels[label];
-        coalesce_label[label] = std::all_of(
+    std::vector<bool> coalesce_label(plan.labels.size(), false);
+    for (size_t plan_index = 0; plan_index < plan.labels.size(); ++plan_index) {
+        const auto& label_plan = plan.labels[plan_index];
+        coalesce_label[plan_index] = std::all_of(
                 label_plan.by_source.begin(), label_plan.by_source.end(),
                 [](const RpqTransitionGroup& group) {
                     return group.states.size() == 1;
@@ -687,14 +714,21 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
             profile->clear_ms += profile_ms(clear_start);
         }
 
-        for (size_t label = 0; label < label_count; ++label) {
-            if (graph[label] == nullptr) {
+        for (size_t plan_index = 0; plan_index < plan.labels.size(); ++plan_index) {
+            const RpqLabelExecutionPlan& label_plan = plan.labels[plan_index];
+            const size_t graph_label = label_plan.graph_label;
+            if (graph_label >= graph.size()) {
+                throw std::out_of_range("RPQ graph label is out of range");
+            }
+            const bool use_transpose = inverted[graph_label] !=
+                    label_plan.inverted != plan.reversed;
+            const cuBool_Matrix graph_matrix = use_transpose
+                    ? graph_transposed.at(graph_label)
+                    : graph[graph_label];
+            if (graph_matrix == nullptr) {
                 continue;
             }
             const auto label_start = ProfileClock::now();
-            const cuBool_Matrix graph_matrix = inverted[label]
-                    ? graph_transposed[label]
-                    : graph[label];
             auto multiply_and_scatter = [&](cuBool_Matrix left,
                                             const std::vector<cuBool_Index>& destinations) {
                 const auto mxm_start = ProfileClock::now();
@@ -704,9 +738,9 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
                 check_status(status, "batch graph MxM");
                 if (profile != nullptr) {
                     profile_sync();
-                    profile->label_mxm_ms[label] += profile_ms(mxm_start);
+                    profile->label_mxm_ms[graph_label] += profile_ms(mxm_start);
                     ++profile->mxm_calls;
-                    ++profile->label_mxm_calls[label];
+                    ++profile->label_mxm_calls[graph_label];
                 }
                 const auto scatter_start = ProfileClock::now();
                 for (cuBool_Index destination : destinations) {
@@ -716,21 +750,21 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
                     std::swap(scratch, next_frontier[destination]);
                     if (profile != nullptr) {
                         ++profile->scatter_calls;
-                        ++profile->label_scatter_calls[label];
+                        ++profile->label_scatter_calls[graph_label];
                     }
                 }
                 if (profile != nullptr) {
                     profile_sync();
-                    profile->label_scatter_ms[label] += profile_ms(scatter_start);
+                    profile->label_scatter_ms[graph_label] += profile_ms(scatter_start);
                 }
             };
 
-            if (coalesce_label[label]) {
+            if (coalesce_label[plan_index]) {
                 // (F1 | F2) * G = (F1 * G) | (F2 * G) over the Boolean semiring.
                 // All source groups have one destination, so no product is
                 // recomputed for another automaton state.
                 for (const RpqTransitionGroup& group :
-                     plan.labels[label].by_destination) {
+                     label_plan.by_destination) {
                     cuBool_Matrix merged = nullptr;
                     for (cuBool_Index source : group.states) {
                         if (!frontier_active[source]) {
@@ -756,7 +790,7 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
                         merged = target;
                         if (profile != nullptr) {
                             ++profile->source_union_calls;
-                            ++profile->label_source_union_calls[label];
+                            ++profile->label_source_union_calls[graph_label];
                         }
                     }
                     if (merged != nullptr) {
@@ -765,7 +799,7 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
                 }
             } else {
                 for (const RpqTransitionGroup& group :
-                     plan.labels[label].by_source) {
+                     label_plan.by_source) {
                     if (frontier_active[group.key]) {
                         multiply_and_scatter(frontier[group.key], group.states);
                     }
@@ -773,7 +807,7 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
             }
             if (profile != nullptr) {
                 profile_sync();
-                profile->label_ms[label] += profile_ms(label_start);
+                profile->label_ms[graph_label] += profile_ms(label_start);
             }
         }
 

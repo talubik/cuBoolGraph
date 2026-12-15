@@ -66,7 +66,7 @@ TEST(CuBoolSpGEMM, SingleRowFastPathPreservesExactPairs) {
     ASSERT_EQ(cuBool_MxM(product, left, right, CUBOOL_HINT_NO), CUBOOL_STATUS_SUCCESS);
     cuBool_Index count = 0;
     ASSERT_EQ(cuBool_Matrix_Nvals(product, &count), CUBOOL_STATUS_SUCCESS);
-    ASSERT_EQ(count, 15);
+    EXPECT_EQ(count, 15);
     std::vector<cuBool_Index> rows(count), cols(count);
     ASSERT_EQ(cuBool_Matrix_ExtractPairs(product, rows.data(), cols.data(), &count),
               CUBOOL_STATUS_SUCCESS);

@@ -40,9 +40,9 @@ cases on the CPU.
 
 ## RPQBench runner
 
-The benchmark runner parses the RPQBench query syntax (`/`, `|`, `*`, `+` and
-parentheses), builds an epsilon-free NFA and checks result cardinalities when an
-`expected.txt` file is supplied.
+The benchmark runner parses the RPQBench query syntax (`/`, `|`, `*`, `+`, `?`,
+inverse labels such as `^<P31>`, and parentheses), builds an epsilon-free NFA
+and checks result cardinalities when an `expected.txt` file is supplied.
 
 Build it together with the tests:
 
@@ -79,12 +79,42 @@ fixed point with `VxM`, vector union, and an inverted vector mask. The default
 By default, `median_ms` measures the compute phase and excludes final answer
 counting. Use `--download-output yes` to include final-state projection,
 answer counting and GPU-to-CPU transfer, although the extracted pairs are
-currently discarded. The `total_setup_ms` field on stderr separately includes
-file reading, graph construction and GPU upload, transposition, and backend
-initialization. The graph is loaded once per benchmark process, not once per
-query.
+currently discarded. Graph labels are loaded separately for each query and
+remain outside `median_ms`. A `query_graph` stderr row reports its label count,
+the retained forward/transposed orientations, and their load times. This keeps
+the peak graph footprint bounded by one query; repeated labels are not cached
+yet. If a fixed source or target is absent from `vertices.txt`, the query has
+an empty relation: the runner emits `actual=0`, logs a warning, and skips graph
+matrix loading instead of aborting the remaining workload.
+Labels absent from `edges.txt` denote empty relations. Their NFA transitions
+are omitted while alternatives and empty-word acceptance are preserved. For
+example, a missing label under `*` still yields identity pairs. When no known
+label remains, the runner computes this result without uploading adjacency
+matrices; an all-pairs identity count reads only a matrix header for the graph
+domain size. Missing matrix files for labels present in `edges.txt` remain
+errors, since they indicate incomplete graph data.
 
 The `matrix` and `vectors` engines benchmark `con-any` and `any-con`.
+`con-con` uses the vector engine and tests membership of the fixed target.
+`--engine auto` dispatches all four endpoint kinds to vectors, reversed
+vectors, batches, or the fixed-pair path as appropriate.
+Use `--automaton min-dfa` with `vectors`, `batches`, or `auto` to determinize
+and minimize the epsilon-free NFA. The default `--automaton nfa` retains the
+original formulation for A/B comparisons. Forward and reversed NFAs are
+optimized independently; inverse labels remain separate alphabet symbols.
+The limits `--dfa-max-states` (4096) and `--dfa-max-transitions` (65536), plus
+internal table/storage/work bounds, cause an explicit per-direction fallback
+to the input NFA if exceeded. Transformation time is logged as
+`automaton_setup ... ms=...` and is outside both compute/query median timers;
+execution-plan construction still follows the selected timing scope.
+CSV `states`/`transitions` continue to describe the parsed input NFA; stderr
+`automaton` lines report the actual forward/reverse automata and fallbacks.
+Run the optimized small-data smoke with:
+
+```bash
+bash scripts/check_benchmark.sh ./build/benchmark/rpq_bench gpu min-dfa
+```
+
 For `any-any`, use `--engine batches`: it keeps one sparse matrix per
 automaton state, with batch roots as rows and current vertices as columns.
 When several automaton states feed the same destination on one label, the
@@ -101,7 +131,7 @@ includes plan construction, direction/source selection, all batches, union of
 accepting states, `Nvals`, synchronization and answer cleanup. `setup_ms` is a
 diagnostic subset of `median_ms` in this mode. Graph loading and transfer
 remain outside the timer. The default `--time-scope compute` preserves older
-compute-only measurements. `con-con` remains unsupported.
+compute-only measurements.
 
 ```bash
 ./build/benchmark/rpq_bench \

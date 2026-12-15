@@ -5,7 +5,6 @@
 #include <fstream>
 #include <iostream>
 #include <numeric>
-#include <print>
 #include <set>
 #include <string_view>
 
@@ -190,6 +189,7 @@ TEST(RPQ, Tests) {
     };
 
     for (const auto& config : configs) {
+        SCOPED_TRACE(config.expexted);
         EXPECT_TRUE(test_on_config(config));
     }
 }

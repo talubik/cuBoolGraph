@@ -267,9 +267,210 @@ section; the failure and missing GPU coverage have since been addressed.
 - Consider adding CTest registration separately if a CTest workflow is needed;
   the current CMake setup only builds the GoogleTest executable.
 
+## Selective benchmark graph loading (2026-11-30)
+
+- The initial implementation loaded only the union of graph labels referenced
+  by the selected workload. It retained the original `edges.txt` IDs, so no
+  dataset rewriting or label renumbering was required.
+- `scripts/check_benchmark.sh` includes a regression graph with the full label
+  mapping but only the single matrix needed by its query. A successful smoke
+  check proves that unavailable, unused matrix files are not opened.
+- `make check BACKEND=cpu JOBS=4` passed: all 10 CPU-applicable GoogleTest
+  cases passed, six CUDA-only cases were explicitly skipped, and all 82 small
+  benchmark executions returned `correct=yes`. The selective-load regression
+  reported `loaded_labels=1/9` despite the other eight matrix files being
+  absent.
+
+## Per-query, orientation-aware graph loading (2026-11-30)
+
+- The workload-wide union above was still unsuitable for the 660-query
+  Wikidata file because it referenced all 82 labels. `rpq_bench` now loads and
+  releases graph matrices inside each query iteration. Peak resident graph
+  data is bounded by the labels of one query; repeated labels are deliberately
+  reloaded until a later bounded cache is implemented.
+- Vector and fixed-direction batch plans retain only the orientations they
+  actually use. A forward transition needs `A`, an inverse transition needs
+  `A^T`, and whole-query reversal swaps that choice. Direction-auto batches
+  retain the union needed to evaluate both candidates. The legacy matrix
+  engine still receives both arrays.
+- Stderr now emits `graph_loading=per-query` once and a `query_graph` row with
+  label/orientation counts plus load and transpose milliseconds for every
+  executed query. These times remain outside `median_ms` and `p95_ms`.
+- The smoke harness additionally runs two queries using different labels and
+  requires two independent `labels=1` loads. The complete CPU smoke passed
+  with all 90 result rows reporting `correct=yes`; 16 CPU-applicable
+  GoogleTest cases passed and six CUDA-only cases were explicitly skipped.
+- Fixed endpoints absent from `vertices.txt` now produce an empty answer row
+  (`actual=0`) instead of aborting the whole workload. This is correct because
+  a constant outside the graph domain cannot participate in an answer pair,
+  including when the regular expression accepts the empty word. The runner
+  logs the missing constant and avoids loading matrices for that query.
+  Smoke cases cover `con-any`, `any-con`, and `con-con`; the harness also
+  rejects any `query_graph` load for these rows.
+- First bounded-memory Wikidata run on the RTX 3090 (start with one row by
+  appending `--query 1`, then remove it for the complete workload):
+
+  ```bash
+  build/benchmark/rpq_bench --graph /mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Datasets/Wikidata/wikidata-mm --queries /mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Datasets/Wikidata/wikidata-sparql-queries.txt --backend gpu --engine auto --batch-size 128 --time-scope compute --download-output no --warmup 0 --repeat 1
+  ```
+
+## Full Wikidata query-set implementation plan
+
+The target workload is `wikidata-sparql-queries.txt`: 660 queries consisting
+of 107 `con-any`, 479 `any-con`, 68 `any-any` and 6 `con-con` cases. Complete
+the following functional work in order before deciding how to load/cache the
+82 graph labels used by the whole workload.
+
+1. **Optional path operator `R?` — complete (2026-11-30).** The repetition
+   parser now builds an epsilon bypass around `R`, which the existing
+   epsilon-removal pass compiles into the epsilon-free NFA. Tests cover the
+   empty word, one versus two occurrences, composition, alternation and a
+   Wikidata-style chain of optional `P279` transitions. This unblocks the 18
+   workload queries containing a postfix `?`.
+2. **Inverse labels `^<P...>` — complete (2026-11-30).** Direction is stored
+   on each NFA transition and retained by epsilon removal and execution-plan
+   construction. Execution selects the graph matrix or its transpose using
+   the transition direction together with whole-query reversal. Exact-result
+   vector and batch tests cover inverse traversal, reversed endpoints and the
+   same graph label used in both directions. The legacy matrix engine rejects
+   inverse labels explicitly instead of silently computing the wrong answer.
+3. **`con-con` execution — complete (2026-11-30).** Fixed pairs use the
+   fixed-source vector formulation and inspect the fixed target in each
+   accepting-state result. Cardinality is therefore zero or one without
+   materializing unrelated pairs. The smoke workload covers reachable,
+   unreachable, empty-path and inverse-path cases.
+4. **Per-query automatic engine dispatch — complete (2026-11-30).** The new
+   `--engine auto` selects vectors for `con-any`, reversed vectors for
+   `any-con`, batches for `any-any`, and the fixed-pair vector path for
+   `con-con`. Mixed runs consistently use compute-scope timing. A four-kind
+   smoke workload verifies that no endpoint kind is silently omitted, while
+   explicit engines remain available for A/B measurements.
+
+All 660 workload rows now parse successfully. Complete-workload correctness and
+GPU performance still require the Wikidata graph. Per-query loading is the
+first bounded-memory implementation; its repeated I/O and graph construction
+must be measured on the RTX 3090 before choosing between workload grouping and
+a bounded GPU matrix cache.
+
+Stages 1--4 verification command: `make check BACKEND=cpu JOBS=4`. The final
+equivalent split run executed 22 GoogleTest cases: 16 passed and six CUDA-only
+cases were explicitly skipped because cuBool selected its CPU backend. The
+benchmark smoke executed 93 rows, including `con-con`, mixed `auto` dispatch,
+missing fixed endpoints and selective label loading; all 93 returned
+`correct=yes`. `git diff --check`
+also passed. No GPU correctness or performance claim is made from this run.
+
+## RTX 3090 correctness investigation (2026-12-05)
+
+- Remote `synccheck` reports zero errors while the mixed-row test still
+  returns 13 instead of 15 pairs, specifically missing `(2,6)` and `(2,7)`.
+  A candidate fix replaces `__activemask()` after divergent traversal in
+  `count_nz_pwarp_row` with the fixed mask for the row's complete pwarp group
+  and specifies the shuffle width explicitly. This addresses incomplete
+  reduction membership; the RTX 3090 result must still be verified. Local
+  `make check BACKEND=gpu JOBS=4` after the change passed 22/22 GoogleTests
+  without skips and 93/93 benchmark cardinalities on the GTX 1660-class GPU.
+  Log: `/tmp/cuboolgraph-pwarp-fix-check.log`.
+- The user confirmed that the patched mixed-row exact-pair test, legacy RPQ
+  tests, and subsequent full small GPU check also pass on the remote RTX 3090.
+- The remote CUDA mixed-row SpGEMM regression returns 13 pairs instead of 15.
+  The all-single-row and no-single-row regressions pass independently; all
+  18 vector con-any smoke cardinalities also match. Legacy RPQ.Tests still
+  fails two configurations with the single-row optimization disabled, so the
+  root cause is not yet isolated to fast-path assembly.
+- A clean local Release rebuild (`cmake --build build --clean-first --parallel
+  4`) followed by `make check BACKEND=gpu JOBS=4` outside the sandbox passed
+  all 22 GoogleTests with no skips and all 93 benchmark rows with
+  `correct=yes`. Log: `/tmp/cuboolgraph-clean-gpu-check.log`. Build environment:
+  CUDA 12.4.131, C++ compiler GCC 15.2.0, NVCC host compiler GCC 13.4.0.
+- The mixed-row test now uses a nonfatal cardinality expectation to continue
+  to exact-pair comparison and normal cleanup. Legacy RPQ assertions include
+  the expected-file path to identify failing configurations. The modified
+  tests compile locally; remote CUDA reruns are still required.
+- Local GPU access was hidden by the tool sandbox: `/dev/nvidia*` was absent
+  and cuBool selected CPU fallback inside it. Outside the sandbox,
+  `nvidia-smi` sees the GTX 1660-class 6 GiB GPU, driver 595.99.02. Running
+  `./build/tests/cuboolgraph_tests --gtest_brief=1` with elevated tool access
+  passed all 22 tests with no skips, including legacy RPQ and mixed-row
+  exact-pair SpGEMM. The RTX 3090 failure is not reproduced on this local GPU;
+  its cause remains unresolved.
+
+## Missing graph alphabet labels (2026-12-05)
+
+- The remote full Wikidata run stopped on `P273`, which is absent from its
+  `edges.txt`. Unknown graph labels now denote empty relations: both automaton
+  builders omit their transitions instead of aborting. The runner warns once
+  per missing label per query. Missing files for known labels still fail.
+- Empty-word acceptance and other branches are preserved. If all transitions
+  use missing labels, the answer is either empty or the appropriate identity
+  relation. No adjacency matrix is uploaded; any-any identity counts use the
+  domain size from a Matrix Market header (or an earlier query's graph size).
+- Added 13 smoke cases covering all-missing and mixed-label any-any, fixed endpoints,
+  alternation, concatenation, inverse labels, `*`, `+`, and `?`.
+- Verification: `make check BACKEND=gpu JOBS=4` passed 22/22 GoogleTests
+  without skips and 106/106 benchmark cardinalities on the local GPU.
+  `make check BACKEND=cpu JOBS=4` also passed (16 tests, six CUDA-only skips,
+  106 correct benchmark rows). Logs: `/tmp/cuboolgraph-missing-label-gpu.log`
+  and `/tmp/cuboolgraph-missing-label-cpu.log`. Remote full Wikidata results
+  remain unverified.
+
+## Optional minimized DFA execution (2026-12-07)
+
+- Added `src/rpq_automaton.cpp`: reachable subset construction for the
+  epsilon-free NFA followed by partition refinement with an implicit sink.
+  The sink-equivalent class is removed; empty and epsilon languages are
+  handled explicitly. Symbols include both label and inverse direction.
+- `--automaton min-dfa` is opt-in for vectors/batches/auto; `nfa` remains the
+  default. Reverse execution compiles the reversed NFA independently, then
+  sets graph orientation once in the execution plan. Prepared batches carry
+  their own compiled start/final states, including when direction is auto.
+- State/transition limits (4096/65536, CLI configurable) and internal storage
+  and work bounds fall back to the original oriented NFA with a reason in
+  stderr. Automaton transformation time is reported separately and excluded
+  from query/compute medians; CSV state/transition counts retain input NFA
+  sizes, while stderr reports actual compiled sizes.
+- The language of query 201 (`P31/P31/P31+`) minimizes from 8 states and
+  20 transitions to 4 states and 4 transitions in both directions. No
+  Wikidata speedup has been measured yet. Repeated endpoint-variable names
+  retain the runner's existing independent-endpoint behavior.
+- Verification: 26/26 GoogleTests passed on the local CUDA GPU with no skips,
+  including exact-pair comparisons against an independent CPU product-graph
+  oracle for NFA/min-DFA in both directions. The original smoke passed all
+  106 rows; the min-dfa smoke passed all 70 applicable rows on CPU and GPU.
+  A forced one-state limit preserved the four mixed-workload answers and
+  reported fallback for both directions. Logs are in
+  `/tmp/cuboolgraph-min-dfa-gpu.log`, `/tmp/cuboolgraph-min-dfa-smoke-gpu.log`,
+  and `/tmp/cuboolgraph-dfa-fallback.log`.
+- Remote A/B command (same query, batch size and compute timer as the
+  previous 1182.988 s NFA run; one repetition, no warmup/profiling):
+
+  ```bash
+  ./build/benchmark/rpq_bench --graph /mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Datasets/Wikidata/wikidata-mm --queries ./wikidata-sparql-queries.txt --query 201 --backend gpu --engine batches --automaton min-dfa --batch-size 512 --batch-direction reverse --time-scope compute --download-output no --warmup 0 --repeat 1
+  ```
+
 ## Measurement checklist
 
 Record graph, query line, backend, engine, batch direction/size, timer scope,
 warmup/repetitions, GPU/driver, answer cardinality, and whether profiling or
 output download was enabled. Keep raw logs outside the repository or in an
 explicitly ignored artifact directory.
+
+## Supervisor report and Wikidata result review (2026-12-15)
+
+- Prepared a consolidated Russian report covering the original matrix
+  formulation, vector and batch engines, sparse CUDA/memory changes,
+  correctness fixes, minimized DFA, measurements and remaining work:
+  [Optimization report](docs/rpq-optimization-report-2026-12-15.md).
+  The complete report is stored locally in Markdown after the Page link
+  proved inaccessible to the user.
+- Recomputed the supplied `wikidata-full-dfa-repeat3.csv`: all 660 query
+  rows are present; every `actual` matches `wikidata-full-dfa.csv`. The sum
+  of per-query medians is 13,551.919574 s, not whole-process runtime.
+  Query 208 accounts for 70.19% of that sum. Expected-result fields are
+  empty, so this is not an independent full-workload correctness check.
+- Documented two pending issues without changing implementation: repeated
+  endpoint-variable names are treated as independent endpoints (11 workload
+  rows), and `floor(p * (n - 1))` makes three-run p95 equal the median.
+- No algorithm changes, new GPU tests, or new performance measurements were
+  performed while preparing the report. Historical test/benchmark results
+  are labelled as such; existing unrelated worktree changes were preserved.

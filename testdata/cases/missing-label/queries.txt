@@ -1,0 +1,13 @@
+1,?sub (<MissingLabel>)* ?obj
+2,?sub <MissingLabel> ?obj
+3,<Article1> <MissingLabel> ?obj
+4,?sub (<MissingLabel>)* <Article1>
+5,<Article1> (<MissingLabel>)* <Article1>
+6,<Article1> (<MissingLabel>)* <Article2>
+7,<Article1> (<MissingLabel>|<journal>) <1940>
+8,<Article1> (<MissingLabel>/<journal>) <1940>
+9,<Article1> (<MissingLabel>)? <Article1>
+10,<1940> (^<MissingLabel>|^<journal>) <Article1>
+11,<Article1> (<MissingLabel>)?/<journal> <1940>
+12,<Article1> (<MissingLabel>)+ <Article1>
+13,?sub (<coauthor>)*/(<MissingLabel>|<predecessor>) ?obj
