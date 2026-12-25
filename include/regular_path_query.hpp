@@ -99,6 +99,17 @@ std::vector<cuBool_Matrix> regular_path_query_source_batch_with_plan(
         const std::vector<bool>& inversed_labels = {},
         RpqBatchProfile* profile = nullptr);
 
+// Union accepting states into a batch x graph matrix. If same_vertex is set,
+// retain only (row i, column source_vertices[i]), NOT the local matrix diagonal.
+// Apply only to final answers, never to traversal frontiers. Valid for either
+// traversal orientation; source=target is symmetric. Caller owns the result.
+cuBool_Matrix project_rpq_source_batch_answers(
+        const std::vector<cuBool_Matrix>& answer,
+        const std::vector<cuBool_Index>& source_vertices,
+        cuBool_Index graph_size,
+        const std::vector<cuBool_Index>& final_states,
+        bool same_vertex = false);
+
 
 // State-partitioned formulation: one sparse graph-vertex vector per automaton state.
 // The caller owns every vector in the returned array and must free it with

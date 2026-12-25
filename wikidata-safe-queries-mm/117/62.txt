@@ -1,0 +1,9 @@
+%%MatrixMarket matrix coordinate pattern general
+%%GraphBLAS type bool
+7 7 6
+2 4
+3 2
+4 7
+5 1
+6 5
+7 6

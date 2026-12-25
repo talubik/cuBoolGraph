@@ -1,0 +1,38 @@
+{
+  "semantics": "unique independent endpoint pairs; no path output",
+  "database_identity": "assumed by user; not verified",
+  "database": "/mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Databases/MillenniumDB/Databases/wikidata",
+  "query_file": "/mnt/jblab2-disk/Georgiy/la-rpq/Databases/MillenniumDB/wikidata-sparql-queries-mdb-safe-all_new.txt",
+  "query_sha256": "c572be950ec134a1c14b797071cf12d2fe53fb3ec8ac6a00c93b35d3aef947be",
+  "harness_sha256": "8c9af659a4a2111d1d9d53da98ff2e21aa62e991f98880c5de750b7b05243ee5",
+  "server_command": [
+    "/mnt/jblab2-disk/Georgiy/la-rpq/Databases/MillenniumDB/MilleniumDB/build_new/bin/mdb",
+    "server",
+    "/mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Databases/MillenniumDB/Databases/wikidata",
+    "--timeout",
+    "600",
+    "--port",
+    "1234",
+    "--strings-static",
+    "10GB",
+    "--strings-dynamic",
+    "10GB",
+    "--browser",
+    "false",
+    "--log-timestamp",
+    "false",
+    "--log-category",
+    "false"
+  ],
+  "server_cli": "unified",
+  "server_defaults": "private/versioned/tensor buffers and path strategy use this build's defaults",
+  "client": "/mnt/jblab2-disk/Georgiy/la-rpq/Databases/MillenniumDB/query",
+  "warmup": 0,
+  "repeat": 1,
+  "port": 1234,
+  "query_ids": [
+    1
+  ],
+  "timing": "server Execution and Optimizer separately; client wall includes process/transport",
+  "prepared_only": false
+}

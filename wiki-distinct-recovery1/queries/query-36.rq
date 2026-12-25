@@ -1,0 +1,5 @@
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    <Q24192592> (<P131>)* ?x1 .
+  }
+}

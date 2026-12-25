@@ -1,0 +1,59 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    ?x1 (((((<P279>/<P279>)/<P279>)/<P279>)/<P279>)/<P279>) ?x1 .
+  }
+}
+
+Cancellation: 2 1e077072-3cb1-4f7a-8bbc-ea615de8b972
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, ?x1, (((((:P279/:P279)/:P279)/:P279)/:P279)/:P279))
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpTriple(?.1 <P279> ?x1)
+      OpTriple(?.3 <P279> ?.1)
+      OpTriple(?.5 <P279> ?.3)
+      OpTriple(?.7 <P279> ?.5)
+      OpTriple(?.9 <P279> ?.7)
+      OpTriple(?x1 <P279> ?.9)
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1, ?.3, ?.5, ?.7, ?.9)
+      DistinctHash()
+        LeapfrogJoin(?x1, ?.1, ?.3, ?.5, ?.7, ?.9)
+          LeapfrogBptIter(ranges: <P279> ?x1 ?.1)
+          LeapfrogBptIter(ranges: <P279> ?.1 ?.3)
+          LeapfrogBptIter(ranges: <P279> ?.3 ?.5)
+          LeapfrogBptIter(ranges: <P279> ?.5 ?.7)
+          LeapfrogBptIter(ranges: <P279> ?.7 ?.9)
+          LeapfrogBptIter(ranges: <P279> ?x1 ?.9)
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 31, reset: 0, results: 30]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1, ?.3, ?.5, ?.7, ?.9)
+      [begin: 1, next: 31, reset: 0, results: 30, processed: 30]
+      DistinctHash()
+        [begin: 1, next: 31, reset: 0, results: 30, seeks: 13225049]
+        LeapfrogJoin(?x1, ?.1, ?.3, ?.5, ?.7, ?.9)
+          LeapfrogBptIter(ranges: <P279> ?x1 ?.1)
+          LeapfrogBptIter(ranges: <P279> ?.1 ?.3)
+          LeapfrogBptIter(ranges: <P279> ?.3 ?.5)
+          LeapfrogBptIter(ranges: <P279> ?.5 ?.7)
+          LeapfrogBptIter(ranges: <P279> ?.7 ?.9)
+          LeapfrogBptIter(ranges: <P279> ?x1 ?.9)
+
+Results            : 1
+Parser duration    : 0.400312 ms
+Optimizer duration : 20.3341 ms
+Execution duration : 38464.3 ms

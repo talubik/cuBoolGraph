@@ -1,0 +1,2276 @@
+backend=gpu engine=auto time_scope=compute graph_loading=per-query endpoint_semantics=sparql startup_ms=5865.555
+automaton query=1 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=1 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=1 ms=0.075
+query_graph line=1 labels=1 forward=1 transposed=0 load_ms=2299.158 transpose_ms=0.000
+automaton query=2 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=2 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=2 ms=0.092
+query_graph line=2 labels=1 forward=1 transposed=0 load_ms=1334.031 transpose_ms=0.000
+automaton query=3 direction=forward input_states=26 input_transitions=270 states=8 transitions=7 fallback=no
+automaton query=3 direction=reverse input_states=26 input_transitions=270 states=8 transitions=13 fallback=no
+automaton_setup query=3 ms=0.141
+query_graph line=3 labels=2 forward=2 transposed=0 load_ms=11782.955 transpose_ms=0.000
+automaton query=4 direction=forward input_states=8 input_transitions=20 states=4 transitions=4 fallback=no
+automaton query=4 direction=reverse input_states=8 input_transitions=20 states=4 transitions=4 fallback=no
+automaton_setup query=4 ms=0.096
+query_graph line=4 labels=2 forward=2 transposed=0 load_ms=5717.418 transpose_ms=0.000
+automaton query=5 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=5 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=5 ms=0.091
+query_graph line=5 labels=2 forward=2 transposed=0 load_ms=5701.694 transpose_ms=0.000
+automaton query=6 direction=forward input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton query=6 direction=reverse input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton_setup query=6 ms=0.089
+query_graph line=6 labels=2 forward=2 transposed=0 load_ms=5701.984 transpose_ms=0.000
+automaton query=7 direction=forward input_states=26 input_transitions=140 states=4 transitions=6 fallback=no
+automaton query=7 direction=reverse input_states=26 input_transitions=140 states=4 transitions=6 fallback=no
+automaton_setup query=7 ms=0.107
+query_graph line=7 labels=2 forward=2 transposed=0 load_ms=5704.727 transpose_ms=0.000
+automaton query=8 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=8 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=8 ms=0.087
+query_graph line=8 labels=1 forward=1 transposed=0 load_ms=1277.279 transpose_ms=0.000
+automaton query=9 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=9 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=9 ms=0.084
+query_graph line=9 labels=1 forward=1 transposed=0 load_ms=1273.886 transpose_ms=0.000
+automaton query=10 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=10 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=10 ms=0.092
+query_graph line=10 labels=2 forward=2 transposed=0 load_ms=5732.474 transpose_ms=0.000
+automaton query=11 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=11 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=11 ms=0.089
+query_graph line=11 labels=1 forward=1 transposed=0 load_ms=1277.993 transpose_ms=0.000
+automaton query=12 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=12 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=12 ms=0.084
+query_graph line=12 labels=1 forward=1 transposed=0 load_ms=1272.037 transpose_ms=0.000
+automaton query=13 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=13 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=13 ms=0.058
+query_graph line=13 labels=1 forward=1 transposed=0 load_ms=1271.460 transpose_ms=0.000
+automaton query=14 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=14 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=14 ms=0.060
+query_graph line=14 labels=1 forward=1 transposed=0 load_ms=1274.365 transpose_ms=0.000
+automaton query=15 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=15 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=15 ms=0.062
+query_graph line=15 labels=1 forward=1 transposed=0 load_ms=1275.313 transpose_ms=0.000
+automaton query=16 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=16 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=16 ms=0.090
+query_graph line=16 labels=1 forward=1 transposed=0 load_ms=1267.190 transpose_ms=0.000
+automaton query=17 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=17 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=17 ms=0.083
+query_graph line=17 labels=1 forward=1 transposed=0 load_ms=1283.005 transpose_ms=0.000
+automaton query=18 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=18 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=18 ms=0.116
+query_graph line=18 labels=1 forward=1 transposed=0 load_ms=1267.705 transpose_ms=0.000
+automaton query=19 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=19 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=19 ms=0.085
+query_graph line=19 labels=1 forward=1 transposed=0 load_ms=1267.230 transpose_ms=0.000
+automaton query=20 direction=forward input_states=16 input_transitions=96 states=4 transitions=6 fallback=no
+automaton query=20 direction=reverse input_states=16 input_transitions=96 states=4 transitions=6 fallback=no
+automaton_setup query=20 ms=0.103
+query_graph line=20 labels=2 forward=2 transposed=0 load_ms=5696.567 transpose_ms=0.000
+automaton query=21 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=21 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=21 ms=0.086
+query_graph line=21 labels=1 forward=1 transposed=0 load_ms=1272.233 transpose_ms=0.000
+automaton query=22 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=22 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=22 ms=0.093
+query_graph line=22 labels=1 forward=1 transposed=0 load_ms=1267.486 transpose_ms=0.000
+automaton query=23 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=23 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=23 ms=0.085
+query_graph line=23 labels=1 forward=1 transposed=0 load_ms=1598.195 transpose_ms=0.000
+automaton query=24 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=24 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=24 ms=0.088
+query_graph line=24 labels=1 forward=1 transposed=0 load_ms=1274.834 transpose_ms=0.000
+automaton query=25 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=25 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=25 ms=0.073
+query_graph line=25 labels=1 forward=1 transposed=0 load_ms=1279.141 transpose_ms=0.000
+automaton query=26 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=26 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=26 ms=0.060
+query_graph line=26 labels=1 forward=1 transposed=0 load_ms=1275.016 transpose_ms=0.000
+automaton query=27 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=27 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=27 ms=0.059
+query_graph line=27 labels=1 forward=1 transposed=0 load_ms=1276.063 transpose_ms=0.000
+automaton query=28 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=28 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=28 ms=0.059
+query_graph line=28 labels=1 forward=1 transposed=0 load_ms=1282.801 transpose_ms=0.000
+automaton query=29 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=29 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=29 ms=0.089
+query_graph line=29 labels=1 forward=1 transposed=0 load_ms=1275.167 transpose_ms=0.000
+automaton query=30 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=30 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=30 ms=0.081
+query_graph line=30 labels=1 forward=1 transposed=0 load_ms=1276.041 transpose_ms=0.000
+automaton query=31 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=31 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=31 ms=0.086
+query_graph line=31 labels=1 forward=1 transposed=0 load_ms=1271.746 transpose_ms=0.000
+automaton query=32 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=32 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=32 ms=0.083
+query_graph line=32 labels=1 forward=1 transposed=0 load_ms=1277.083 transpose_ms=0.000
+automaton query=33 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=33 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=33 ms=0.087
+query_graph line=33 labels=1 forward=1 transposed=0 load_ms=1273.760 transpose_ms=0.000
+automaton query=34 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=34 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=34 ms=0.084
+query_graph line=34 labels=1 forward=1 transposed=0 load_ms=1278.186 transpose_ms=0.000
+automaton query=35 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=35 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=35 ms=0.083
+query_graph line=35 labels=1 forward=1 transposed=0 load_ms=1271.557 transpose_ms=0.000
+automaton query=36 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=36 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=36 ms=0.086
+query_graph line=36 labels=1 forward=1 transposed=0 load_ms=1277.162 transpose_ms=0.000
+automaton query=37 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=37 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=37 ms=0.091
+query_graph line=37 labels=2 forward=2 transposed=0 load_ms=5678.200 transpose_ms=0.000
+automaton query=38 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=38 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=38 ms=0.091
+query_graph line=38 labels=1 forward=1 transposed=0 load_ms=1276.999 transpose_ms=0.000
+automaton query=39 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=39 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=39 ms=0.087
+query_graph line=39 labels=1 forward=1 transposed=0 load_ms=1271.487 transpose_ms=0.000
+automaton query=40 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=40 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=40 ms=0.084
+query_graph line=40 labels=1 forward=1 transposed=0 load_ms=1270.563 transpose_ms=0.000
+automaton query=41 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=41 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=41 ms=0.084
+query_graph line=41 labels=1 forward=1 transposed=0 load_ms=1273.150 transpose_ms=0.000
+automaton query=42 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=42 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=42 ms=0.086
+query_graph line=42 labels=1 forward=1 transposed=0 load_ms=1275.854 transpose_ms=0.000
+automaton query=43 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=43 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=43 ms=0.084
+query_graph line=43 labels=1 forward=1 transposed=0 load_ms=1274.856 transpose_ms=0.000
+automaton query=44 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=44 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=44 ms=0.083
+query_graph line=44 labels=1 forward=1 transposed=0 load_ms=1276.567 transpose_ms=0.000
+automaton query=45 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=45 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=45 ms=0.087
+query_graph line=45 labels=1 forward=1 transposed=0 load_ms=1271.037 transpose_ms=0.000
+automaton query=46 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=46 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=46 ms=0.085
+query_graph line=46 labels=1 forward=1 transposed=0 load_ms=1274.010 transpose_ms=0.000
+automaton query=47 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=47 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=47 ms=0.083
+query_graph line=47 labels=1 forward=1 transposed=0 load_ms=1271.215 transpose_ms=0.000
+automaton query=48 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=48 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=48 ms=0.085
+query_graph line=48 labels=1 forward=1 transposed=0 load_ms=1268.039 transpose_ms=0.000
+automaton query=49 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=49 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=49 ms=0.083
+query_graph line=49 labels=1 forward=1 transposed=0 load_ms=1265.019 transpose_ms=0.000
+automaton query=50 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=50 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=50 ms=0.084
+query_graph line=50 labels=1 forward=1 transposed=0 load_ms=1266.708 transpose_ms=0.000
+automaton query=51 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=51 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=51 ms=0.084
+query_graph line=51 labels=1 forward=1 transposed=0 load_ms=1265.624 transpose_ms=0.000
+automaton query=52 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=52 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=52 ms=0.088
+query_graph line=52 labels=1 forward=1 transposed=0 load_ms=1273.173 transpose_ms=0.000
+automaton query=53 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=53 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=53 ms=0.084
+query_graph line=53 labels=1 forward=1 transposed=0 load_ms=1268.695 transpose_ms=0.000
+automaton query=54 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=54 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=54 ms=0.083
+query_graph line=54 labels=1 forward=1 transposed=0 load_ms=1271.495 transpose_ms=0.000
+automaton query=55 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=55 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=55 ms=0.065
+query_graph line=55 labels=1 forward=1 transposed=0 load_ms=1258.134 transpose_ms=0.000
+automaton query=56 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=56 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=56 ms=0.065
+query_graph line=56 labels=1 forward=1 transposed=0 load_ms=1252.943 transpose_ms=0.000
+automaton query=57 direction=forward input_states=26 input_transitions=270 states=8 transitions=7 fallback=no
+automaton query=57 direction=reverse input_states=26 input_transitions=270 states=8 transitions=13 fallback=no
+automaton_setup query=57 ms=0.118
+query_graph line=57 labels=2 forward=2 transposed=0 load_ms=5665.266 transpose_ms=0.000
+automaton query=58 direction=forward input_states=8 input_transitions=20 states=4 transitions=4 fallback=no
+automaton query=58 direction=reverse input_states=8 input_transitions=20 states=4 transitions=4 fallback=no
+automaton_setup query=58 ms=0.075
+query_graph line=58 labels=2 forward=2 transposed=0 load_ms=5607.640 transpose_ms=0.000
+automaton query=59 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=59 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=59 ms=0.071
+query_graph line=59 labels=2 forward=2 transposed=0 load_ms=5627.611 transpose_ms=0.000
+automaton query=60 direction=forward input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton query=60 direction=reverse input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton_setup query=60 ms=0.076
+query_graph line=60 labels=2 forward=2 transposed=0 load_ms=5651.888 transpose_ms=0.000
+automaton query=61 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=61 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=61 ms=0.073
+query_graph line=61 labels=1 forward=1 transposed=0 load_ms=1053.604 transpose_ms=0.000
+automaton query=62 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=62 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=62 ms=0.049
+query_graph line=62 labels=1 forward=1 transposed=0 load_ms=810.176 transpose_ms=0.000
+automaton query=63 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=63 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=63 ms=0.050
+query_graph line=63 labels=2 forward=2 transposed=0 load_ms=5602.141 transpose_ms=0.000
+automaton query=64 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=64 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=64 ms=0.071
+query_graph line=64 labels=1 forward=1 transposed=0 load_ms=1246.375 transpose_ms=0.000
+automaton query=65 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=65 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=65 ms=0.067
+query_graph line=65 labels=1 forward=1 transposed=0 load_ms=1249.427 transpose_ms=0.000
+automaton query=66 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=66 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=66 ms=0.066
+query_graph line=66 labels=1 forward=1 transposed=0 load_ms=1260.312 transpose_ms=0.000
+automaton query=67 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=67 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=67 ms=0.070
+query_graph line=67 labels=1 forward=1 transposed=0 load_ms=1259.534 transpose_ms=0.000
+automaton query=68 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=68 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=68 ms=0.066
+query_graph line=68 labels=1 forward=1 transposed=0 load_ms=1249.356 transpose_ms=0.000
+automaton query=69 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=69 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=69 ms=0.069
+query_graph line=69 labels=1 forward=1 transposed=0 load_ms=1247.789 transpose_ms=0.000
+automaton query=70 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=70 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=70 ms=0.063
+query_graph line=70 labels=1 forward=1 transposed=0 load_ms=878.540 transpose_ms=0.000
+automaton query=71 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=71 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=71 ms=0.065
+query_graph line=71 labels=1 forward=1 transposed=0 load_ms=1254.265 transpose_ms=0.000
+automaton query=72 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=72 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=72 ms=0.065
+query_graph line=72 labels=1 forward=1 transposed=0 load_ms=1250.307 transpose_ms=0.000
+automaton query=73 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=73 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=73 ms=0.067
+query_graph line=73 labels=1 forward=1 transposed=0 load_ms=1250.377 transpose_ms=0.000
+automaton query=74 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=74 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=74 ms=0.044
+query_graph line=74 labels=1 forward=1 transposed=0 load_ms=1253.860 transpose_ms=0.000
+automaton query=75 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=75 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=75 ms=0.043
+query_graph line=75 labels=1 forward=1 transposed=0 load_ms=1254.653 transpose_ms=0.000
+automaton query=76 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=76 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=76 ms=0.044
+query_graph line=76 labels=1 forward=1 transposed=0 load_ms=1250.099 transpose_ms=0.000
+automaton query=77 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=77 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=77 ms=0.042
+query_graph line=77 labels=1 forward=1 transposed=0 load_ms=1263.796 transpose_ms=0.000
+automaton query=78 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=78 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=78 ms=0.046
+query_graph line=78 labels=2 forward=2 transposed=0 load_ms=5603.360 transpose_ms=0.000
+automaton query=79 direction=forward input_states=22 input_transitions=188 states=7 transitions=6 fallback=no
+automaton query=79 direction=reverse input_states=22 input_transitions=188 states=7 transitions=11 fallback=no
+automaton_setup query=79 ms=0.104
+query_graph line=79 labels=2 forward=2 transposed=0 load_ms=5611.245 transpose_ms=0.000
+automaton query=80 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=80 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=80 ms=0.070
+query_graph line=80 labels=1 forward=1 transposed=0 load_ms=1238.975 transpose_ms=0.000
+automaton query=81 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=81 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=81 ms=0.070
+query_graph line=81 labels=2 forward=2 transposed=0 load_ms=5615.410 transpose_ms=0.000
+automaton query=82 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=82 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=82 ms=0.067
+query_graph line=82 labels=1 forward=1 transposed=0 load_ms=1240.565 transpose_ms=0.000
+automaton query=83 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=83 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=83 ms=0.066
+query_graph line=83 labels=1 forward=1 transposed=0 load_ms=1236.363 transpose_ms=0.000
+automaton query=84 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=84 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=84 ms=0.066
+query_graph line=84 labels=1 forward=1 transposed=0 load_ms=1251.770 transpose_ms=0.000
+automaton query=85 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=85 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=85 ms=0.067
+query_graph line=85 labels=1 forward=1 transposed=0 load_ms=1250.862 transpose_ms=0.000
+automaton query=86 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=86 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=86 ms=0.045
+query_graph line=86 labels=1 forward=1 transposed=0 load_ms=1253.062 transpose_ms=0.000
+automaton query=87 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=87 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=87 ms=0.069
+query_graph line=87 labels=1 forward=1 transposed=0 load_ms=1254.133 transpose_ms=0.000
+automaton query=88 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=88 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=88 ms=0.066
+query_graph line=88 labels=1 forward=1 transposed=0 load_ms=1254.705 transpose_ms=0.000
+automaton query=89 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=89 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=89 ms=0.070
+query_graph line=89 labels=1 forward=1 transposed=0 load_ms=1254.375 transpose_ms=0.000
+automaton query=90 direction=forward input_states=26 input_transitions=140 states=4 transitions=6 fallback=no
+automaton query=90 direction=reverse input_states=26 input_transitions=140 states=4 transitions=6 fallback=no
+automaton_setup query=90 ms=0.089
+query_graph line=90 labels=2 forward=2 transposed=0 load_ms=5649.125 transpose_ms=0.000
+automaton query=91 direction=forward input_states=16 input_transitions=96 states=4 transitions=6 fallback=no
+automaton query=91 direction=reverse input_states=16 input_transitions=96 states=4 transitions=6 fallback=no
+automaton_setup query=91 ms=0.085
+query_graph line=91 labels=2 forward=2 transposed=0 load_ms=5671.537 transpose_ms=0.000
+automaton query=92 direction=forward input_states=12 input_transitions=49 states=4 transitions=5 fallback=no
+automaton query=92 direction=reverse input_states=12 input_transitions=49 states=4 transitions=5 fallback=no
+automaton_setup query=92 ms=0.079
+query_graph line=92 labels=2 forward=2 transposed=0 load_ms=5644.026 transpose_ms=0.000
+automaton query=93 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=93 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=93 ms=0.067
+query_graph line=93 labels=1 forward=1 transposed=0 load_ms=1258.795 transpose_ms=0.000
+automaton query=94 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=94 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=94 ms=0.072
+query_graph line=94 labels=2 forward=2 transposed=0 load_ms=5661.687 transpose_ms=0.000
+automaton query=95 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=95 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=95 ms=0.077
+query_graph line=95 labels=2 forward=2 transposed=0 load_ms=5668.199 transpose_ms=0.000
+automaton query=96 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=96 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=96 ms=0.071
+query_graph line=96 labels=1 forward=1 transposed=0 load_ms=1254.941 transpose_ms=0.000
+automaton query=97 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=97 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=97 ms=0.066
+query_graph line=97 labels=1 forward=1 transposed=0 load_ms=887.788 transpose_ms=0.000
+automaton query=98 direction=forward input_states=26 input_transitions=140 states=4 transitions=6 fallback=no
+automaton query=98 direction=reverse input_states=26 input_transitions=140 states=4 transitions=6 fallback=no
+automaton_setup query=98 ms=0.075
+query_graph line=98 labels=2 forward=2 transposed=0 load_ms=5650.775 transpose_ms=0.000
+automaton query=99 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=99 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=99 ms=0.070
+query_graph line=99 labels=1 forward=1 transposed=0 load_ms=1256.542 transpose_ms=0.000
+automaton query=100 direction=forward input_states=8 input_transitions=33 states=3 transitions=4 fallback=no
+automaton query=100 direction=reverse input_states=8 input_transitions=33 states=2 transitions=3 fallback=no
+automaton_setup query=100 ms=0.082
+query_graph line=100 labels=2 forward=2 transposed=0 load_ms=3508.970 transpose_ms=0.000
+automaton query=101 direction=forward input_states=8 input_transitions=30 states=3 transitions=4 fallback=no
+automaton query=101 direction=reverse input_states=8 input_transitions=30 states=3 transitions=4 fallback=no
+automaton_setup query=101 ms=0.081
+query_graph line=101 labels=2 forward=2 transposed=0 load_ms=2604.172 transpose_ms=0.000
+automaton query=102 direction=forward input_states=22 input_transitions=188 states=7 transitions=6 fallback=no
+automaton query=102 direction=reverse input_states=22 input_transitions=188 states=7 transitions=11 fallback=no
+automaton_setup query=102 ms=0.105
+query_graph line=102 labels=2 forward=2 transposed=0 load_ms=5623.543 transpose_ms=0.000
+automaton query=103 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=103 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=103 ms=0.068
+query_graph line=103 labels=1 forward=1 transposed=0 load_ms=1253.951 transpose_ms=0.000
+automaton query=104 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=104 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=104 ms=0.071
+query_graph line=104 labels=2 forward=2 transposed=0 load_ms=5638.956 transpose_ms=0.000
+automaton query=105 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=105 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=105 ms=0.070
+query_graph line=105 labels=1 forward=1 transposed=0 load_ms=1248.535 transpose_ms=0.000
+automaton query=106 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=106 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=106 ms=0.067
+query_graph line=106 labels=1 forward=1 transposed=0 load_ms=1252.935 transpose_ms=0.000
+automaton query=107 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=107 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=107 ms=0.064
+query_graph line=107 labels=1 forward=1 transposed=0 load_ms=1250.666 transpose_ms=0.000
+automaton query=108 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=108 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=108 ms=0.067
+query_graph line=108 labels=1 forward=1 transposed=0 load_ms=1251.228 transpose_ms=0.000
+automaton query=109 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=109 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=109 ms=0.066
+query_graph line=109 labels=1 forward=1 transposed=0 load_ms=1250.950 transpose_ms=0.000
+automaton query=110 direction=forward input_states=48 input_transitions=10364 states=1 transitions=11 fallback=no
+automaton query=110 direction=reverse input_states=48 input_transitions=10364 states=1 transitions=11 fallback=no
+automaton_setup query=110 ms=2.409
+query_graph line=110 labels=11 forward=0 transposed=11 load_ms=11329.616 transpose_ms=71.021
+query line 111: graph label P273 is absent; its transitions denote an empty relation
+query line 111: graph label P70 is absent; its transitions denote an empty relation
+query line 111: graph label P71 is absent; its transitions denote an empty relation
+query line 111: graph label P74 is absent; its transitions denote an empty relation
+query line 111: graph label P75 is absent; its transitions denote an empty relation
+query line 111: graph label P77 is absent; its transitions denote an empty relation
+query line 111: graph label P89 is absent; its transitions denote an empty relation
+automaton query=111 direction=forward input_states=32 input_transitions=3691 states=1 transitions=8 fallback=no
+automaton query=111 direction=reverse input_states=32 input_transitions=3691 states=1 transitions=8 fallback=no
+automaton_setup query=111 ms=0.695
+query_graph line=111 labels=1 forward=0 transposed=1 load_ms=886.158 transpose_ms=5.951
+query line 112: repeated variable ?x1 constrains source=target
+automaton query=112 direction=forward input_states=12 input_transitions=20 states=7 transitions=6 fallback=no
+automaton query=112 direction=reverse input_states=12 input_transitions=20 states=7 transitions=6 fallback=no
+automaton_setup query=112 ms=0.070
+query_graph line=112 labels=1 forward=1 transposed=1 load_ms=878.153 transpose_ms=6.740
+query line 112: direction=reverse sources=131038/91601734 forward=2528769 reverse=131038 candidate batch sources
+query line 113: repeated variable ?x1 constrains source=target
+automaton query=113 direction=forward input_states=12 input_transitions=20 states=7 transitions=6 fallback=no
+automaton query=113 direction=reverse input_states=12 input_transitions=20 states=7 transitions=6 fallback=no
+automaton_setup query=113 ms=0.071
+query_graph line=113 labels=2 forward=2 transposed=2 load_ms=5677.547 transpose_ms=79.282
+query line 113: direction=reverse sources=131038/91601734 forward=90383192 reverse=131038 candidate batch sources
+query line 114: repeated variable ?x1 constrains source=target
+automaton query=114 direction=forward input_states=10 input_transitions=16 states=6 transitions=5 fallback=no
+automaton query=114 direction=reverse input_states=10 input_transitions=16 states=6 transitions=5 fallback=no
+automaton_setup query=114 ms=0.067
+query_graph line=114 labels=1 forward=1 transposed=1 load_ms=879.808 transpose_ms=8.714
+query line 114: direction=reverse sources=131038/91601734 forward=2528769 reverse=131038 candidate batch sources
+query line 115: repeated variable ?x1 constrains source=target
+automaton query=115 direction=forward input_states=10 input_transitions=16 states=6 transitions=5 fallback=no
+automaton query=115 direction=reverse input_states=10 input_transitions=16 states=6 transitions=5 fallback=no
+automaton_setup query=115 ms=0.079
+query_graph line=115 labels=2 forward=2 transposed=2 load_ms=5601.459 transpose_ms=82.947
+query line 115: direction=reverse sources=131038/91601734 forward=90383192 reverse=131038 candidate batch sources
+automaton query=116 direction=forward input_states=14 input_transitions=70 states=2 transitions=4 fallback=no
+automaton query=116 direction=reverse input_states=14 input_transitions=70 states=2 transitions=4 fallback=no
+automaton_setup query=116 ms=0.096
+query_graph line=116 labels=4 forward=0 transposed=4 load_ms=8777.221 transpose_ms=101.937
+automaton query=117 direction=forward input_states=14 input_transitions=70 states=2 transitions=4 fallback=no
+automaton query=117 direction=reverse input_states=14 input_transitions=70 states=2 transitions=4 fallback=no
+automaton_setup query=117 ms=0.088
+query_graph line=117 labels=4 forward=0 transposed=4 load_ms=7649.895 transpose_ms=98.650
+automaton query=118 direction=forward input_states=12 input_transitions=90 states=3 transitions=6 fallback=no
+automaton query=118 direction=reverse input_states=12 input_transitions=90 states=3 transitions=6 fallback=no
+automaton_setup query=118 ms=0.076
+query_graph line=118 labels=3 forward=0 transposed=3 load_ms=2907.402 transpose_ms=14.213
+automaton query=119 direction=forward input_states=26 input_transitions=64 states=5 transitions=4 fallback=no
+automaton query=119 direction=reverse input_states=26 input_transitions=64 states=5 transitions=4 fallback=no
+automaton_setup query=119 ms=0.056
+query_graph line=119 labels=1 forward=0 transposed=1 load_ms=1242.643 transpose_ms=11.675
+automaton query=120 direction=forward input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton query=120 direction=reverse input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton_setup query=120 ms=0.051
+query_graph line=120 labels=3 forward=3 transposed=3 load_ms=2666.943 transpose_ms=13.729
+query line 120: direction=reverse sources=21550/91601734 forward=1943404 reverse=21550 candidate batch sources
+automaton query=121 direction=forward input_states=10 input_transitions=46 states=2 transitions=2 fallback=no
+automaton query=121 direction=reverse input_states=10 input_transitions=46 states=2 transitions=2 fallback=no
+automaton_setup query=121 ms=0.078
+query_graph line=121 labels=2 forward=0 transposed=2 load_ms=2105.122 transpose_ms=19.189
+automaton query=122 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=122 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=122 ms=0.072
+query_graph line=122 labels=2 forward=0 transposed=2 load_ms=2606.973 transpose_ms=30.973
+automaton query=123 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=123 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=123 ms=0.072
+query_graph line=123 labels=2 forward=0 transposed=2 load_ms=2599.242 transpose_ms=30.469
+automaton query=124 direction=forward input_states=8 input_transitions=20 states=3 transitions=3 fallback=no
+automaton query=124 direction=reverse input_states=8 input_transitions=20 states=3 transitions=3 fallback=no
+automaton_setup query=124 ms=0.072
+query_graph line=124 labels=2 forward=0 transposed=2 load_ms=2099.118 transpose_ms=16.767
+automaton query=125 direction=forward input_states=10 input_transitions=43 states=3 transitions=4 fallback=no
+automaton query=125 direction=reverse input_states=10 input_transitions=43 states=3 transitions=4 fallback=no
+automaton_setup query=125 ms=0.079
+query_graph line=125 labels=3 forward=0 transposed=3 load_ms=6671.945 transpose_ms=85.100
+automaton query=126 direction=forward input_states=8 input_transitions=32 states=1 transitions=1 fallback=no
+automaton query=126 direction=reverse input_states=8 input_transitions=32 states=1 transitions=1 fallback=no
+automaton_setup query=126 ms=0.071
+query_graph line=126 labels=1 forward=1 transposed=1 load_ms=774.524 transpose_ms=4.170
+query line 126: direction=forward sources=70281/91601734 forward=70281 reverse=79225 candidate batch sources
+query line 127: graph label P1647 is absent; its transitions denote an empty relation
+automaton query=127 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=127 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=127 ms=0.067
+query_graph line=127 labels=1 forward=1 transposed=1 load_ms=733.519 transpose_ms=4.034
+query line 127: direction=reverse sources=11878/91601734 forward=23917 reverse=11878 candidate batch sources
+automaton query=128 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=128 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=128 ms=0.079
+query_graph line=128 labels=2 forward=0 transposed=2 load_ms=2610.269 transpose_ms=30.965
+automaton query=129 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=129 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=129 ms=0.054
+query_graph line=129 labels=2 forward=0 transposed=2 load_ms=2606.325 transpose_ms=30.966
+automaton query=130 direction=forward input_states=10 input_transitions=43 states=3 transitions=4 fallback=no
+automaton query=130 direction=reverse input_states=10 input_transitions=43 states=3 transitions=4 fallback=no
+automaton_setup query=130 ms=0.079
+query_graph line=130 labels=3 forward=0 transposed=3 load_ms=6534.191 transpose_ms=85.647
+automaton query=131 direction=forward input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton query=131 direction=reverse input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton_setup query=131 ms=0.076
+query_graph line=131 labels=3 forward=0 transposed=3 load_ms=2645.243 transpose_ms=14.689
+automaton query=132 direction=forward input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton query=132 direction=reverse input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton_setup query=132 ms=0.074
+query_graph line=132 labels=3 forward=0 transposed=3 load_ms=2467.156 transpose_ms=14.655
+query line 133: graph label P1083 is absent; its transitions denote an empty relation
+query line 133: graph label P2046 is absent; its transitions denote an empty relation
+query line 133: graph label P2048 is absent; its transitions denote an empty relation
+query line 134: repeated variable ?x1 constrains source=target
+automaton query=134 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=134 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=134 ms=0.067
+query_graph line=134 labels=2 forward=2 transposed=2 load_ms=1844.621 transpose_ms=9.025
+query line 134: direction=reverse sources=718534/91601734 forward=883331 reverse=718534 candidate batch sources
+automaton query=135 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=135 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=135 ms=0.084
+query_graph line=135 labels=2 forward=0 transposed=2 load_ms=2213.440 transpose_ms=24.615
+automaton query=136 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=136 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=136 ms=0.074
+query_graph line=136 labels=2 forward=2 transposed=2 load_ms=1614.007 transpose_ms=10.633
+query line 136: direction=reverse sources=3868/91601734 forward=2529515 reverse=3868 candidate batch sources
+automaton query=137 direction=forward input_states=8 input_transitions=56 states=2 transitions=3 fallback=no
+automaton query=137 direction=reverse input_states=8 input_transitions=56 states=2 transitions=4 fallback=no
+automaton_setup query=137 ms=0.380
+query_graph line=137 labels=2 forward=0 transposed=2 load_ms=5620.444 transpose_ms=79.927
+automaton query=138 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=138 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=138 ms=0.078
+query_graph line=138 labels=2 forward=0 transposed=2 load_ms=2105.898 transpose_ms=17.808
+automaton query=139 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=139 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=139 ms=0.077
+query_graph line=139 labels=2 forward=0 transposed=2 load_ms=2107.064 transpose_ms=18.012
+automaton query=140 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=140 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=140 ms=0.070
+query_graph line=140 labels=2 forward=0 transposed=2 load_ms=2099.479 transpose_ms=18.020
+automaton query=141 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=141 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=141 ms=0.080
+query_graph line=141 labels=2 forward=0 transposed=2 load_ms=2102.133 transpose_ms=17.942
+automaton query=142 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=142 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=142 ms=0.079
+query_graph line=142 labels=2 forward=0 transposed=2 load_ms=2100.492 transpose_ms=17.876
+automaton query=143 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=143 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=143 ms=0.077
+query_graph line=143 labels=2 forward=0 transposed=2 load_ms=2112.739 transpose_ms=17.850
+automaton query=144 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=144 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=144 ms=0.077
+query_graph line=144 labels=2 forward=0 transposed=2 load_ms=2112.170 transpose_ms=17.977
+automaton query=145 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=145 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=145 ms=0.077
+query_graph line=145 labels=2 forward=0 transposed=2 load_ms=2126.703 transpose_ms=17.995
+automaton query=146 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=146 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=146 ms=0.077
+query_graph line=146 labels=2 forward=0 transposed=2 load_ms=2119.845 transpose_ms=18.119
+automaton query=147 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=147 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=147 ms=0.077
+query_graph line=147 labels=2 forward=0 transposed=2 load_ms=2112.875 transpose_ms=18.048
+automaton query=148 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=148 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=148 ms=0.077
+query_graph line=148 labels=2 forward=0 transposed=2 load_ms=2128.796 transpose_ms=18.089
+automaton query=149 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=149 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=149 ms=0.082
+query_graph line=149 labels=2 forward=0 transposed=2 load_ms=2113.624 transpose_ms=18.030
+automaton query=150 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=150 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=150 ms=0.080
+query_graph line=150 labels=2 forward=0 transposed=2 load_ms=2115.630 transpose_ms=17.909
+automaton query=151 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=151 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=151 ms=0.078
+query_graph line=151 labels=2 forward=0 transposed=2 load_ms=2124.184 transpose_ms=18.008
+automaton query=152 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=152 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=152 ms=0.070
+query_graph line=152 labels=2 forward=0 transposed=2 load_ms=2126.002 transpose_ms=17.987
+automaton query=153 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=153 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=153 ms=0.085
+query_graph line=153 labels=2 forward=0 transposed=2 load_ms=2123.750 transpose_ms=18.004
+automaton query=154 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=154 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=154 ms=0.078
+query_graph line=154 labels=2 forward=0 transposed=2 load_ms=2126.585 transpose_ms=18.127
+automaton query=155 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=155 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=155 ms=0.079
+query_graph line=155 labels=2 forward=0 transposed=2 load_ms=2120.917 transpose_ms=18.064
+automaton query=156 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=156 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=156 ms=0.078
+query_graph line=156 labels=2 forward=0 transposed=2 load_ms=2124.959 transpose_ms=18.196
+automaton query=157 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=157 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=157 ms=0.080
+query_graph line=157 labels=2 forward=0 transposed=2 load_ms=2125.726 transpose_ms=18.100
+automaton query=158 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=158 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=158 ms=0.077
+query_graph line=158 labels=2 forward=0 transposed=2 load_ms=2121.435 transpose_ms=18.070
+automaton query=159 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=159 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=159 ms=0.078
+query_graph line=159 labels=2 forward=0 transposed=2 load_ms=2122.799 transpose_ms=18.069
+automaton query=160 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=160 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=160 ms=0.084
+query_graph line=160 labels=2 forward=0 transposed=2 load_ms=2124.481 transpose_ms=17.981
+automaton query=161 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=161 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=161 ms=0.074
+query_graph line=161 labels=2 forward=0 transposed=2 load_ms=5617.610 transpose_ms=80.040
+automaton query=162 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=162 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=162 ms=0.076
+query_graph line=162 labels=2 forward=0 transposed=2 load_ms=5610.049 transpose_ms=81.229
+automaton query=163 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=163 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=163 ms=0.075
+query_graph line=163 labels=2 forward=0 transposed=2 load_ms=5632.033 transpose_ms=81.413
+automaton query=164 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=164 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=164 ms=0.070
+query_graph line=164 labels=2 forward=0 transposed=2 load_ms=5645.339 transpose_ms=81.155
+automaton query=165 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=165 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=165 ms=0.082
+query_graph line=165 labels=2 forward=0 transposed=2 load_ms=5607.609 transpose_ms=81.254
+automaton query=166 direction=forward input_states=8 input_transitions=30 states=3 transitions=4 fallback=no
+automaton query=166 direction=reverse input_states=8 input_transitions=30 states=3 transitions=4 fallback=no
+automaton_setup query=166 ms=0.077
+query_graph line=166 labels=2 forward=0 transposed=2 load_ms=5629.799 transpose_ms=81.267
+automaton query=167 direction=forward input_states=8 input_transitions=28 states=2 transitions=3 fallback=no
+automaton query=167 direction=reverse input_states=8 input_transitions=28 states=2 transitions=2 fallback=no
+automaton_setup query=167 ms=0.075
+query_graph line=167 labels=2 forward=0 transposed=2 load_ms=5688.483 transpose_ms=81.357
+automaton query=168 direction=forward input_states=8 input_transitions=28 states=2 transitions=3 fallback=no
+automaton query=168 direction=reverse input_states=8 input_transitions=28 states=2 transitions=2 fallback=no
+automaton_setup query=168 ms=0.077
+query_graph line=168 labels=2 forward=0 transposed=2 load_ms=5698.471 transpose_ms=81.479
+automaton query=169 direction=forward input_states=8 input_transitions=28 states=2 transitions=3 fallback=no
+automaton query=169 direction=reverse input_states=8 input_transitions=28 states=2 transitions=2 fallback=no
+automaton_setup query=169 ms=0.078
+query_graph line=169 labels=2 forward=0 transposed=2 load_ms=5717.118 transpose_ms=81.280
+automaton query=170 direction=forward input_states=8 input_transitions=26 states=3 transitions=4 fallback=no
+automaton query=170 direction=reverse input_states=8 input_transitions=26 states=3 transitions=3 fallback=no
+automaton_setup query=170 ms=0.079
+query_graph line=170 labels=2 forward=0 transposed=2 load_ms=5705.415 transpose_ms=81.288
+automaton query=171 direction=forward input_states=12 input_transitions=42 states=2 transitions=3 fallback=no
+automaton query=171 direction=reverse input_states=12 input_transitions=42 states=2 transitions=2 fallback=no
+automaton_setup query=171 ms=0.079
+query_graph line=171 labels=2 forward=0 transposed=2 load_ms=5721.907 transpose_ms=81.275
+automaton query=172 direction=forward input_states=6 input_transitions=12 states=2 transitions=2 fallback=no
+automaton query=172 direction=reverse input_states=6 input_transitions=12 states=2 transitions=2 fallback=no
+automaton_setup query=172 ms=0.073
+query_graph line=172 labels=2 forward=0 transposed=2 load_ms=5712.092 transpose_ms=81.328
+automaton query=173 direction=forward input_states=6 input_transitions=12 states=2 transitions=2 fallback=no
+automaton query=173 direction=reverse input_states=6 input_transitions=12 states=2 transitions=2 fallback=no
+automaton_setup query=173 ms=0.077
+query_graph line=173 labels=2 forward=0 transposed=2 load_ms=5697.942 transpose_ms=81.198
+automaton query=174 direction=forward input_states=10 input_transitions=38 states=2 transitions=3 fallback=no
+automaton query=174 direction=reverse input_states=10 input_transitions=38 states=2 transitions=3 fallback=no
+automaton_setup query=174 ms=0.082
+query_graph line=174 labels=3 forward=0 transposed=3 load_ms=6942.818 transpose_ms=93.847
+automaton query=175 direction=forward input_states=8 input_transitions=72 states=2 transitions=4 fallback=no
+automaton query=175 direction=reverse input_states=8 input_transitions=72 states=2 transitions=4 fallback=no
+automaton_setup query=175 ms=0.080
+query_graph line=175 labels=2 forward=0 transposed=2 load_ms=5694.965 transpose_ms=80.147
+automaton query=176 direction=forward input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton query=176 direction=reverse input_states=8 input_transitions=36 states=2 transitions=3 fallback=no
+automaton_setup query=176 ms=0.069
+query_graph line=176 labels=2 forward=0 transposed=2 load_ms=2213.940 transpose_ms=17.575
+automaton query=177 direction=forward input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton query=177 direction=reverse input_states=8 input_transitions=72 states=1 transitions=2 fallback=no
+automaton_setup query=177 ms=0.055
+query_graph line=177 labels=2 forward=0 transposed=2 load_ms=1855.514 transpose_ms=10.796
+automaton query=178 direction=forward input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton query=178 direction=reverse input_states=10 input_transitions=22 states=2 transitions=3 fallback=no
+automaton_setup query=178 ms=0.051
+query_graph line=178 labels=3 forward=3 transposed=3 load_ms=2305.774 transpose_ms=12.394
+query line 178: direction=forward sources=102122/91601734 forward=102122 reverse=102716 candidate batch sources
+automaton query=179 direction=forward input_states=8 input_transitions=20 states=4 transitions=4 fallback=no
+automaton query=179 direction=reverse input_states=8 input_transitions=20 states=4 transitions=4 fallback=no
+automaton_setup query=179 ms=0.076
+query_graph line=179 labels=3 forward=0 transposed=3 load_ms=9368.651 transpose_ms=92.676
+automaton query=180 direction=forward input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton query=180 direction=reverse input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton_setup query=180 ms=0.080
+query_graph line=180 labels=2 forward=2 transposed=2 load_ms=1469.491 transpose_ms=10.562
+query line 180: direction=reverse sources=20618/91601734 forward=171168 reverse=20618 candidate batch sources
+automaton query=181 direction=forward input_states=10 input_transitions=66 states=3 transitions=4 fallback=no
+automaton query=181 direction=reverse input_states=10 input_transitions=66 states=3 transitions=5 fallback=no
+automaton_setup query=181 ms=0.083
+query_graph line=181 labels=3 forward=0 transposed=3 load_ms=6404.330 transpose_ms=89.563
+automaton query=182 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=182 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=182 ms=0.070
+query_graph line=182 labels=1 forward=0 transposed=1 load_ms=1200.417 transpose_ms=7.979
+automaton query=183 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=183 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=183 ms=0.069
+query_graph line=183 labels=1 forward=0 transposed=1 load_ms=1227.222 transpose_ms=11.560
+automaton query=184 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=184 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=184 ms=0.068
+query_graph line=184 labels=1 forward=0 transposed=1 load_ms=1228.044 transpose_ms=11.559
+automaton query=185 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=185 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=185 ms=0.067
+query_graph line=185 labels=1 forward=0 transposed=1 load_ms=1225.614 transpose_ms=11.364
+automaton query=186 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=186 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=186 ms=0.073
+query_graph line=186 labels=2 forward=0 transposed=2 load_ms=2096.894 transpose_ms=20.706
+query line 187: fixed vertex Q15220429 is absent from the graph; result is empty
+automaton query=188 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=188 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=188 ms=0.054
+query_graph line=188 labels=2 forward=0 transposed=2 load_ms=2095.567 transpose_ms=19.200
+automaton query=189 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=189 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=189 ms=0.057
+query_graph line=189 labels=2 forward=0 transposed=2 load_ms=2093.418 transpose_ms=19.696
+automaton query=190 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=190 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=190 ms=0.049
+query_graph line=190 labels=2 forward=0 transposed=2 load_ms=2096.855 transpose_ms=19.027
+automaton query=191 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=191 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=191 ms=0.074
+query_graph line=191 labels=2 forward=0 transposed=2 load_ms=2101.840 transpose_ms=19.114
+automaton query=192 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=192 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=192 ms=0.071
+query_graph line=192 labels=2 forward=0 transposed=2 load_ms=2097.504 transpose_ms=19.634
+automaton query=193 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=193 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=193 ms=0.076
+query_graph line=193 labels=2 forward=0 transposed=2 load_ms=2094.276 transpose_ms=19.209
+automaton query=194 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=194 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=194 ms=0.073
+query_graph line=194 labels=2 forward=0 transposed=2 load_ms=2092.466 transpose_ms=18.956
+automaton query=195 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=195 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=195 ms=0.071
+query_graph line=195 labels=2 forward=0 transposed=2 load_ms=2095.293 transpose_ms=19.660
+automaton query=196 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=196 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=196 ms=0.072
+query_graph line=196 labels=2 forward=0 transposed=2 load_ms=2093.286 transpose_ms=19.214
+automaton query=197 direction=forward input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton query=197 direction=reverse input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton_setup query=197 ms=0.071
+query_graph line=197 labels=2 forward=0 transposed=2 load_ms=2099.256 transpose_ms=19.120
+automaton query=198 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=198 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=198 ms=0.071
+query_graph line=198 labels=2 forward=0 transposed=2 load_ms=2099.481 transpose_ms=19.555
+automaton query=199 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=199 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=199 ms=0.070
+query_graph line=199 labels=1 forward=0 transposed=1 load_ms=1242.125 transpose_ms=11.283
+automaton query=200 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=200 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=200 ms=0.056
+query_graph line=200 labels=1 forward=0 transposed=1 load_ms=1237.961 transpose_ms=11.760
+automaton query=201 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=201 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=201 ms=0.044
+query_graph line=201 labels=1 forward=0 transposed=1 load_ms=1233.436 transpose_ms=11.194
+automaton query=202 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=202 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=202 ms=0.045
+query_graph line=202 labels=1 forward=0 transposed=1 load_ms=1247.310 transpose_ms=11.767
+automaton query=203 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=203 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=203 ms=0.069
+query_graph line=203 labels=1 forward=0 transposed=1 load_ms=1239.688 transpose_ms=11.289
+automaton query=204 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=204 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=204 ms=0.068
+query_graph line=204 labels=1 forward=0 transposed=1 load_ms=1248.568 transpose_ms=11.744
+automaton query=205 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=205 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=205 ms=0.067
+query_graph line=205 labels=1 forward=0 transposed=1 load_ms=1242.599 transpose_ms=11.275
+automaton query=206 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=206 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=206 ms=0.066
+query_graph line=206 labels=1 forward=0 transposed=1 load_ms=1240.580 transpose_ms=11.750
+automaton query=207 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=207 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=207 ms=0.068
+query_graph line=207 labels=1 forward=0 transposed=1 load_ms=1239.068 transpose_ms=11.302
+automaton query=208 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=208 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=208 ms=0.068
+query_graph line=208 labels=1 forward=0 transposed=1 load_ms=1240.282 transpose_ms=11.757
+automaton query=209 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=209 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=209 ms=0.067
+query_graph line=209 labels=1 forward=0 transposed=1 load_ms=1239.113 transpose_ms=11.288
+automaton query=210 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=210 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=210 ms=0.068
+query_graph line=210 labels=1 forward=0 transposed=1 load_ms=1241.237 transpose_ms=11.765
+automaton query=211 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=211 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=211 ms=0.072
+query_graph line=211 labels=1 forward=0 transposed=1 load_ms=1237.802 transpose_ms=11.299
+automaton query=212 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=212 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=212 ms=0.055
+query_graph line=212 labels=1 forward=0 transposed=1 load_ms=1237.149 transpose_ms=11.761
+automaton query=213 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=213 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=213 ms=0.045
+query_graph line=213 labels=1 forward=0 transposed=1 load_ms=1239.531 transpose_ms=11.292
+automaton query=214 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=214 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=214 ms=0.047
+query_graph line=214 labels=1 forward=0 transposed=1 load_ms=1239.925 transpose_ms=11.733
+automaton query=215 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=215 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=215 ms=0.045
+query_graph line=215 labels=1 forward=0 transposed=1 load_ms=1236.049 transpose_ms=11.297
+automaton query=216 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=216 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=216 ms=0.044
+query_graph line=216 labels=1 forward=0 transposed=1 load_ms=1239.631 transpose_ms=11.755
+automaton query=217 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=217 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=217 ms=0.068
+query_graph line=217 labels=1 forward=0 transposed=1 load_ms=1241.347 transpose_ms=11.275
+automaton query=218 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=218 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=218 ms=0.068
+query_graph line=218 labels=1 forward=0 transposed=1 load_ms=1240.727 transpose_ms=11.780
+automaton query=219 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=219 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=219 ms=0.069
+query_graph line=219 labels=1 forward=0 transposed=1 load_ms=1242.247 transpose_ms=11.286
+automaton query=220 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=220 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=220 ms=0.067
+query_graph line=220 labels=1 forward=0 transposed=1 load_ms=1239.314 transpose_ms=11.817
+automaton query=221 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=221 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=221 ms=0.069
+query_graph line=221 labels=1 forward=0 transposed=1 load_ms=1243.531 transpose_ms=11.030
+automaton query=222 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=222 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=222 ms=0.068
+query_graph line=222 labels=1 forward=0 transposed=1 load_ms=1247.442 transpose_ms=11.715
+automaton query=223 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=223 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=223 ms=0.070
+query_graph line=223 labels=1 forward=0 transposed=1 load_ms=1236.723 transpose_ms=11.307
+automaton query=224 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=224 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=224 ms=0.056
+query_graph line=224 labels=1 forward=0 transposed=1 load_ms=1235.697 transpose_ms=11.722
+automaton query=225 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=225 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=225 ms=0.043
+query_graph line=225 labels=1 forward=0 transposed=1 load_ms=1238.596 transpose_ms=11.252
+automaton query=226 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=226 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=226 ms=0.042
+query_graph line=226 labels=1 forward=0 transposed=1 load_ms=1241.228 transpose_ms=11.752
+automaton query=227 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=227 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=227 ms=0.068
+query_graph line=227 labels=1 forward=0 transposed=1 load_ms=1235.299 transpose_ms=11.302
+automaton query=228 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=228 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=228 ms=0.067
+query_graph line=228 labels=1 forward=0 transposed=1 load_ms=1242.274 transpose_ms=11.798
+automaton query=229 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=229 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=229 ms=0.073
+query_graph line=229 labels=1 forward=0 transposed=1 load_ms=1238.469 transpose_ms=11.314
+automaton query=230 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=230 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=230 ms=0.066
+query_graph line=230 labels=1 forward=0 transposed=1 load_ms=1237.833 transpose_ms=11.739
+automaton query=231 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=231 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=231 ms=0.070
+query_graph line=231 labels=1 forward=0 transposed=1 load_ms=1239.105 transpose_ms=11.271
+automaton query=232 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=232 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=232 ms=0.072
+query_graph line=232 labels=1 forward=0 transposed=1 load_ms=1244.546 transpose_ms=11.760
+automaton query=233 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=233 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=233 ms=0.068
+query_graph line=233 labels=1 forward=0 transposed=1 load_ms=1237.937 transpose_ms=11.279
+automaton query=234 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=234 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=234 ms=0.066
+query_graph line=234 labels=1 forward=0 transposed=1 load_ms=1237.114 transpose_ms=11.747
+automaton query=235 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=235 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=235 ms=0.067
+query_graph line=235 labels=1 forward=0 transposed=1 load_ms=1230.072 transpose_ms=11.316
+automaton query=236 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=236 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=236 ms=0.055
+query_graph line=236 labels=1 forward=0 transposed=1 load_ms=1241.089 transpose_ms=11.755
+automaton query=237 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=237 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=237 ms=0.068
+query_graph line=237 labels=1 forward=0 transposed=1 load_ms=1235.912 transpose_ms=11.287
+automaton query=238 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=238 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=238 ms=0.067
+query_graph line=238 labels=1 forward=0 transposed=1 load_ms=1238.620 transpose_ms=11.781
+automaton query=239 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=239 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=239 ms=0.077
+query_graph line=239 labels=1 forward=0 transposed=1 load_ms=1238.469 transpose_ms=10.902
+automaton query=240 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=240 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=240 ms=0.073
+query_graph line=240 labels=1 forward=0 transposed=1 load_ms=1242.577 transpose_ms=11.652
+automaton query=241 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=241 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=241 ms=0.066
+query_graph line=241 labels=1 forward=0 transposed=1 load_ms=1233.553 transpose_ms=11.171
+automaton query=242 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=242 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=242 ms=0.068
+query_graph line=242 labels=1 forward=0 transposed=1 load_ms=1230.595 transpose_ms=11.711
+automaton query=243 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=243 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=243 ms=0.067
+query_graph line=243 labels=1 forward=0 transposed=1 load_ms=1235.268 transpose_ms=11.276
+automaton query=244 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=244 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=244 ms=0.068
+query_graph line=244 labels=1 forward=0 transposed=1 load_ms=1227.381 transpose_ms=11.715
+automaton query=245 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=245 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=245 ms=0.067
+query_graph line=245 labels=1 forward=0 transposed=1 load_ms=1228.561 transpose_ms=11.260
+automaton query=246 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=246 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=246 ms=0.066
+query_graph line=246 labels=1 forward=0 transposed=1 load_ms=1225.527 transpose_ms=11.732
+automaton query=247 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=247 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=247 ms=0.066
+query_graph line=247 labels=1 forward=0 transposed=1 load_ms=1229.788 transpose_ms=11.252
+automaton query=248 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=248 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=248 ms=0.055
+query_graph line=248 labels=1 forward=0 transposed=1 load_ms=1232.637 transpose_ms=11.683
+automaton query=249 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=249 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=249 ms=0.042
+query_graph line=249 labels=1 forward=0 transposed=1 load_ms=1227.365 transpose_ms=11.231
+automaton query=250 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=250 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=250 ms=0.042
+query_graph line=250 labels=1 forward=0 transposed=1 load_ms=1230.009 transpose_ms=11.721
+automaton query=251 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=251 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=251 ms=0.044
+query_graph line=251 labels=1 forward=0 transposed=1 load_ms=1229.074 transpose_ms=11.276
+automaton query=252 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=252 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=252 ms=0.419
+query_graph line=252 labels=1 forward=0 transposed=1 load_ms=1230.278 transpose_ms=11.714
+automaton query=253 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=253 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=253 ms=0.073
+query_graph line=253 labels=1 forward=0 transposed=1 load_ms=1227.475 transpose_ms=11.275
+automaton query=254 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=254 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=254 ms=0.066
+query_graph line=254 labels=1 forward=0 transposed=1 load_ms=1229.587 transpose_ms=11.773
+automaton query=255 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=255 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=255 ms=0.071
+query_graph line=255 labels=1 forward=0 transposed=1 load_ms=1227.107 transpose_ms=11.282
+automaton query=256 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=256 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=256 ms=0.066
+query_graph line=256 labels=1 forward=0 transposed=1 load_ms=1233.661 transpose_ms=11.763
+automaton query=257 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=257 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=257 ms=0.069
+query_graph line=257 labels=1 forward=0 transposed=1 load_ms=1228.659 transpose_ms=11.276
+automaton query=258 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=258 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=258 ms=0.066
+query_graph line=258 labels=1 forward=0 transposed=1 load_ms=1228.290 transpose_ms=11.723
+automaton query=259 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=259 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=259 ms=0.066
+query_graph line=259 labels=1 forward=0 transposed=1 load_ms=1230.968 transpose_ms=11.285
+automaton query=260 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=260 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=260 ms=0.059
+query_graph line=260 labels=1 forward=0 transposed=1 load_ms=1243.706 transpose_ms=11.698
+automaton query=261 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=261 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=261 ms=0.069
+query_graph line=261 labels=1 forward=0 transposed=1 load_ms=1233.175 transpose_ms=11.274
+automaton query=262 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=262 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=262 ms=0.067
+query_graph line=262 labels=1 forward=0 transposed=1 load_ms=1232.401 transpose_ms=11.731
+automaton query=263 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=263 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=263 ms=0.066
+query_graph line=263 labels=1 forward=0 transposed=1 load_ms=1246.636 transpose_ms=11.279
+automaton query=264 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=264 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=264 ms=0.066
+query_graph line=264 labels=1 forward=0 transposed=1 load_ms=1231.159 transpose_ms=11.718
+automaton query=265 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=265 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=265 ms=0.070
+query_graph line=265 labels=1 forward=0 transposed=1 load_ms=1235.288 transpose_ms=11.250
+automaton query=266 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=266 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=266 ms=0.067
+query_graph line=266 labels=1 forward=0 transposed=1 load_ms=1228.834 transpose_ms=11.710
+automaton query=267 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=267 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=267 ms=0.066
+query_graph line=267 labels=1 forward=0 transposed=1 load_ms=1231.275 transpose_ms=11.293
+automaton query=268 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=268 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=268 ms=0.066
+query_graph line=268 labels=1 forward=0 transposed=1 load_ms=1231.905 transpose_ms=11.760
+automaton query=269 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=269 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=269 ms=0.067
+query_graph line=269 labels=1 forward=0 transposed=1 load_ms=1235.429 transpose_ms=11.231
+query line 270: repeated variable ?x1 constrains source=target
+automaton query=270 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=270 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=270 ms=0.061
+query_graph line=270 labels=1 forward=1 transposed=1 load_ms=1231.803 transpose_ms=11.764
+query line 270: direction=reverse sources=356690/91601734 forward=10064398 reverse=356690 candidate batch sources
+automaton query=271 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=271 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=271 ms=0.086
+query_graph line=271 labels=1 forward=0 transposed=1 load_ms=1240.795 transpose_ms=10.079
+automaton query=272 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=272 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=272 ms=0.046
+query_graph line=272 labels=1 forward=0 transposed=1 load_ms=1233.501 transpose_ms=10.312
+automaton query=273 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=273 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=273 ms=0.049
+query_graph line=273 labels=1 forward=0 transposed=1 load_ms=1234.578 transpose_ms=10.313
+automaton query=274 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=274 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=274 ms=0.047
+query_graph line=274 labels=1 forward=0 transposed=1 load_ms=1236.934 transpose_ms=9.991
+automaton query=275 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=275 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=275 ms=0.048
+query_graph line=275 labels=1 forward=0 transposed=1 load_ms=1237.402 transpose_ms=10.182
+automaton query=276 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=276 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=276 ms=0.069
+query_graph line=276 labels=2 forward=0 transposed=2 load_ms=2565.161 transpose_ms=29.381
+automaton query=277 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=277 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=277 ms=0.072
+query_graph line=277 labels=2 forward=0 transposed=2 load_ms=5985.268 transpose_ms=84.585
+automaton query=278 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=278 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=278 ms=0.071
+query_graph line=278 labels=1 forward=0 transposed=1 load_ms=1237.534 transpose_ms=10.109
+automaton query=279 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=279 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=279 ms=0.070
+query_graph line=279 labels=2 forward=0 transposed=2 load_ms=2081.928 transpose_ms=18.410
+query line 280: graph label P1559 is absent; its transitions denote an empty relation
+automaton query=281 direction=forward input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton query=281 direction=reverse input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton_setup query=281 ms=0.062
+query_graph line=281 labels=2 forward=2 transposed=2 load_ms=2039.410 transpose_ms=13.548
+query line 281: direction=forward sources=1126579/91601734 forward=1126579 reverse=1129044 candidate batch sources
+automaton query=282 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=282 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=282 ms=0.079
+query_graph line=282 labels=1 forward=1 transposed=1 load_ms=758.044 transpose_ms=6.550
+query line 282: direction=reverse sources=72750/91601734 forward=390012 reverse=72750 candidate batch sources
+automaton query=283 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=283 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=283 ms=0.405
+query_graph line=283 labels=2 forward=0 transposed=2 load_ms=1887.508 transpose_ms=15.523
+automaton query=284 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=284 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=284 ms=0.072
+query_graph line=284 labels=2 forward=0 transposed=2 load_ms=1669.783 transpose_ms=15.739
+automaton query=285 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=285 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=285 ms=0.067
+query_graph line=285 labels=1 forward=0 transposed=1 load_ms=880.770 transpose_ms=7.527
+automaton query=286 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=286 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=286 ms=0.075
+query_graph line=286 labels=1 forward=0 transposed=1 load_ms=883.304 transpose_ms=7.549
+automaton query=287 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=287 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=287 ms=0.067
+query_graph line=287 labels=1 forward=0 transposed=1 load_ms=880.014 transpose_ms=7.591
+automaton query=288 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=288 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=288 ms=0.068
+query_graph line=288 labels=1 forward=0 transposed=1 load_ms=883.679 transpose_ms=7.559
+automaton query=289 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=289 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=289 ms=0.067
+query_graph line=289 labels=1 forward=0 transposed=1 load_ms=886.092 transpose_ms=7.559
+automaton query=290 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=290 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=290 ms=0.066
+query_graph line=290 labels=1 forward=0 transposed=1 load_ms=877.399 transpose_ms=7.515
+automaton query=291 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=291 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=291 ms=0.066
+query_graph line=291 labels=1 forward=0 transposed=1 load_ms=878.897 transpose_ms=7.572
+automaton query=292 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=292 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=292 ms=0.066
+query_graph line=292 labels=1 forward=0 transposed=1 load_ms=882.182 transpose_ms=7.563
+automaton query=293 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=293 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=293 ms=0.067
+query_graph line=293 labels=1 forward=0 transposed=1 load_ms=879.376 transpose_ms=7.533
+automaton query=294 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=294 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=294 ms=0.065
+query_graph line=294 labels=1 forward=0 transposed=1 load_ms=879.549 transpose_ms=7.511
+automaton query=295 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=295 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=295 ms=0.067
+query_graph line=295 labels=1 forward=0 transposed=1 load_ms=880.471 transpose_ms=7.574
+automaton query=296 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=296 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=296 ms=0.044
+query_graph line=296 labels=1 forward=0 transposed=1 load_ms=879.685 transpose_ms=7.532
+automaton query=297 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=297 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=297 ms=0.042
+query_graph line=297 labels=1 forward=0 transposed=1 load_ms=878.796 transpose_ms=7.594
+automaton query=298 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=298 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=298 ms=0.043
+query_graph line=298 labels=1 forward=0 transposed=1 load_ms=877.219 transpose_ms=7.544
+automaton query=299 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=299 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=299 ms=0.045
+query_graph line=299 labels=1 forward=0 transposed=1 load_ms=881.314 transpose_ms=7.483
+automaton query=300 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=300 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=300 ms=0.046
+query_graph line=300 labels=1 forward=0 transposed=1 load_ms=878.065 transpose_ms=7.568
+automaton query=301 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=301 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=301 ms=0.067
+query_graph line=301 labels=1 forward=0 transposed=1 load_ms=881.724 transpose_ms=7.624
+automaton query=302 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=302 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=302 ms=0.074
+query_graph line=302 labels=1 forward=0 transposed=1 load_ms=879.128 transpose_ms=7.526
+automaton query=303 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=303 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=303 ms=0.067
+query_graph line=303 labels=1 forward=0 transposed=1 load_ms=883.073 transpose_ms=7.616
+automaton query=304 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=304 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=304 ms=0.068
+query_graph line=304 labels=1 forward=0 transposed=1 load_ms=878.888 transpose_ms=7.557
+automaton query=305 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=305 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=305 ms=0.068
+query_graph line=305 labels=1 forward=0 transposed=1 load_ms=883.169 transpose_ms=7.543
+automaton query=306 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=306 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=306 ms=0.068
+query_graph line=306 labels=1 forward=0 transposed=1 load_ms=877.766 transpose_ms=7.535
+query line 307: graph label P225 is absent; its transitions denote an empty relation
+automaton query=307 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=307 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=307 ms=0.067
+query_graph line=307 labels=1 forward=1 transposed=1 load_ms=879.171 transpose_ms=7.569
+query line 307: direction=reverse sources=0/91601734 forward=3083847 reverse=0 candidate batch sources
+automaton query=308 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=308 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=308 ms=0.066
+query_graph line=308 labels=1 forward=0 transposed=1 load_ms=1346.380 transpose_ms=19.303
+automaton query=309 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=309 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=309 ms=0.068
+query_graph line=309 labels=1 forward=0 transposed=1 load_ms=1345.394 transpose_ms=19.327
+automaton query=310 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=310 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=310 ms=0.067
+query_graph line=310 labels=1 forward=0 transposed=1 load_ms=1345.544 transpose_ms=19.297
+automaton query=311 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=311 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=311 ms=0.068
+query_graph line=311 labels=1 forward=0 transposed=1 load_ms=1339.287 transpose_ms=19.292
+automaton query=312 direction=forward input_states=4 input_transitions=4 states=2 transitions=1 fallback=no
+automaton query=312 direction=reverse input_states=4 input_transitions=4 states=2 transitions=1 fallback=no
+automaton_setup query=312 ms=0.068
+query_graph line=312 labels=1 forward=0 transposed=1 load_ms=1353.860 transpose_ms=19.257
+automaton query=313 direction=forward input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton query=313 direction=reverse input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton_setup query=313 ms=0.069
+query_graph line=313 labels=2 forward=0 transposed=2 load_ms=2525.577 transpose_ms=26.557
+automaton query=314 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=314 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=314 ms=0.070
+query_graph line=314 labels=2 forward=0 transposed=2 load_ms=1606.843 transpose_ms=15.470
+automaton query=315 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=315 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=315 ms=0.072
+query_graph line=315 labels=2 forward=0 transposed=2 load_ms=2132.317 transpose_ms=17.718
+automaton query=316 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=316 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=316 ms=0.070
+query_graph line=316 labels=2 forward=0 transposed=2 load_ms=2120.961 transpose_ms=17.513
+automaton query=317 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=317 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=317 ms=0.070
+query_graph line=317 labels=2 forward=0 transposed=2 load_ms=2109.879 transpose_ms=17.694
+query line 318: graph label P625 is absent; its transitions denote an empty relation
+automaton query=318 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=318 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=318 ms=0.062
+query_graph line=318 labels=1 forward=1 transposed=1 load_ms=888.875 transpose_ms=7.577
+query line 318: direction=reverse sources=0/91601734 forward=2785900 reverse=0 candidate batch sources
+query line 319: graph label P2044 is absent; its transitions denote an empty relation
+query line 319: graph label P2048 is absent; its transitions denote an empty relation
+automaton query=320 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=320 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=320 ms=0.038
+query_graph line=320 labels=1 forward=0 transposed=1 load_ms=799.094 transpose_ms=6.946
+automaton query=321 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=321 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=321 ms=0.047
+query_graph line=321 labels=1 forward=0 transposed=1 load_ms=859.146 transpose_ms=8.783
+automaton query=322 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=322 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=322 ms=0.043
+query_graph line=322 labels=1 forward=0 transposed=1 load_ms=861.807 transpose_ms=8.799
+automaton query=323 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=323 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=323 ms=0.044
+query_graph line=323 labels=1 forward=0 transposed=1 load_ms=856.737 transpose_ms=8.761
+automaton query=324 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=324 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=324 ms=0.044
+query_graph line=324 labels=1 forward=0 transposed=1 load_ms=856.651 transpose_ms=8.786
+automaton query=325 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=325 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=325 ms=0.067
+query_graph line=325 labels=1 forward=0 transposed=1 load_ms=855.800 transpose_ms=8.804
+automaton query=326 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=326 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=326 ms=0.067
+query_graph line=326 labels=1 forward=0 transposed=1 load_ms=858.072 transpose_ms=8.808
+automaton query=327 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=327 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=327 ms=0.073
+query_graph line=327 labels=1 forward=0 transposed=1 load_ms=858.797 transpose_ms=8.813
+automaton query=328 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=328 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=328 ms=0.066
+query_graph line=328 labels=1 forward=0 transposed=1 load_ms=859.062 transpose_ms=8.797
+automaton query=329 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=329 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=329 ms=0.065
+query_graph line=329 labels=1 forward=0 transposed=1 load_ms=858.591 transpose_ms=8.737
+automaton query=330 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=330 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=330 ms=0.067
+query_graph line=330 labels=1 forward=0 transposed=1 load_ms=864.043 transpose_ms=8.785
+automaton query=331 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=331 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=331 ms=0.064
+query_graph line=331 labels=1 forward=0 transposed=1 load_ms=863.520 transpose_ms=8.827
+automaton query=332 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=332 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=332 ms=0.043
+query_graph line=332 labels=1 forward=0 transposed=1 load_ms=864.333 transpose_ms=8.777
+automaton query=333 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=333 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=333 ms=0.047
+query_graph line=333 labels=1 forward=0 transposed=1 load_ms=869.156 transpose_ms=8.757
+automaton query=334 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=334 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=334 ms=0.043
+query_graph line=334 labels=1 forward=0 transposed=1 load_ms=863.859 transpose_ms=8.781
+automaton query=335 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=335 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=335 ms=0.046
+query_graph line=335 labels=1 forward=0 transposed=1 load_ms=869.950 transpose_ms=8.807
+automaton query=336 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=336 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=336 ms=0.044
+query_graph line=336 labels=1 forward=0 transposed=1 load_ms=863.932 transpose_ms=8.787
+automaton query=337 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=337 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=337 ms=0.044
+query_graph line=337 labels=1 forward=0 transposed=1 load_ms=866.068 transpose_ms=8.794
+automaton query=338 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=338 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=338 ms=0.068
+query_graph line=338 labels=1 forward=0 transposed=1 load_ms=864.111 transpose_ms=8.791
+automaton query=339 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=339 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=339 ms=0.067
+query_graph line=339 labels=1 forward=0 transposed=1 load_ms=871.040 transpose_ms=8.776
+automaton query=340 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=340 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=340 ms=0.071
+query_graph line=340 labels=1 forward=0 transposed=1 load_ms=868.453 transpose_ms=8.781
+automaton query=341 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=341 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=341 ms=0.068
+query_graph line=341 labels=1 forward=0 transposed=1 load_ms=866.896 transpose_ms=8.816
+automaton query=342 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=342 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=342 ms=0.066
+query_graph line=342 labels=1 forward=0 transposed=1 load_ms=863.210 transpose_ms=8.829
+automaton query=343 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=343 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=343 ms=0.064
+query_graph line=343 labels=1 forward=0 transposed=1 load_ms=866.503 transpose_ms=8.823
+automaton query=344 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=344 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=344 ms=0.044
+query_graph line=344 labels=1 forward=0 transposed=1 load_ms=867.280 transpose_ms=8.694
+automaton query=345 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=345 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=345 ms=0.071
+query_graph line=345 labels=1 forward=0 transposed=1 load_ms=861.518 transpose_ms=8.742
+automaton query=346 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=346 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=346 ms=0.067
+query_graph line=346 labels=1 forward=0 transposed=1 load_ms=857.301 transpose_ms=8.747
+automaton query=347 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=347 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=347 ms=0.067
+query_graph line=347 labels=1 forward=0 transposed=1 load_ms=857.721 transpose_ms=8.761
+automaton query=348 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=348 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=348 ms=0.067
+query_graph line=348 labels=1 forward=0 transposed=1 load_ms=862.310 transpose_ms=8.778
+automaton query=349 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=349 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=349 ms=0.067
+query_graph line=349 labels=1 forward=0 transposed=1 load_ms=859.090 transpose_ms=8.822
+automaton query=350 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=350 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=350 ms=0.067
+query_graph line=350 labels=1 forward=0 transposed=1 load_ms=859.519 transpose_ms=8.803
+automaton query=351 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=351 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=351 ms=0.065
+query_graph line=351 labels=1 forward=0 transposed=1 load_ms=859.043 transpose_ms=8.838
+automaton query=352 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=352 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=352 ms=0.068
+query_graph line=352 labels=1 forward=0 transposed=1 load_ms=860.419 transpose_ms=8.813
+automaton query=353 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=353 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=353 ms=0.074
+query_graph line=353 labels=1 forward=0 transposed=1 load_ms=859.372 transpose_ms=8.800
+automaton query=354 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=354 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=354 ms=0.066
+query_graph line=354 labels=1 forward=0 transposed=1 load_ms=864.734 transpose_ms=8.764
+automaton query=355 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=355 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=355 ms=0.068
+query_graph line=355 labels=1 forward=0 transposed=1 load_ms=864.214 transpose_ms=8.813
+automaton query=356 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=356 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=356 ms=0.042
+query_graph line=356 labels=1 forward=0 transposed=1 load_ms=861.277 transpose_ms=8.790
+automaton query=357 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=357 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=357 ms=0.044
+query_graph line=357 labels=1 forward=0 transposed=1 load_ms=860.163 transpose_ms=8.794
+automaton query=358 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=358 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=358 ms=0.067
+query_graph line=358 labels=1 forward=0 transposed=1 load_ms=864.170 transpose_ms=8.847
+query line 359: repeated variable ?x1 constrains source=target
+automaton query=359 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=359 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=359 ms=0.061
+query_graph line=359 labels=1 forward=1 transposed=1 load_ms=861.432 transpose_ms=8.760
+query line 359: direction=reverse sources=131038/91601734 forward=2528769 reverse=131038 candidate batch sources
+automaton query=360 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=360 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=360 ms=0.085
+query_graph line=360 labels=1 forward=0 transposed=1 load_ms=878.933 transpose_ms=8.685
+automaton query=361 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=361 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=361 ms=0.068
+query_graph line=361 labels=1 forward=0 transposed=1 load_ms=872.735 transpose_ms=8.876
+automaton query=362 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=362 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=362 ms=0.069
+query_graph line=362 labels=1 forward=0 transposed=1 load_ms=874.704 transpose_ms=8.834
+automaton query=363 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=363 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=363 ms=0.067
+query_graph line=363 labels=1 forward=0 transposed=1 load_ms=868.784 transpose_ms=8.803
+automaton query=364 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=364 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=364 ms=0.067
+query_graph line=364 labels=1 forward=0 transposed=1 load_ms=869.944 transpose_ms=8.758
+automaton query=365 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=365 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=365 ms=0.070
+query_graph line=365 labels=1 forward=0 transposed=1 load_ms=867.122 transpose_ms=8.828
+automaton query=366 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=366 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=366 ms=0.066
+query_graph line=366 labels=1 forward=0 transposed=1 load_ms=867.549 transpose_ms=8.712
+automaton query=367 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=367 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=367 ms=0.057
+query_graph line=367 labels=1 forward=0 transposed=1 load_ms=864.564 transpose_ms=8.866
+automaton query=368 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=368 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=368 ms=0.044
+query_graph line=368 labels=1 forward=0 transposed=1 load_ms=872.106 transpose_ms=8.862
+automaton query=369 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=369 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=369 ms=0.044
+query_graph line=369 labels=1 forward=0 transposed=1 load_ms=861.849 transpose_ms=8.855
+automaton query=370 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=370 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=370 ms=0.046
+query_graph line=370 labels=1 forward=0 transposed=1 load_ms=865.417 transpose_ms=8.842
+automaton query=371 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=371 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=371 ms=0.044
+query_graph line=371 labels=1 forward=0 transposed=1 load_ms=866.962 transpose_ms=8.720
+automaton query=372 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=372 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=372 ms=0.078
+query_graph line=372 labels=1 forward=0 transposed=1 load_ms=868.703 transpose_ms=8.725
+automaton query=373 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=373 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=373 ms=0.066
+query_graph line=373 labels=1 forward=0 transposed=1 load_ms=963.256 transpose_ms=9.652
+automaton query=374 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=374 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=374 ms=0.070
+query_graph line=374 labels=2 forward=0 transposed=2 load_ms=2302.467 transpose_ms=28.971
+automaton query=375 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=375 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=375 ms=0.071
+query_graph line=375 labels=2 forward=0 transposed=2 load_ms=1826.936 transpose_ms=18.478
+automaton query=376 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=376 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=376 ms=0.071
+query_graph line=376 labels=1 forward=0 transposed=1 load_ms=4729.106 transpose_ms=74.582
+automaton query=377 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=377 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=377 ms=0.067
+query_graph line=377 labels=1 forward=0 transposed=1 load_ms=4734.344 transpose_ms=74.603
+automaton query=378 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=378 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=378 ms=0.069
+query_graph line=378 labels=1 forward=0 transposed=1 load_ms=4752.337 transpose_ms=74.555
+automaton query=379 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=379 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=379 ms=0.055
+query_graph line=379 labels=1 forward=0 transposed=1 load_ms=4738.161 transpose_ms=74.463
+automaton query=380 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=380 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=380 ms=0.067
+query_graph line=380 labels=1 forward=0 transposed=1 load_ms=4774.572 transpose_ms=74.700
+query line 381: fixed vertex Q22302160 is absent from the graph; result is empty
+automaton query=382 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=382 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=382 ms=0.062
+query_graph line=382 labels=1 forward=0 transposed=1 load_ms=4759.222 transpose_ms=74.505
+automaton query=383 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=383 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=383 ms=0.066
+query_graph line=383 labels=1 forward=0 transposed=1 load_ms=4749.884 transpose_ms=74.519
+automaton query=384 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=384 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=384 ms=0.068
+query_graph line=384 labels=1 forward=0 transposed=1 load_ms=4753.202 transpose_ms=74.484
+automaton query=385 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=385 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=385 ms=0.067
+query_graph line=385 labels=1 forward=0 transposed=1 load_ms=4742.478 transpose_ms=74.576
+automaton query=386 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=386 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=386 ms=0.067
+query_graph line=386 labels=1 forward=0 transposed=1 load_ms=4742.861 transpose_ms=74.535
+automaton query=387 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=387 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=387 ms=0.067
+query_graph line=387 labels=1 forward=0 transposed=1 load_ms=4767.166 transpose_ms=74.628
+automaton query=388 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=388 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=388 ms=0.067
+query_graph line=388 labels=1 forward=0 transposed=1 load_ms=4756.528 transpose_ms=74.457
+automaton query=389 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=389 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=389 ms=0.067
+query_graph line=389 labels=1 forward=0 transposed=1 load_ms=4749.840 transpose_ms=74.677
+automaton query=390 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=390 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=390 ms=0.067
+query_graph line=390 labels=1 forward=0 transposed=1 load_ms=4751.820 transpose_ms=74.534
+automaton query=391 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=391 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=391 ms=0.067
+query_graph line=391 labels=1 forward=0 transposed=1 load_ms=4735.666 transpose_ms=74.519
+automaton query=392 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=392 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=392 ms=0.043
+query_graph line=392 labels=1 forward=0 transposed=1 load_ms=4762.104 transpose_ms=74.489
+automaton query=393 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=393 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=393 ms=0.066
+query_graph line=393 labels=1 forward=0 transposed=1 load_ms=4751.532 transpose_ms=74.618
+automaton query=394 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=394 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=394 ms=0.068
+query_graph line=394 labels=1 forward=0 transposed=1 load_ms=4738.657 transpose_ms=74.514
+query line 395: fixed vertex QQ3231690 is absent from the graph; result is empty
+automaton query=396 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=396 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=396 ms=0.066
+query_graph line=396 labels=1 forward=0 transposed=1 load_ms=4742.230 transpose_ms=74.414
+automaton query=397 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=397 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=397 ms=0.067
+query_graph line=397 labels=1 forward=0 transposed=1 load_ms=4740.461 transpose_ms=74.618
+query line 398: graph label P271 is absent; its transitions denote an empty relation
+automaton query=398 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=398 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=398 ms=0.064
+query_graph line=398 labels=1 forward=0 transposed=1 load_ms=4759.352 transpose_ms=74.470
+automaton query=399 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=399 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=399 ms=0.071
+query_graph line=399 labels=2 forward=0 transposed=2 load_ms=5581.547 transpose_ms=82.959
+automaton query=400 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=400 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=400 ms=0.071
+query_graph line=400 labels=2 forward=0 transposed=2 load_ms=5597.633 transpose_ms=83.219
+automaton query=401 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=401 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=401 ms=0.072
+query_graph line=401 labels=2 forward=0 transposed=2 load_ms=5602.095 transpose_ms=83.189
+automaton query=402 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=402 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=402 ms=0.072
+query_graph line=402 labels=2 forward=0 transposed=2 load_ms=5609.903 transpose_ms=83.156
+automaton query=403 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=403 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=403 ms=0.073
+query_graph line=403 labels=2 forward=0 transposed=2 load_ms=5598.285 transpose_ms=83.147
+automaton query=404 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=404 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=404 ms=0.068
+query_graph line=404 labels=2 forward=0 transposed=2 load_ms=5594.575 transpose_ms=83.217
+automaton query=405 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=405 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=405 ms=0.074
+query_graph line=405 labels=2 forward=0 transposed=2 load_ms=5591.797 transpose_ms=83.205
+automaton query=406 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=406 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=406 ms=0.074
+query_graph line=406 labels=2 forward=0 transposed=2 load_ms=5655.166 transpose_ms=82.978
+automaton query=407 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=407 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=407 ms=0.072
+query_graph line=407 labels=2 forward=0 transposed=2 load_ms=5615.197 transpose_ms=83.174
+automaton query=408 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=408 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=408 ms=0.073
+query_graph line=408 labels=2 forward=0 transposed=2 load_ms=5620.574 transpose_ms=83.173
+automaton query=409 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=409 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=409 ms=0.072
+query_graph line=409 labels=2 forward=0 transposed=2 load_ms=5616.757 transpose_ms=83.173
+automaton query=410 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=410 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=410 ms=0.074
+query_graph line=410 labels=2 forward=0 transposed=2 load_ms=5647.981 transpose_ms=83.118
+automaton query=411 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=411 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=411 ms=0.079
+query_graph line=411 labels=2 forward=0 transposed=2 load_ms=5626.376 transpose_ms=83.156
+automaton query=412 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=412 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=412 ms=0.071
+query_graph line=412 labels=2 forward=0 transposed=2 load_ms=5644.958 transpose_ms=83.273
+automaton query=413 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=413 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=413 ms=0.071
+query_graph line=413 labels=2 forward=0 transposed=2 load_ms=5616.726 transpose_ms=83.215
+automaton query=414 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=414 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=414 ms=0.073
+query_graph line=414 labels=2 forward=0 transposed=2 load_ms=5610.345 transpose_ms=83.193
+automaton query=415 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=415 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=415 ms=0.074
+query_graph line=415 labels=2 forward=0 transposed=2 load_ms=5666.772 transpose_ms=82.858
+automaton query=416 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=416 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=416 ms=0.067
+query_graph line=416 labels=2 forward=0 transposed=2 load_ms=5621.820 transpose_ms=83.206
+automaton query=417 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=417 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=417 ms=0.076
+query_graph line=417 labels=2 forward=0 transposed=2 load_ms=5623.488 transpose_ms=83.111
+automaton query=418 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=418 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=418 ms=0.075
+query_graph line=418 labels=2 forward=0 transposed=2 load_ms=5627.881 transpose_ms=83.202
+automaton query=419 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=419 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=419 ms=0.072
+query_graph line=419 labels=2 forward=0 transposed=2 load_ms=5608.971 transpose_ms=83.061
+automaton query=420 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=420 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=420 ms=0.074
+query_graph line=420 labels=2 forward=0 transposed=2 load_ms=5614.969 transpose_ms=83.087
+automaton query=421 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=421 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=421 ms=0.073
+query_graph line=421 labels=2 forward=0 transposed=2 load_ms=5625.695 transpose_ms=83.225
+automaton query=422 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=422 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=422 ms=0.074
+query_graph line=422 labels=2 forward=0 transposed=2 load_ms=5594.249 transpose_ms=83.132
+automaton query=423 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=423 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=423 ms=0.070
+query_graph line=423 labels=2 forward=0 transposed=2 load_ms=5608.940 transpose_ms=83.126
+automaton query=424 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=424 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=424 ms=0.072
+query_graph line=424 labels=2 forward=0 transposed=2 load_ms=5609.702 transpose_ms=83.212
+query line 425: fixed vertex Q15619176 is absent from the graph; result is empty
+automaton query=426 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=426 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=426 ms=0.066
+query_graph line=426 labels=2 forward=0 transposed=2 load_ms=5621.648 transpose_ms=83.181
+automaton query=427 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=427 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=427 ms=0.075
+query_graph line=427 labels=2 forward=0 transposed=2 load_ms=5656.070 transpose_ms=83.200
+automaton query=428 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=428 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=428 ms=0.074
+query_graph line=428 labels=2 forward=0 transposed=2 load_ms=5596.807 transpose_ms=83.132
+automaton query=429 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=429 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=429 ms=0.057
+query_graph line=429 labels=2 forward=0 transposed=2 load_ms=5620.917 transpose_ms=83.326
+automaton query=430 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=430 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=430 ms=0.076
+query_graph line=430 labels=2 forward=0 transposed=2 load_ms=5626.630 transpose_ms=83.060
+automaton query=431 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=431 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=431 ms=0.073
+query_graph line=431 labels=2 forward=0 transposed=2 load_ms=5641.675 transpose_ms=83.132
+automaton query=432 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=432 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=432 ms=0.076
+query_graph line=432 labels=2 forward=0 transposed=2 load_ms=5606.197 transpose_ms=83.195
+automaton query=433 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=433 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=433 ms=0.074
+query_graph line=433 labels=2 forward=0 transposed=2 load_ms=5637.382 transpose_ms=83.241
+automaton query=434 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=434 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=434 ms=0.074
+query_graph line=434 labels=2 forward=0 transposed=2 load_ms=5604.695 transpose_ms=83.182
+automaton query=435 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=435 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=435 ms=0.072
+query_graph line=435 labels=2 forward=0 transposed=2 load_ms=5592.572 transpose_ms=83.226
+automaton query=436 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=436 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=436 ms=0.071
+query_graph line=436 labels=2 forward=0 transposed=2 load_ms=5616.781 transpose_ms=83.148
+query line 437: fixed vertex Q17519152 is absent from the graph; result is empty
+automaton query=438 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=438 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=438 ms=0.065
+query_graph line=438 labels=2 forward=0 transposed=2 load_ms=5618.360 transpose_ms=83.182
+automaton query=439 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=439 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=439 ms=0.073
+query_graph line=439 labels=2 forward=0 transposed=2 load_ms=5621.235 transpose_ms=83.116
+automaton query=440 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=440 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=440 ms=0.072
+query_graph line=440 labels=2 forward=0 transposed=2 load_ms=5616.496 transpose_ms=83.132
+automaton query=441 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=441 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=441 ms=0.081
+query_graph line=441 labels=2 forward=0 transposed=2 load_ms=5615.536 transpose_ms=83.144
+automaton query=442 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=442 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=442 ms=0.073
+query_graph line=442 labels=2 forward=0 transposed=2 load_ms=5616.837 transpose_ms=83.041
+automaton query=443 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=443 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=443 ms=0.071
+query_graph line=443 labels=2 forward=0 transposed=2 load_ms=5623.244 transpose_ms=83.162
+automaton query=444 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=444 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=444 ms=0.071
+query_graph line=444 labels=2 forward=0 transposed=2 load_ms=5627.350 transpose_ms=83.177
+automaton query=445 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=445 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=445 ms=0.073
+query_graph line=445 labels=2 forward=0 transposed=2 load_ms=5594.655 transpose_ms=83.054
+automaton query=446 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=446 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=446 ms=0.073
+query_graph line=446 labels=2 forward=0 transposed=2 load_ms=5625.161 transpose_ms=83.147
+automaton query=447 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=447 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=447 ms=0.073
+query_graph line=447 labels=2 forward=0 transposed=2 load_ms=5618.434 transpose_ms=83.187
+automaton query=448 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=448 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=448 ms=0.071
+query_graph line=448 labels=2 forward=0 transposed=2 load_ms=5626.923 transpose_ms=82.953
+automaton query=449 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=449 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=449 ms=0.073
+query_graph line=449 labels=2 forward=0 transposed=2 load_ms=5634.714 transpose_ms=83.235
+automaton query=450 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=450 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=450 ms=0.073
+query_graph line=450 labels=2 forward=0 transposed=2 load_ms=5607.628 transpose_ms=83.173
+automaton query=451 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=451 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=451 ms=0.072
+query_graph line=451 labels=2 forward=0 transposed=2 load_ms=5623.166 transpose_ms=83.148
+automaton query=452 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=452 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=452 ms=0.073
+query_graph line=452 labels=2 forward=0 transposed=2 load_ms=5654.385 transpose_ms=83.177
+automaton query=453 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=453 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=453 ms=0.080
+query_graph line=453 labels=2 forward=0 transposed=2 load_ms=5614.899 transpose_ms=83.083
+automaton query=454 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=454 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=454 ms=0.072
+query_graph line=454 labels=2 forward=0 transposed=2 load_ms=5639.191 transpose_ms=83.131
+automaton query=455 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=455 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=455 ms=0.073
+query_graph line=455 labels=2 forward=0 transposed=2 load_ms=5615.013 transpose_ms=83.115
+automaton query=456 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=456 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=456 ms=0.071
+query_graph line=456 labels=2 forward=0 transposed=2 load_ms=5605.064 transpose_ms=83.081
+automaton query=457 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=457 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=457 ms=0.073
+query_graph line=457 labels=2 forward=0 transposed=2 load_ms=5591.123 transpose_ms=83.149
+automaton query=458 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=458 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=458 ms=0.074
+query_graph line=458 labels=2 forward=0 transposed=2 load_ms=5621.990 transpose_ms=83.085
+automaton query=459 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=459 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=459 ms=0.074
+query_graph line=459 labels=2 forward=0 transposed=2 load_ms=5617.930 transpose_ms=83.100
+automaton query=460 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=460 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=460 ms=0.073
+query_graph line=460 labels=2 forward=0 transposed=2 load_ms=5633.613 transpose_ms=83.148
+automaton query=461 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=461 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=461 ms=0.076
+query_graph line=461 labels=2 forward=0 transposed=2 load_ms=5625.038 transpose_ms=83.156
+automaton query=462 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=462 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=462 ms=0.082
+query_graph line=462 labels=2 forward=0 transposed=2 load_ms=5622.668 transpose_ms=82.904
+automaton query=463 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=463 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=463 ms=0.071
+query_graph line=463 labels=2 forward=0 transposed=2 load_ms=5580.303 transpose_ms=83.102
+automaton query=464 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=464 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=464 ms=0.073
+query_graph line=464 labels=2 forward=0 transposed=2 load_ms=5591.305 transpose_ms=83.117
+automaton query=465 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=465 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=465 ms=0.076
+query_graph line=465 labels=2 forward=0 transposed=2 load_ms=5617.338 transpose_ms=83.188
+automaton query=466 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=466 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=466 ms=0.073
+query_graph line=466 labels=2 forward=0 transposed=2 load_ms=5612.410 transpose_ms=83.165
+automaton query=467 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=467 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=467 ms=0.072
+query_graph line=467 labels=2 forward=0 transposed=2 load_ms=5613.783 transpose_ms=83.198
+query line 468: fixed vertex Q29637965 is absent from the graph; result is empty
+automaton query=469 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=469 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=469 ms=0.065
+query_graph line=469 labels=2 forward=0 transposed=2 load_ms=5630.792 transpose_ms=83.221
+automaton query=470 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=470 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=470 ms=0.072
+query_graph line=470 labels=2 forward=0 transposed=2 load_ms=5617.600 transpose_ms=83.167
+automaton query=471 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=471 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=471 ms=0.075
+query_graph line=471 labels=2 forward=0 transposed=2 load_ms=5621.599 transpose_ms=83.225
+automaton query=472 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=472 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=472 ms=0.074
+query_graph line=472 labels=2 forward=0 transposed=2 load_ms=5609.834 transpose_ms=83.303
+automaton query=473 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=473 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=473 ms=0.072
+query_graph line=473 labels=2 forward=0 transposed=2 load_ms=5596.880 transpose_ms=83.102
+automaton query=474 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=474 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=474 ms=0.074
+query_graph line=474 labels=2 forward=0 transposed=2 load_ms=5607.142 transpose_ms=82.725
+automaton query=475 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=475 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=475 ms=0.074
+query_graph line=475 labels=2 forward=0 transposed=2 load_ms=5594.398 transpose_ms=83.133
+automaton query=476 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=476 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=476 ms=0.073
+query_graph line=476 labels=2 forward=0 transposed=2 load_ms=5590.995 transpose_ms=82.721
+automaton query=477 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=477 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=477 ms=0.072
+query_graph line=477 labels=2 forward=0 transposed=2 load_ms=5604.707 transpose_ms=83.077
+automaton query=478 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=478 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=478 ms=0.067
+query_graph line=478 labels=2 forward=0 transposed=2 load_ms=5628.511 transpose_ms=83.194
+automaton query=479 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=479 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=479 ms=0.072
+query_graph line=479 labels=2 forward=0 transposed=2 load_ms=5626.283 transpose_ms=83.139
+automaton query=480 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=480 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=480 ms=0.071
+query_graph line=480 labels=2 forward=0 transposed=2 load_ms=5609.360 transpose_ms=83.174
+automaton query=481 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=481 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=481 ms=0.071
+query_graph line=481 labels=2 forward=0 transposed=2 load_ms=5615.580 transpose_ms=83.165
+automaton query=482 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=482 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=482 ms=0.073
+query_graph line=482 labels=2 forward=0 transposed=2 load_ms=5628.973 transpose_ms=83.142
+automaton query=483 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=483 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=483 ms=0.075
+query_graph line=483 labels=2 forward=0 transposed=2 load_ms=5617.273 transpose_ms=83.142
+automaton query=484 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=484 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=484 ms=0.072
+query_graph line=484 labels=2 forward=0 transposed=2 load_ms=5597.133 transpose_ms=83.210
+automaton query=485 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=485 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=485 ms=0.072
+query_graph line=485 labels=2 forward=0 transposed=2 load_ms=5638.402 transpose_ms=83.159
+automaton query=486 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=486 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=486 ms=0.073
+query_graph line=486 labels=2 forward=0 transposed=2 load_ms=5635.854 transpose_ms=82.650
+automaton query=487 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=487 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=487 ms=0.076
+query_graph line=487 labels=2 forward=0 transposed=2 load_ms=5614.999 transpose_ms=83.084
+automaton query=488 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=488 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=488 ms=0.070
+query_graph line=488 labels=2 forward=0 transposed=2 load_ms=5595.105 transpose_ms=83.115
+automaton query=489 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=489 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=489 ms=0.072
+query_graph line=489 labels=2 forward=0 transposed=2 load_ms=5601.115 transpose_ms=83.118
+automaton query=490 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=490 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=490 ms=0.062
+query_graph line=490 labels=2 forward=0 transposed=2 load_ms=5594.858 transpose_ms=83.180
+automaton query=491 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=491 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=491 ms=0.073
+query_graph line=491 labels=2 forward=0 transposed=2 load_ms=5606.678 transpose_ms=83.074
+automaton query=492 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=492 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=492 ms=0.075
+query_graph line=492 labels=2 forward=0 transposed=2 load_ms=5623.917 transpose_ms=83.239
+automaton query=493 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=493 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=493 ms=0.074
+query_graph line=493 labels=2 forward=0 transposed=2 load_ms=5649.079 transpose_ms=83.103
+automaton query=494 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=494 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=494 ms=0.073
+query_graph line=494 labels=2 forward=0 transposed=2 load_ms=5621.814 transpose_ms=83.162
+automaton query=495 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=495 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=495 ms=0.074
+query_graph line=495 labels=2 forward=0 transposed=2 load_ms=5655.580 transpose_ms=83.110
+automaton query=496 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=496 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=496 ms=0.075
+query_graph line=496 labels=2 forward=0 transposed=2 load_ms=5627.330 transpose_ms=83.171
+automaton query=497 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=497 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=497 ms=0.075
+query_graph line=497 labels=2 forward=0 transposed=2 load_ms=5634.194 transpose_ms=83.086
+automaton query=498 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=498 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=498 ms=0.079
+query_graph line=498 labels=2 forward=0 transposed=2 load_ms=5603.560 transpose_ms=83.139
+automaton query=499 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=499 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=499 ms=0.077
+query_graph line=499 labels=2 forward=0 transposed=2 load_ms=5586.038 transpose_ms=83.277
+automaton query=500 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=500 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=500 ms=0.074
+query_graph line=500 labels=2 forward=0 transposed=2 load_ms=5616.702 transpose_ms=83.087
+automaton query=501 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=501 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=501 ms=0.072
+query_graph line=501 labels=2 forward=0 transposed=2 load_ms=5646.600 transpose_ms=83.174
+automaton query=502 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=502 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=502 ms=0.064
+query_graph line=502 labels=2 forward=0 transposed=2 load_ms=5631.811 transpose_ms=83.148
+automaton query=503 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=503 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=503 ms=0.076
+query_graph line=503 labels=2 forward=0 transposed=2 load_ms=5623.893 transpose_ms=83.010
+automaton query=504 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=504 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=504 ms=0.072
+query_graph line=504 labels=2 forward=0 transposed=2 load_ms=5611.247 transpose_ms=83.155
+automaton query=505 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=505 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=505 ms=0.074
+query_graph line=505 labels=2 forward=0 transposed=2 load_ms=5608.438 transpose_ms=83.051
+query line 506: fixed vertex Q719456 is absent from the graph; result is empty
+automaton query=507 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=507 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=507 ms=0.065
+query_graph line=507 labels=2 forward=0 transposed=2 load_ms=5615.085 transpose_ms=83.181
+automaton query=508 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=508 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=508 ms=0.073
+query_graph line=508 labels=2 forward=0 transposed=2 load_ms=5635.577 transpose_ms=83.106
+automaton query=509 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=509 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=509 ms=0.073
+query_graph line=509 labels=2 forward=0 transposed=2 load_ms=5615.713 transpose_ms=83.154
+automaton query=510 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=510 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=510 ms=0.074
+query_graph line=510 labels=2 forward=0 transposed=2 load_ms=5594.087 transpose_ms=83.183
+automaton query=511 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=511 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=511 ms=0.074
+query_graph line=511 labels=2 forward=0 transposed=2 load_ms=5625.692 transpose_ms=82.617
+automaton query=512 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=512 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=512 ms=0.075
+query_graph line=512 labels=2 forward=0 transposed=2 load_ms=5614.987 transpose_ms=83.131
+automaton query=513 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=513 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=513 ms=0.075
+query_graph line=513 labels=2 forward=0 transposed=2 load_ms=5650.244 transpose_ms=83.305
+automaton query=514 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=514 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=514 ms=0.072
+query_graph line=514 labels=2 forward=0 transposed=2 load_ms=5621.860 transpose_ms=83.052
+automaton query=515 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=515 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=515 ms=0.048
+query_graph line=515 labels=2 forward=0 transposed=2 load_ms=5614.362 transpose_ms=83.130
+automaton query=516 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=516 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=516 ms=0.074
+query_graph line=516 labels=2 forward=0 transposed=2 load_ms=5621.364 transpose_ms=83.179
+automaton query=517 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=517 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=517 ms=0.078
+query_graph line=517 labels=2 forward=0 transposed=2 load_ms=5614.877 transpose_ms=83.115
+automaton query=518 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=518 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=518 ms=0.074
+query_graph line=518 labels=2 forward=0 transposed=2 load_ms=5586.940 transpose_ms=83.149
+automaton query=519 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=519 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=519 ms=0.075
+query_graph line=519 labels=2 forward=0 transposed=2 load_ms=5622.999 transpose_ms=83.207
+automaton query=520 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=520 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=520 ms=0.075
+query_graph line=520 labels=2 forward=0 transposed=2 load_ms=5618.227 transpose_ms=83.180
+automaton query=521 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=521 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=521 ms=0.075
+query_graph line=521 labels=2 forward=0 transposed=2 load_ms=5643.361 transpose_ms=83.169
+automaton query=522 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=522 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=522 ms=0.073
+query_graph line=522 labels=2 forward=0 transposed=2 load_ms=5624.163 transpose_ms=83.182
+automaton query=523 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=523 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=523 ms=0.072
+query_graph line=523 labels=2 forward=0 transposed=2 load_ms=5616.035 transpose_ms=83.156
+automaton query=524 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=524 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=524 ms=0.074
+query_graph line=524 labels=2 forward=0 transposed=2 load_ms=5600.707 transpose_ms=83.167
+automaton query=525 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=525 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=525 ms=0.076
+query_graph line=525 labels=2 forward=0 transposed=2 load_ms=5653.893 transpose_ms=83.128
+automaton query=526 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=526 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=526 ms=0.073
+query_graph line=526 labels=2 forward=0 transposed=2 load_ms=5618.796 transpose_ms=83.088
+query line 527: fixed vertex P580 is absent from the graph; result is empty
+automaton query=528 direction=forward input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton query=528 direction=reverse input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton_setup query=528 ms=0.042
+query_graph line=528 labels=2 forward=0 transposed=2 load_ms=5598.418 transpose_ms=83.130
+automaton query=529 direction=forward input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton query=529 direction=reverse input_states=6 input_transitions=15 states=3 transitions=3 fallback=no
+automaton_setup query=529 ms=0.073
+query_graph line=529 labels=2 forward=0 transposed=2 load_ms=5637.916 transpose_ms=83.089
+automaton query=530 direction=forward input_states=6 input_transitions=10 states=3 transitions=2 fallback=no
+automaton query=530 direction=reverse input_states=6 input_transitions=10 states=3 transitions=3 fallback=no
+automaton_setup query=530 ms=0.072
+query_graph line=530 labels=2 forward=0 transposed=2 load_ms=5629.152 transpose_ms=83.155
+automaton query=531 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=531 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=531 ms=0.072
+query_graph line=531 labels=1 forward=0 transposed=1 load_ms=4754.514 transpose_ms=74.534
+automaton query=532 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=532 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=532 ms=0.069
+query_graph line=532 labels=2 forward=0 transposed=2 load_ms=5630.885 transpose_ms=83.109
+automaton query=533 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=533 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=533 ms=0.071
+query_graph line=533 labels=2 forward=0 transposed=2 load_ms=5638.556 transpose_ms=83.169
+automaton query=534 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=534 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=534 ms=0.075
+query_graph line=534 labels=2 forward=0 transposed=2 load_ms=5653.654 transpose_ms=83.193
+automaton query=535 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=535 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=535 ms=0.073
+query_graph line=535 labels=2 forward=0 transposed=2 load_ms=5599.246 transpose_ms=83.192
+automaton query=536 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=536 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=536 ms=0.071
+query_graph line=536 labels=2 forward=0 transposed=2 load_ms=5616.527 transpose_ms=83.274
+query line 537: fixed vertex Q29637965 is absent from the graph; result is empty
+automaton query=538 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=538 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=538 ms=0.065
+query_graph line=538 labels=2 forward=0 transposed=2 load_ms=5629.953 transpose_ms=83.192
+automaton query=539 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=539 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=539 ms=0.070
+query_graph line=539 labels=2 forward=0 transposed=2 load_ms=5620.717 transpose_ms=83.165
+automaton query=540 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=540 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=540 ms=0.068
+query_graph line=540 labels=2 forward=0 transposed=2 load_ms=5625.317 transpose_ms=83.090
+automaton query=541 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=541 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=541 ms=0.071
+query_graph line=541 labels=2 forward=0 transposed=2 load_ms=5615.290 transpose_ms=83.170
+automaton query=542 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=542 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=542 ms=0.071
+query_graph line=542 labels=2 forward=0 transposed=2 load_ms=5609.086 transpose_ms=83.269
+query line 543: graph label P373 is absent; its transitions denote an empty relation
+automaton query=543 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=543 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=543 ms=0.065
+query_graph line=543 labels=1 forward=1 transposed=1 load_ms=4749.784 transpose_ms=74.542
+query line 543: direction=reverse sources=0/91601734 forward=90383192 reverse=0 candidate batch sources
+automaton query=544 direction=forward input_states=8 input_transitions=20 states=3 transitions=3 fallback=no
+automaton query=544 direction=reverse input_states=8 input_transitions=20 states=3 transitions=3 fallback=no
+automaton_setup query=544 ms=0.074
+query_graph line=544 labels=2 forward=0 transposed=2 load_ms=5597.267 transpose_ms=83.217
+automaton query=545 direction=forward input_states=10 input_transitions=29 states=2 transitions=2 fallback=no
+automaton query=545 direction=reverse input_states=10 input_transitions=29 states=2 transitions=2 fallback=no
+automaton_setup query=545 ms=0.076
+query_graph line=545 labels=2 forward=0 transposed=2 load_ms=5599.948 transpose_ms=83.197
+automaton query=546 direction=forward input_states=8 input_transitions=12 states=3 transitions=2 fallback=no
+automaton query=546 direction=reverse input_states=8 input_transitions=12 states=3 transitions=3 fallback=no
+automaton_setup query=546 ms=0.073
+query_graph line=546 labels=2 forward=0 transposed=2 load_ms=5624.780 transpose_ms=83.128
+automaton query=547 direction=forward input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton query=547 direction=reverse input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton_setup query=547 ms=0.071
+query_graph line=547 labels=2 forward=0 transposed=2 load_ms=5620.889 transpose_ms=83.162
+automaton query=548 direction=forward input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton query=548 direction=reverse input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton_setup query=548 ms=0.071
+query_graph line=548 labels=2 forward=0 transposed=2 load_ms=5608.202 transpose_ms=83.153
+automaton query=549 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=549 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=549 ms=0.069
+query_graph line=549 labels=1 forward=0 transposed=1 load_ms=932.274 transpose_ms=8.010
+automaton query=550 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=550 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=550 ms=0.066
+query_graph line=550 labels=1 forward=0 transposed=1 load_ms=923.972 transpose_ms=8.138
+automaton query=551 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=551 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=551 ms=0.068
+query_graph line=551 labels=1 forward=0 transposed=1 load_ms=925.163 transpose_ms=8.076
+query line 552: graph label P218 is absent; its transitions denote an empty relation
+automaton query=552 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=552 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=552 ms=0.040
+query_graph line=552 labels=1 forward=1 transposed=1 load_ms=739.509 transpose_ms=6.217
+query line 552: direction=reverse sources=0/91601734 forward=13106 reverse=0 candidate batch sources
+automaton query=553 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=553 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=553 ms=0.042
+query_graph line=553 labels=1 forward=0 transposed=1 load_ms=794.273 transpose_ms=6.921
+automaton query=554 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=554 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=554 ms=0.043
+query_graph line=554 labels=1 forward=0 transposed=1 load_ms=790.726 transpose_ms=6.905
+automaton query=555 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=555 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=555 ms=0.045
+query_graph line=555 labels=1 forward=0 transposed=1 load_ms=776.869 transpose_ms=6.255
+automaton query=556 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=556 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=556 ms=0.067
+query_graph line=556 labels=1 forward=0 transposed=1 load_ms=799.623 transpose_ms=6.847
+automaton query=557 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=557 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=557 ms=0.068
+query_graph line=557 labels=1 forward=0 transposed=1 load_ms=789.136 transpose_ms=6.877
+automaton query=558 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=558 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=558 ms=0.067
+query_graph line=558 labels=1 forward=0 transposed=1 load_ms=795.493 transpose_ms=6.870
+automaton query=559 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=559 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=559 ms=0.072
+query_graph line=559 labels=1 forward=0 transposed=1 load_ms=797.017 transpose_ms=6.946
+automaton query=560 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=560 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=560 ms=0.069
+query_graph line=560 labels=1 forward=0 transposed=1 load_ms=796.309 transpose_ms=6.933
+query line 561: repeated variable ?x1 constrains source=target
+automaton query=561 direction=forward input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton query=561 direction=reverse input_states=4 input_transitions=9 states=2 transitions=2 fallback=no
+automaton_setup query=561 ms=0.295
+query_graph line=561 labels=1 forward=1 transposed=1 load_ms=794.894 transpose_ms=6.948
+query line 561: direction=forward sources=717764/91601734 forward=717764 reverse=883459 candidate batch sources
+automaton query=562 direction=forward input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton query=562 direction=reverse input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton_setup query=562 ms=0.082
+query_graph line=562 labels=2 forward=2 transposed=2 load_ms=1473.286 transpose_ms=11.421
+query line 562: direction=reverse sources=20618/91601734 forward=171168 reverse=20618 candidate batch sources
+automaton query=563 direction=forward input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton query=563 direction=reverse input_states=6 input_transitions=8 states=2 transitions=2 fallback=no
+automaton_setup query=563 ms=0.047
+query_graph line=563 labels=2 forward=2 transposed=2 load_ms=2021.618 transpose_ms=11.871
+query line 563: direction=reverse sources=94026/91601734 forward=814577 reverse=94026 candidate batch sources
+automaton query=564 direction=forward input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton query=564 direction=reverse input_states=4 input_transitions=9 states=1 transitions=1 fallback=no
+automaton_setup query=564 ms=0.046
+query_graph line=564 labels=1 forward=0 transposed=1 load_ms=827.068 transpose_ms=6.314
+query line 565: graph label P650 is absent; its transitions denote an empty relation
+automaton query=566 direction=forward input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton query=566 direction=reverse input_states=6 input_transitions=16 states=2 transitions=2 fallback=no
+automaton_setup query=566 ms=0.070
+query_graph line=566 labels=2 forward=0 transposed=2 load_ms=1954.459 transpose_ms=15.647
+automaton query=567 direction=forward input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton query=567 direction=reverse input_states=4 input_transitions=4 states=3 transitions=2 fallback=no
+automaton_setup query=567 ms=0.068
+query_graph line=567 labels=2 forward=0 transposed=2 load_ms=5754.352 transpose_ms=77.904

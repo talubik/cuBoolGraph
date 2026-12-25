@@ -3,6 +3,7 @@
 #include <cuda_runtime_api.h>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <nvToolsExt.h>
 #include <set>
 #include <stdexcept>
@@ -56,6 +57,54 @@ void free_vectors(const std::vector<cuBool_Vector>& vectors) noexcept {
 }
 
 } // namespace
+
+cuBool_Matrix project_rpq_source_batch_answers(
+        const std::vector<cuBool_Matrix>& answer,
+        const std::vector<cuBool_Index>& source_vertices,
+        cuBool_Index graph_size, const std::vector<cuBool_Index>& final_states,
+        bool same_vertex) {
+    if (source_vertices.empty() || graph_size == 0 ||
+        source_vertices.size() > std::numeric_limits<cuBool_Index>::max()) {
+        throw std::invalid_argument("invalid RPQ answer dimensions");
+    }
+    const auto batch_size = static_cast<cuBool_Index>(source_vertices.size());
+    for (cuBool_Index source : source_vertices) {
+        if (source >= graph_size) throw std::out_of_range("RPQ answer source is out of range");
+    }
+    for (cuBool_Index state : final_states) {
+        cuBool_Index rows = 0, cols = 0;
+        auto matrix = answer.at(state);
+        check_status(cuBool_Matrix_Nrows(matrix, &rows), "answer nrows");
+        check_status(cuBool_Matrix_Ncols(matrix, &cols), "answer ncols");
+        if (rows != batch_size || cols != graph_size) {
+            throw std::invalid_argument("RPQ answer shape does not match source mapping");
+        }
+    }
+    cuBool_Matrix result = nullptr, scratch = nullptr, mask = nullptr;
+    ScopeExit cleanup([&] {
+        for (auto matrix : {result, scratch, mask}) {
+            if (matrix != nullptr) cuBool_Matrix_Free(matrix);
+        }
+    });
+    check_status(cuBool_Matrix_New(&result, batch_size, graph_size), "create projected batch");
+    check_status(cuBool_Matrix_New(&scratch, batch_size, graph_size), "create projection scratch");
+    for (cuBool_Index state : final_states) {
+        check_status(cuBool_Matrix_EWiseAdd(scratch, result, answer.at(state), CUBOOL_HINT_NO),
+                     "union accepting batch states");
+        std::swap(result, scratch);
+    }
+    if (same_vertex) {
+        std::vector<cuBool_Index> rows(batch_size);
+        for (cuBool_Index i = 0; i < batch_size; ++i) rows[i] = i;
+        check_status(cuBool_Matrix_New(&mask, batch_size, graph_size), "create same-vertex mask");
+        check_status(cuBool_Matrix_Build(mask, rows.data(), source_vertices.data(), batch_size,
+                                       CUBOOL_HINT_NO), "build same-vertex mask");
+        check_status(cuBool_Matrix_EWiseMult(scratch, result, mask, CUBOOL_HINT_NO),
+                     "project equal RPQ endpoints");
+        std::swap(result, scratch);
+    }
+    return std::exchange(result, nullptr);
+}
 
 cuBool_Matrix regular_path_query_with_transposed(
         // vector of sparse graph matrices for each label

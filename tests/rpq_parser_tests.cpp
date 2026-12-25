@@ -42,6 +42,17 @@ TEST(RpqParser, ParsesRpqBenchMetadata) {
     EXPECT_EQ(query.expression, "<references>/<cite>/<creator>");
 }
 
+TEST(RpqParser, RecognizesRepeatedEndpointVariablesWithoutChangingExpression) {
+    const auto same = parse_rpqbench_query("117,?x1 <a>/<a> ?x1");
+    EXPECT_TRUE(same.requires_equal_endpoints());
+    EXPECT_EQ(same.source.value, "x1");
+    EXPECT_EQ(same.target.value, "x1");
+    EXPECT_EQ(same.expression, "<a>/<a>");
+    EXPECT_FALSE(parse_rpqbench_query("1,?x1 <a> ?x2").requires_equal_endpoints());
+    EXPECT_FALSE(parse_rpqbench_query("1,<x1> <a> ?x1").requires_equal_endpoints());
+    EXPECT_FALSE(parse_rpqbench_query("1,?x1 <a> <x1>").requires_equal_endpoints());
+}
+
 TEST(RpqParser, CompilesConcatenationAndAlternation) {
     const auto automaton = parse_rpqbench_query(
             "1,?sub (<a>/<b>)|(<c>) ?obj").automaton;

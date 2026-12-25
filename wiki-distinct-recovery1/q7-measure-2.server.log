@@ -1,0 +1,42 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    <Q11629> ((<P279>/((<P279>)*|(<P31>)*))|(<P31>/((<P279>)*|(<P31>)*))) ?x1 .
+  }
+}
+
+Cancellation: 22 c76a3f11-1053-4878-b952-8ef356f8216b
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, <Q11629>, ?x1, ((:P279/((:P279)*|(:P31)*))|(:P31/((:P279)*|(:P31)*))))
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, <Q11629>, ?x1, ((:P279/((:P279)*|(:P31)*))|(:P31/((:P279)*|(:P31)*))))
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1)
+      DistinctHash()
+        Paths::Any::BFSEnum<true>()
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 64, reset: 0, results: 63]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1)
+      [begin: 1, next: 64, reset: 0, results: 63, processed: 63]
+      DistinctHash()
+        [begin: 1, next: 64, reset: 0, results: 63, idx_searches: 72]
+        Paths::Any::BFSEnum<true>()
+
+Results            : 1
+Parser duration    : 0.198934 ms
+Optimizer duration : 0.441789 ms
+Execution duration : 0.452499 ms

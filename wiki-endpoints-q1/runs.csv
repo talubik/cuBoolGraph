@@ -1,0 +1,5 @@
+query_id,query_line,kind,phase,repeat,status,actual,optimizer_ms,execution_ms,query_ms,client_wall_ms,exit_code,error,artifact_prefix
+1,1,con-any,warmup,1,error,6,,,,211.39626303920522,0,no server Execution timing with explicit units; inspect server log,q1-warmup-1
+1,1,con-any,measure,1,error,6,,,,6.372520001605153,0,no server Execution timing with explicit units; inspect server log,q1-measure-1
+1,1,con-any,measure,2,error,6,,,,5.753689038101584,0,no server Execution timing with explicit units; inspect server log,q1-measure-2
+1,1,con-any,measure,3,error,6,,,,5.430763005279005,0,no server Execution timing with explicit units; inspect server log,q1-measure-3

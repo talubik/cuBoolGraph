@@ -25,17 +25,19 @@
 
 #include "regular_path_query.hpp"
 #include "rpq_parser.hpp"
+#include "answer_mapping.hpp"
 
 namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 
 enum class BatchDirection { auto_select, forward, reverse };
-enum class TimeScope { compute, query };
+enum class TimeScope { compute, query, stages };
 
 struct Options {
     fs::path              graph_directory;
     fs::path              queries_file;
     std::optional<fs::path> expected_file;
+    std::optional<fs::path> output_pairs;
     uint32_t              warmup{3};
     uint32_t              repeat{10};
     std::optional<size_t> query_line;
@@ -51,7 +53,12 @@ struct Options {
     BatchDirection        batch_direction{BatchDirection::auto_select};
     TimeScope             time_scope{TimeScope::compute};
     bool                  profile_batches{false};
+    bool                  independent_endpoints{false};
 };
+
+bool needs_diagonal_answer(const RpqQuery& query, const Options& options) {
+    return !options.independent_endpoints && query.requires_equal_endpoints();
+}
 
 struct ExpectedResult {
     uint64_t id{};
@@ -71,15 +78,20 @@ struct ExpectedResult {
             << "  --repeat N        measured runs per query (default: 10)\n"
             << "  --query N         run only the 1-based query line N\n"
             << "  --backend NAME    gpu (default) or cpu\n"
+            << "  --endpoint-semantics NAME  sparql (default, same names constrain source=target)\n"
+            << "                             or independent (historical all-pairs behavior)\n"
             << "  --engine NAME     matrix (default), vectors, batches or auto\n"
             << "  --automaton NAME  nfa (default) or min-dfa\n"
             << "  --dfa-max-states N       subset construction limit (default: 4096)\n"
             << "  --dfa-max-transitions N  transition limit (default: 65536)\n"
             << "  --batch-size N    sources per batch for any-any (default: 128)\n"
             << "  --batch-direction NAME  auto (default), forward or reverse\n"
-            << "  --time-scope NAME  compute (default) or query (batches only)\n"
+            << "  --time-scope NAME  compute (default), query (batches only), or stages\n"
+            << "                     stages rebuilds from RAM each run; requires --download-output yes\n"
             << "  --profile-batches yes|no  synchronized batch phase statistics (default: no)\n"
-            << "  --download-output yes|no  transfer answer to CPU inside timing (default: no)\n";
+            << "  --download-output yes|no  transfer answer to CPU inside timing (default: no)\n"
+            << "  --output-pairs DIR  export query-N.tsv (zero-based vertex IDs); stages only,\n"
+            << "                      one extra untimed run; existing files are not overwritten\n";
     std::exit(error.empty() ? 0 : 2);
 }
 
@@ -109,6 +121,11 @@ Options parse_options(int argc, char** argv) {
             options.queries_file = value;
         } else if (argument == "--expected") {
             options.expected_file = fs::path(value);
+        } else if (argument == "--endpoint-semantics") {
+            if (value != "sparql" && value != "independent") {
+                usage("--endpoint-semantics must be sparql or independent");
+            }
+            options.independent_endpoints = value == "independent";
         } else if (argument == "--warmup") {
             options.warmup = parse_uint(value, argument);
         } else if (argument == "--repeat") {
@@ -166,21 +183,23 @@ Options parse_options(int argc, char** argv) {
                 options.time_scope = TimeScope::compute;
             } else if (value == "query") {
                 options.time_scope = TimeScope::query;
+            } else if (value == "stages") {
+                options.time_scope = TimeScope::stages;
             } else {
-                usage("--time-scope must be compute or query");
+                usage("--time-scope must be compute, query or stages");
             }
         } else if (argument == "--profile-batches") {
-            if (value == "yes") {
-                options.profile_batches = true;
-            } else if (value != "no") {
+            if (value != "yes" && value != "no") {
                 usage("--profile-batches must be yes or no");
             }
+            options.profile_batches = value == "yes";
+        } else if (argument == "--output-pairs") {
+            options.output_pairs = fs::path(value);
         } else if (argument == "--download-output") {
-            if (value == "yes") {
-                options.download_output = true;
-            } else if (value != "no") {
+            if (value != "yes" && value != "no") {
                 usage("--download-output must be yes or no");
             }
+            options.download_output = value == "yes";
         } else {
             usage("unknown option: " + std::string(argument));
         }
@@ -197,6 +216,13 @@ Options parse_options(int argc, char** argv) {
     }
     if (options.time_scope == TimeScope::query && !options.batch_engine) {
         usage("--time-scope query currently requires explicit --engine batches");
+    }
+    if (options.time_scope == TimeScope::stages &&
+        (!options.download_output || options.profile_batches)) {
+        usage("stages requires --download-output yes and --profile-batches no");
+    }
+    if (options.output_pairs && options.time_scope != TimeScope::stages) {
+        usage("--output-pairs requires --time-scope stages");
     }
     return options;
 }
@@ -300,7 +326,14 @@ std::unordered_map<std::string, uint32_t> load_needed_vertices(
     return vertices;
 }
 
-cuBool_Matrix load_matrix_market(const fs::path& path) {
+struct HostMatrix {
+    cuBool_Index nrows{};
+    cuBool_Index ncols{};
+    std::vector<cuBool_Index> rows;
+    std::vector<cuBool_Index> cols;
+};
+
+HostMatrix read_matrix_market(const fs::path& path) {
     std::ifstream input(path);
     if (!input) {
         throw std::runtime_error("cannot open matrix: " + path.string());
@@ -312,16 +345,30 @@ cuBool_Matrix load_matrix_market(const fs::path& path) {
     std::vector<bool> values;
     fast_matrix_market::read_matrix_market_triplet(input, nrows, ncols, rows, cols, values);
 
+    if (nrows <= 0 || ncols <= 0 ||
+        nrows > std::numeric_limits<cuBool_Index>::max() ||
+        ncols > std::numeric_limits<cuBool_Index>::max() ||
+        rows.size() > std::numeric_limits<cuBool_Index>::max()) {
+        throw std::runtime_error("matrix dimensions/entries exceed cuBool range: " + path.string());
+    }
+    return {static_cast<cuBool_Index>(nrows), static_cast<cuBool_Index>(ncols),
+            std::move(rows), std::move(cols)};
+}
+
+cuBool_Matrix build_host_matrix(const HostMatrix& host) {
     cuBool_Matrix matrix{};
-    check(cuBool_Matrix_New(&matrix, nrows, ncols),
-          "cuBool_Matrix_New for " + path.string());
+    check(cuBool_Matrix_New(&matrix, host.nrows, host.ncols), "cuBool_Matrix_New");
     const cuBool_Status build_status = cuBool_Matrix_Build(
-            matrix, rows.data(), cols.data(), rows.size(), CUBOOL_HINT_NO);
+            matrix, host.rows.data(), host.cols.data(), host.rows.size(), CUBOOL_HINT_NO);
     if (build_status != CUBOOL_STATUS_SUCCESS) {
         cuBool_Matrix_Free(matrix);
-        check(build_status, "cuBool_Matrix_Build for " + path.string());
+        check(build_status, "cuBool_Matrix_Build");
     }
     return matrix;
+}
+
+cuBool_Matrix load_matrix_market(const fs::path& path) {
+    return build_host_matrix(read_matrix_market(path));
 }
 
 std::vector<cuBool_Matrix> transpose_matrices(const std::vector<cuBool_Matrix>& matrices) {
@@ -660,34 +707,28 @@ void free_vectors(std::vector<cuBool_Vector>& vectors) {
 }
 
 uint64_t count_batch_answers(
-        const std::vector<cuBool_Matrix>& answer, cuBool_Index batch_size,
+        const std::vector<cuBool_Matrix>& answer, const std::vector<cuBool_Index>& sources,
         cuBool_Index graph_size, const std::vector<uint32_t>& final_states,
-        bool download_output) {
-    cuBool_Matrix accumulated = nullptr;
-    cuBool_Matrix scratch = nullptr;
-    check(cuBool_Matrix_New(&accumulated, batch_size, graph_size),
-          "create batch answer");
-    check(cuBool_Matrix_New(&scratch, batch_size, graph_size),
-          "create batch answer scratch");
-    for (uint32_t state : final_states) {
-        check(cuBool_Matrix_EWiseAdd(
-                      scratch, accumulated, answer.at(state), CUBOOL_HINT_NO),
-              "combine final-state matrices");
-        std::swap(accumulated, scratch);
+        bool download_output, bool same_vertex) {
+    cuBool_Matrix accumulated = project_rpq_source_batch_answers(
+            answer, sources, graph_size, final_states, same_vertex);
+    try {
+        cuBool_Index count = 0;
+        check(cuBool_Matrix_Nvals(accumulated, &count), "count batch answer");
+        if (download_output && count > 0) {
+            std::vector<cuBool_Index> rows(count);
+            std::vector<cuBool_Index> cols(count);
+            cuBool_Index extracted = count;
+            check(cuBool_Matrix_ExtractPairs(
+                          accumulated, rows.data(), cols.data(), &extracted),
+                  "download batch answer");
+        }
+        cuBool_Matrix_Free(accumulated);
+        return count;
+    } catch (...) {
+        cuBool_Matrix_Free(accumulated);
+        throw;
     }
-    cuBool_Index count = 0;
-    check(cuBool_Matrix_Nvals(accumulated, &count), "count batch answer");
-    if (download_output && count > 0) {
-        std::vector<cuBool_Index> rows(count);
-        std::vector<cuBool_Index> cols(count);
-        cuBool_Index extracted = count;
-        check(cuBool_Matrix_ExtractPairs(
-                      accumulated, rows.data(), cols.data(), &extracted),
-              "download batch answer");
-    }
-    cuBool_Matrix_Free(scratch);
-    cuBool_Matrix_Free(accumulated);
-    return count;
 }
 
 struct BatchSourceSelection {
@@ -821,7 +862,7 @@ BatchRun run_batches(
         const std::vector<uint32_t>& start_states,
         const std::vector<uint32_t>& final_states,
         uint32_t batch_size, bool cpu_backend, bool download_output,
-        bool count_result, RpqBatchProfile* profile) {
+        bool count_result, RpqBatchProfile* profile, bool same_vertex) {
     BatchRun result;
     result.cardinality = selection.isolated_identity_pairs;
     for (size_t first = 0; first < selection.sources.size(); first += batch_size) {
@@ -837,15 +878,18 @@ BatchRun run_batches(
                 graph, sources, plan, start_states, graph_transposed, {}, profile);
         synchronize(cpu_backend);
         uint64_t batch_cardinality = 0;
-        if (download_output) {
+        // Same-name constraints are part of query execution, even if the full
+        // answer is not downloaded. Include union, mask and synchronization.
+        if (download_output || same_vertex) {
             batch_cardinality = count_batch_answers(
-                    answer, size, graph_size, final_states, true);
+                    answer, sources, graph_size, final_states, download_output, same_vertex);
+            synchronize(cpu_backend);
         }
         const auto end = Clock::now();
         result.milliseconds += milliseconds(start, end);
-        if (count_result && !download_output) {
+        if (count_result && !download_output && !same_vertex) {
             batch_cardinality = count_batch_answers(
-                    answer, size, graph_size, final_states, false);
+                    answer, sources, graph_size, final_states, false, false);
         }
         result.cardinality += batch_cardinality;
         if (profile != nullptr) {
@@ -881,10 +925,423 @@ std::string query_kind(const RpqQuery& query) {
     return "con-con";
 }
 
+struct StageMeasurement {
+    double upload_build_ms{};
+    double graph_prepare_ms{};
+    double plan_ms{};
+    double compute_ms{};
+    double host_output_alloc_ms{};
+    double download_ms{};
+    double output_map_ms{};
+    double cleanup_ms{};
+    double total_memory_ms{};
+    uint64_t actual{};
+    uint64_t input_bytes{};
+    uint64_t download_bytes{};
+    uint64_t answer_checksum{};
+};
+
+struct StageSummary {
+    StageMeasurement median;
+    double read_parse_ms{};
+    double compute_p95{};
+};
+
+// Nearest-rank p95 for the new mode; legacy percentile semantics are unchanged.
+double stage_percentile(std::vector<double> values, bool p95 = false) {
+    std::sort(values.begin(), values.end());
+    if (p95) return values.at((95 * values.size() + 99) / 100 - 1);
+    return (values[(values.size() - 1) / 2] + values[values.size() / 2]) / 2.0;
+}
+
+uint64_t pair_checksum(uint32_t source, uint32_t target) {
+    uint64_t value = (static_cast<uint64_t>(source) << 32) | target;
+    value += 0x9e3779b97f4a7c15ULL;
+    value = (value ^ (value >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    value = (value ^ (value >> 27)) * 0x94d049bb133111ebULL;
+    return value ^ (value >> 31);
+}
+
+StageSummary summarize_stages(const std::vector<StageMeasurement>& runs, double read_ms) {
+    StageSummary result;
+    result.read_parse_ms = read_ms;
+    result.median = runs.front();
+    for (auto member : {&StageMeasurement::upload_build_ms,
+                        &StageMeasurement::graph_prepare_ms, &StageMeasurement::plan_ms,
+                        &StageMeasurement::compute_ms, &StageMeasurement::host_output_alloc_ms,
+                        &StageMeasurement::download_ms, &StageMeasurement::output_map_ms,
+                        &StageMeasurement::cleanup_ms, &StageMeasurement::total_memory_ms}) {
+        std::vector<double> values;
+        for (const auto& run : runs) values.push_back(run.*member);
+        result.median.*member = stage_percentile(values);
+        if (member == &StageMeasurement::compute_ms) {
+            result.compute_p95 = stage_percentile(values, true);
+        }
+    }
+    return result;
+}
+
+void record_stage_run(std::vector<StageMeasurement>& runs, const StageMeasurement& run,
+                      size_t query_line) {
+    if (!runs.empty() && (run.actual != runs.front().actual ||
+                         run.answer_checksum != runs.front().answer_checksum ||
+                         run.input_bytes != runs.front().input_bytes ||
+                         run.download_bytes != runs.front().download_bytes)) {
+        throw std::runtime_error("staged answer changed between measured repetitions");
+    }
+    runs.push_back(run);
+    std::cerr << "stage_run query=" << query_line << " run=" << runs.size()
+              << " upload_build_ms=" << run.upload_build_ms
+              << " graph_prepare_ms=" << run.graph_prepare_ms << " plan_ms=" << run.plan_ms
+              << " compute_ms=" << run.compute_ms
+              << " host_output_alloc_ms=" << run.host_output_alloc_ms
+              << " download_ms=" << run.download_ms << " output_map_ms=" << run.output_map_ms
+              << " cleanup_ms=" << run.cleanup_ms << " total_memory_ms=" << run.total_memory_ms
+              << " actual=" << run.actual << " input_payload_bytes=" << run.input_bytes
+              << " download_payload_bytes=" << run.download_bytes
+              << " answer_checksum=" << run.answer_checksum << '\n';
+}
+
+struct BenchmarkObjects {
+    std::vector<cuBool_Matrix> matrices;
+    std::vector<cuBool_Vector> vectors;
+    ~BenchmarkObjects() { clear(); }
+    void clear() { free_matrices(matrices); free_vectors(vectors); }
+    cuBool_Matrix matrix(cuBool_Index rows, cuBool_Index cols) {
+        // Reserve before allocating so a vector allocation failure cannot leak a handle.
+        matrices.push_back(nullptr);
+        check(cuBool_Matrix_New(&matrices.back(), rows, cols), "create staged matrix");
+        return matrices.back();
+    }
+    cuBool_Vector vector(cuBool_Index size) {
+        vectors.push_back(nullptr);
+        check(cuBool_Vector_New(&vectors.back(), size), "create staged vector");
+        return vectors.back();
+    }
+};
+
+// Export is streamed in a separate run, never in benchmark repetitions.
+// A temporary file is only published after count/checksum verification.
+class PairWriter {
+    fs::path destination, temporary;
+    std::ofstream stream;
+public:
+    PairWriter(const fs::path& directory, size_t line) {
+        fs::create_directories(directory);
+        destination = directory / ("query-" + std::to_string(line) + ".tsv");
+        temporary = destination.string() + ".tmp";
+        if (fs::exists(destination) || fs::exists(temporary)) {
+            throw std::runtime_error("pair output already exists: " + destination.string());
+        }
+        stream.exceptions(std::ios::failbit | std::ios::badbit);
+        stream.open(temporary);
+        stream << "source\ttarget\n";
+    }
+    ~PairWriter() {
+        if (stream.is_open()) {
+            try { stream.close(); } catch (...) {}
+        }
+        std::error_code ignored;
+        fs::remove(temporary, ignored);
+    }
+    void add(uint32_t source, uint32_t target) {
+        stream << source << '\t' << target << '\n';
+    }
+    void finish(const StageMeasurement& exported, const StageMeasurement& reference) {
+        if (exported.actual != reference.actual ||
+            exported.answer_checksum != reference.answer_checksum) {
+            throw std::runtime_error("export answer differs from measured answer");
+        }
+        stream.close();
+        fs::rename(temporary, destination);
+        std::cerr << "pairs_output path=" << destination.string()
+                  << " pairs=" << exported.actual << " vertex_ids=zero-based"
+                  << " separate_untimed_run=yes\n";
+    }
+};
+
+// Answer buffers are bounded by a source batch. The checksum consumes restored pairs in RAM;
+// it is diagnostic, not a proof of equality of relations.
+void download_staged_answer(cuBool_Matrix matrix, cuBool_Vector vector,
+                            cuBool_Index count, const std::vector<cuBool_Index>& sources,
+                            bool reversed, bool fixed_pair, cuBool_Index fixed_target,
+                            const Options& options, StageMeasurement& timing,
+                            PairWriter* writer = nullptr) {
+    auto start = Clock::now();
+    std::vector<cuBool_Index> rows(count), cols(count);
+    timing.host_output_alloc_ms += milliseconds(start, Clock::now());
+    if (count != 0) {
+        start = Clock::now();
+        cuBool_Index extracted = count;
+        if (matrix != nullptr) {
+            check(cuBool_Matrix_ExtractPairs(matrix, rows.data(), cols.data(), &extracted),
+                  "extract staged pairs");
+        } else {
+            check(cuBool_Vector_ExtractValues(vector, cols.data(), &extracted),
+                  "extract staged vertices");
+        }
+        synchronize(options.cpu_backend);
+        timing.download_ms += milliseconds(start, Clock::now());
+        if (extracted != count) throw std::runtime_error("staged extraction size changed");
+        // Logical extracted payload, NOT physical PCIe traffic: Matrix_ExtractPairs
+        // transfers CSR and expands row indices internally. CPU is a RAM copy.
+        timing.download_bytes += static_cast<uint64_t>(count) * sizeof(cuBool_Index) *
+                                 (matrix != nullptr ? 2 : 1);
+    }
+    start = Clock::now();
+    if (matrix != nullptr) {
+        benchmark_output::restore_batch_pairs(rows, cols, sources, reversed);
+    } else {
+        benchmark_output::restore_vector_pairs(rows, cols, sources.at(0), reversed,
+                                               fixed_pair, fixed_target);
+    }
+    for (size_t i = 0; i < rows.size(); ++i) {
+        timing.answer_checksum += pair_checksum(rows[i], cols[i]);
+        if (writer) writer->add(rows[i], cols[i]);
+    }
+    timing.output_map_ms += milliseconds(start, Clock::now());
+    timing.actual += count;
+}
+
+// Empty-word pairs for roots excluded by the source-selection optimization are
+// already known on CPU. Materialize them in bounded RAM chunks, without
+// inventing GPU transfer costs for a relation never uploaded to the GPU.
+void staged_identity_pairs(cuBool_Index domain, const std::vector<cuBool_Index>& excluded,
+                           StageMeasurement& timing, PairWriter* writer = nullptr) {
+    auto start = Clock::now();
+    constexpr size_t chunk_size = 4096;
+    std::vector<cuBool_Index> rows(chunk_size), cols(chunk_size);
+    timing.host_output_alloc_ms += milliseconds(start, Clock::now());
+    start = Clock::now();
+    size_t excluded_index = 0;
+    size_t count = 0;
+    auto consume = [&] {
+        for (size_t i = 0; i < count; ++i) {
+            timing.answer_checksum += pair_checksum(rows[i], cols[i]);
+            if (writer) writer->add(rows[i], cols[i]);
+        }
+        timing.actual += count;
+        count = 0;
+    };
+    for (uint64_t vertex = 0; vertex < domain; ++vertex) {
+        if (excluded_index < excluded.size() && excluded[excluded_index] == vertex) {
+            ++excluded_index;
+            continue;
+        }
+        rows[count] = cols[count] = static_cast<cuBool_Index>(vertex);
+        if (++count == chunk_size) consume();
+    }
+    consume();
+    timing.output_map_ms += milliseconds(start, Clock::now());
+}
+
+StageSummary run_staged_query(
+        size_t query_line, const RpqQuery& query, const std::string& kind,
+        const Options& options, const MatrixOrientationNeeds& orientations,
+        const std::unordered_map<std::string, uint32_t>& labels, size_t label_count,
+        const std::unordered_map<std::string, uint32_t>& vertices,
+        const RpqAutomaton& forward, const RpqAutomaton& reverse,
+        std::optional<cuBool_Index>& domain) {
+    const auto read_start = Clock::now();
+    std::vector<std::pair<uint32_t, HostMatrix>> host;
+    cuBool_Index graph_size = 0;
+    for (uint32_t label : orientations.labels()) {
+        HostMatrix matrix = read_matrix_market(
+                options.graph_directory / (std::to_string(label + 1) + ".txt"));
+        if (matrix.nrows != matrix.ncols || (graph_size && graph_size != matrix.nrows)) {
+            throw std::runtime_error("staged graph matrices have inconsistent dimensions");
+        }
+        graph_size = matrix.nrows;
+        host.emplace_back(label, std::move(matrix));
+    }
+    if (domain && *domain != graph_size) throw std::runtime_error("graph domain changed");
+    domain = graph_size;
+    const double read_ms = milliseconds(read_start, Clock::now());
+    std::cerr << "query_graph line=" << query_line << " labels=" << host.size()
+              << " forward=" << orientations.forward.size()
+              << " transposed=" << orientations.transposed.size()
+              << " read_parse_ms=" << read_ms << " resident_input=host\n";
+    const bool batch = options.batch_engine || (options.auto_engine && kind == "any-any");
+    const bool reversed = kind == "any-con";
+    const bool fixed_pair = kind == "con-con";
+    const bool use_vectors = options.vector_engine || options.auto_engine || fixed_pair;
+    const auto& directed = reversed ? reverse : forward;
+    std::vector<StageMeasurement> measured;
+    const uint64_t timed_runs = static_cast<uint64_t>(options.warmup) + options.repeat;
+    for (uint64_t run = 0; run < timed_runs + (options.output_pairs ? 1 : 0); ++run) {
+        std::optional<PairWriter> writer;
+        if (run == timed_runs) writer.emplace(*options.output_pairs, query_line);
+        StageMeasurement timing;
+        synchronize(options.cpu_backend);
+        const auto total_start = Clock::now();
+        {
+            LoadedGraph graph(label_count);
+            BenchmarkObjects plan_objects;
+            for (const auto& [label, matrix] : host) {
+                auto start = Clock::now();
+                graph.forward[label] = build_host_matrix(matrix);
+                synchronize(options.cpu_backend);
+                timing.upload_build_ms += milliseconds(start, Clock::now());
+                timing.input_bytes += matrix.rows.size() * sizeof(cuBool_Index) * 2ULL;
+                if (orientations.transposed.contains(label)) {
+                    start = Clock::now();
+                    check(cuBool_Matrix_New(&graph.transposed[label], graph_size, graph_size),
+                          "create staged graph transpose");
+                    check(cuBool_Matrix_Transpose(graph.transposed[label], graph.forward[label],
+                                                 CUBOOL_HINT_NO), "staged graph transpose");
+                    synchronize(options.cpu_backend);
+                    timing.graph_prepare_ms += milliseconds(start, Clock::now());
+                }
+                if (!orientations.forward.contains(label)) {
+                    start = Clock::now();
+                    check(cuBool_Matrix_Free(graph.forward[label]), "free staged orientation");
+                    graph.forward[label] = nullptr;
+                    synchronize(options.cpu_backend);
+                    timing.cleanup_ms += milliseconds(start, Clock::now());
+                }
+            }
+            auto start = Clock::now();
+            PreparedBatchQuery prepared;
+            RpqExecutionPlan plan;
+            std::vector<cuBool_Matrix> automaton, automaton_transposed;
+            std::vector<cuBool_Index> roots;
+            std::vector<uint32_t> starts, finals;
+            if (batch) {
+                prepared = prepare_batch_query(forward, reverse, labels, label_count,
+                        graph.forward, graph.transposed, graph_size, options.batch_direction);
+                roots = prepared.selection.sources;
+                starts = prepared.starts;
+                finals = prepared.finals;
+                plan = prepared.plan;
+            } else {
+                roots.push_back(vertices.at(reversed ? query.target.value : query.source.value));
+                if (use_vectors) {
+                    plan = build_rpq_execution_plan(build_transitions(directed, labels, label_count),
+                                                    directed.states_count);
+                    plan.reversed = reversed;
+                    starts = directed.start_states;
+                    finals = directed.final_states;
+                } else {
+                    automaton = build_automaton(query.automaton, labels, label_count);
+                    plan_objects.matrices = automaton;
+                    automaton_transposed = transpose_matrices(automaton);
+                    plan_objects.matrices.insert(plan_objects.matrices.end(),
+                            automaton_transposed.begin(), automaton_transposed.end());
+                    starts = reversed ? query.automaton.final_states : query.automaton.start_states;
+                    finals = reversed ? query.automaton.start_states : query.automaton.final_states;
+                }
+            }
+            synchronize(options.cpu_backend);
+            timing.plan_ms = milliseconds(start, Clock::now());
+            const cuBool_Index fixed_target = fixed_pair ? vertices.at(query.target.value) : 0;
+            const size_t step = batch ? options.batch_size : 1;
+            for (size_t first = 0; first < roots.size(); first += step) {
+                const std::vector<cuBool_Index> sources(roots.begin() + first,
+                        roots.begin() + std::min(first + step, roots.size()));
+                BenchmarkObjects objects;
+                start = Clock::now();
+                cuBool_Matrix output_matrix = nullptr;
+                cuBool_Vector output_vector = nullptr;
+                cuBool_Index count = 0;
+                if (batch) {
+                    objects.matrices = regular_path_query_source_batch_with_plan(
+                            graph.forward, sources, plan, starts, graph.transposed);
+                    auto answer = objects.matrices;
+                    output_matrix = project_rpq_source_batch_answers(
+                            answer, sources, graph_size, finals, needs_diagonal_answer(query, options));
+                    objects.matrices.push_back(output_matrix);
+                    check(cuBool_Matrix_Nvals(output_matrix, &count), "count staged matrix answer");
+                } else {
+                    if (use_vectors) {
+                        objects.vectors = regular_path_query_state_vectors_with_plan(
+                                graph.forward, sources, plan, starts, graph.transposed);
+                        auto answer = objects.vectors;
+                        output_vector = objects.vector(graph_size);
+                        auto scratch = objects.vector(graph_size);
+                        for (uint32_t state : finals) {
+                            check(cuBool_Vector_EWiseAdd(scratch, output_vector, answer.at(state),
+                                                         CUBOOL_HINT_NO), "staged final-state union");
+                            std::swap(output_vector, scratch);
+                        }
+                        if (fixed_pair) {
+                            auto projected = objects.vector(1);
+                            check(cuBool_Vector_ExtractSubVector(projected, output_vector,
+                                    fixed_target, 1, CUBOOL_HINT_NO), "staged fixed-target projection");
+                            output_vector = projected;
+                        }
+                    } else {
+                        auto answer = regular_path_query_with_transposed(graph.forward, sources,
+                                automaton, starts, graph.transposed, automaton_transposed, {}, reversed);
+                        objects.matrices.push_back(answer);
+                        auto accepting = objects.vector(query.automaton.states_count);
+                        check(cuBool_Vector_Build(accepting, finals.data(), finals.size(),
+                                                  CUBOOL_HINT_NO), "build staged final states");
+                        output_vector = objects.vector(graph_size);
+                        check(cuBool_VxM(output_vector, accepting, answer, CUBOOL_HINT_NO),
+                              "project staged matrix answer");
+                    }
+                    check(cuBool_Vector_Nvals(output_vector, &count), "count staged vector answer");
+                }
+                synchronize(options.cpu_backend);
+                timing.compute_ms += milliseconds(start, Clock::now());
+                download_staged_answer(output_matrix, output_vector, count, sources,
+                        batch ? plan.reversed : reversed, fixed_pair, fixed_target, options, timing,
+                        writer ? &*writer : nullptr);
+                start = Clock::now();
+                objects.clear();
+                synchronize(options.cpu_backend);
+                timing.cleanup_ms += milliseconds(start, Clock::now());
+            }
+            if (batch && prepared.selection.isolated_identity_pairs != 0) {
+                staged_identity_pairs(graph_size, roots, timing, writer ? &*writer : nullptr);
+            }
+            start = Clock::now();
+            plan_objects.clear();
+            free_matrices(graph.transposed);
+            free_matrices(graph.forward);
+            synchronize(options.cpu_backend);
+            timing.cleanup_ms += milliseconds(start, Clock::now());
+        }
+        timing.total_memory_ms = milliseconds(total_start, Clock::now());
+        if (writer) writer->finish(timing, measured.front());
+        else if (run >= options.warmup) record_stage_run(measured, timing, query_line);
+    }
+    return summarize_stages(measured, read_ms);
+}
+
+StageSummary run_staged_shortcut(size_t line, const RpqQuery& query, const std::string& kind,
+        uint64_t actual, const std::unordered_map<std::string, uint32_t>& vertices,
+        const Options& options) {
+    std::vector<StageMeasurement> runs;
+    const uint64_t timed_runs = static_cast<uint64_t>(options.warmup) + options.repeat;
+    for (uint64_t run = 0; run < timed_runs + (options.output_pairs ? 1 : 0); ++run) {
+        std::optional<PairWriter> writer;
+        if (run == timed_runs) writer.emplace(*options.output_pairs, line);
+        StageMeasurement timing;
+        const auto start = Clock::now();
+        if (actual != 0) {
+            if (kind == "any-any") {
+                staged_identity_pairs(static_cast<cuBool_Index>(actual), {}, timing,
+                                      writer ? &*writer : nullptr);
+            } else {
+                const auto root = vertices.at(kind == "any-con" ? query.target.value : query.source.value);
+                timing.answer_checksum = pair_checksum(root, root);
+                if (writer) writer->add(root, root);
+                timing.actual = 1;
+                timing.output_map_ms = milliseconds(start, Clock::now());
+            }
+        }
+        timing.total_memory_ms = milliseconds(start, Clock::now());
+        if (writer) writer->finish(timing, runs.front());
+        else if (run >= options.warmup) record_stage_run(runs, timing, line);
+    }
+    return summarize_stages(runs, 0.0);
+}
+
 void print_benchmark_row(
         size_t query_line, const RpqQuery& query, const std::string& kind,
         double setup_ms, double median_ms, double p95_ms, uint64_t actual,
-        const ExpectedResult* expected) {
+        const ExpectedResult* expected, const StageSummary* stages = nullptr) {
     std::cout << std::fixed << std::setprecision(3)
               << query_line << ',' << (expected != nullptr ? expected->id : 0) << ','
               << kind << ',' << query.automaton.states_count << ','
@@ -896,6 +1353,14 @@ void print_benchmark_row(
                   << expected->reference_time;
     } else {
         std::cout << ",,";
+    }
+    if (stages != nullptr) {
+        const auto& s = stages->median;
+        std::cout << ',' << stages->read_parse_ms << ',' << s.upload_build_ms
+                  << ',' << s.graph_prepare_ms << ',' << s.plan_ms << ',' << s.compute_ms
+                  << ',' << s.host_output_alloc_ms << ',' << s.download_ms
+                  << ',' << s.output_map_ms << ',' << s.cleanup_ms << ',' << s.total_memory_ms
+                  << ',' << s.input_bytes << ',' << s.download_bytes << ',' << s.answer_checksum;
     }
     std::cout << '\n';
 }
@@ -955,13 +1420,31 @@ int main(int argc, char** argv) {
                   << " engine=" << (options.auto_engine ? "auto" :
                                      options.batch_engine ? "batches" :
                                      options.vector_engine ? "vectors" : "matrix")
-                  << " time_scope=" << (options.time_scope == TimeScope::query
-                                           ? "query" : "compute")
+                  << " time_scope=" << (options.time_scope == TimeScope::stages ? "stages" :
+                                          options.time_scope == TimeScope::query ? "query" : "compute")
                   << " graph_loading=per-query"
+                  << " endpoint_semantics=" << (options.independent_endpoints ? "independent" : "sparql")
                   << " startup_ms=" << milliseconds(program_start, Clock::now()) << '\n';
         std::cout
                 << "query_line,expected_id,kind,states,transitions,setup_ms,median_ms,p95_ms,"
-                   "actual,expected,correct,reference_time\n";
+                   "actual,expected,correct,reference_time";
+        if (options.time_scope == TimeScope::stages) {
+            std::cout << ",read_parse_ms,upload_build_ms,graph_prepare_ms,plan_ms,compute_ms,"
+                         "host_output_alloc_ms,download_ms,output_map_ms,cleanup_ms,total_memory_ms,"
+                         "input_payload_bytes,download_payload_bytes,answer_checksum";
+            std::cerr << "stages warmup=" << options.warmup << " repeat=" << options.repeat
+                      << " batch_size=" << options.batch_size
+                      << " batch_direction=" << (options.batch_direction == BatchDirection::forward
+                              ? "forward" : options.batch_direction == BatchDirection::reverse ? "reverse" : "auto")
+                      << " automaton=" << (options.minimize_automaton ? "min-dfa" : "nfa")
+                      << " device=" << std::quoted(device_caps.name)
+                      << " single_row_fastpath=" << (std::getenv("NSPARSE_SINGLE_ROW_FASTPATH")
+                              ? std::getenv("NSPARSE_SINGLE_ROW_FASTPATH") : "default")
+                      << " transfer_api=" << (options.cpu_backend ? "host-copy" : "cubool-build-extract")
+                      << " input=reused-host-coo output=restored-pairs-in-ram"
+                         " median_ms=complete-compute p95=nearest-rank\n";
+        }
+        std::cout << '\n';
 
         std::optional<cuBool_Index> graph_domain_size;
         for (size_t query_index = 0; query_index < queries.size(); ++query_index) {
@@ -971,6 +1454,10 @@ int main(int argc, char** argv) {
             }
             const RpqQuery& query = queries[query_index];
             const std::string kind = query_kind(query);
+            if (needs_diagonal_answer(query, options)) {
+                std::cerr << "query line " << query_line << ": repeated variable ?"
+                          << query.source.value << " constrains source=target\n";
+            }
             const ExpectedResult* expected_result = expected.empty()
                     ? nullptr : &expected[query_index];
             const bool use_batch_engine = options.batch_engine ||
@@ -999,9 +1486,13 @@ int main(int argc, char** argv) {
                 std::cerr << "query line " << query_line << ": fixed vertex "
                           << *missing_vertex
                           << " is absent from the graph; result is empty\n";
+                StageSummary stages;
+                if (options.time_scope == TimeScope::stages) {
+                    stages = run_staged_shortcut(query_line, query, kind, 0, vertices, options);
+                }
                 print_benchmark_row(
                         query_line, query, kind, 0.0, 0.0, 0.0, 0,
-                        expected_result);
+                        expected_result, options.time_scope == TimeScope::stages ? &stages : nullptr);
                 continue;
             }
 
@@ -1043,27 +1534,15 @@ int main(int argc, char** argv) {
                         actual = 1;
                     }
                 }
+                StageSummary stages;
+                if (options.time_scope == TimeScope::stages) {
+                    stages = run_staged_shortcut(query_line, query, kind, actual, vertices, options);
+                }
                 print_benchmark_row(query_line, query, kind, 0.0, 0.0, 0.0,
-                                    actual, expected_result);
+                                    actual, expected_result,
+                                    options.time_scope == TimeScope::stages ? &stages : nullptr);
                 continue;
             }
-            LoadedGraph loaded_graph = load_query_graph(
-                    options.graph_directory, label_count, orientations,
-                    options.cpu_backend);
-            const auto& graph = loaded_graph.forward;
-            const auto& graph_transposed = loaded_graph.transposed;
-            const cuBool_Index graph_size = loaded_graph.graph_size;
-            if (graph_domain_size && *graph_domain_size != graph_size) {
-                throw std::runtime_error("graph matrices have inconsistent domain sizes");
-            }
-            graph_domain_size = graph_size;
-            std::cerr << "query_graph line=" << query_line
-                      << " labels=" << loaded_graph.label_count
-                      << " forward=" << orientations.forward.size()
-                      << " transposed=" << orientations.transposed.size()
-                      << " load_ms=" << loaded_graph.load_ms
-                      << " transpose_ms=" << loaded_graph.transpose_ms << '\n';
-
             const auto compile_start = Clock::now();
             auto compile_automaton = [&](bool reversed) {
                 RpqAutomaton input = reversed
@@ -1088,6 +1567,33 @@ int main(int argc, char** argv) {
                 std::cerr << "automaton_setup query=" << query_line
                           << " ms=" << milliseconds(compile_start, Clock::now()) << '\n';
             }
+
+            if (options.time_scope == TimeScope::stages) {
+                const StageSummary stages = run_staged_query(query_line, query, kind, options,
+                        orientations, labels, label_count, vertices, forward_automaton,
+                        reverse_automaton, graph_domain_size);
+                print_benchmark_row(query_line, query, kind, stages.median.plan_ms,
+                        stages.median.compute_ms, stages.compute_p95, stages.median.actual,
+                        expected_result, &stages);
+                continue;
+            }
+
+            LoadedGraph loaded_graph = load_query_graph(
+                    options.graph_directory, label_count, orientations,
+                    options.cpu_backend);
+            const auto& graph = loaded_graph.forward;
+            const auto& graph_transposed = loaded_graph.transposed;
+            const cuBool_Index graph_size = loaded_graph.graph_size;
+            if (graph_domain_size && *graph_domain_size != graph_size) {
+                throw std::runtime_error("graph matrices have inconsistent domain sizes");
+            }
+            graph_domain_size = graph_size;
+            std::cerr << "query_graph line=" << query_line
+                      << " labels=" << loaded_graph.label_count
+                      << " forward=" << orientations.forward.size()
+                      << " transposed=" << orientations.transposed.size()
+                      << " load_ms=" << loaded_graph.load_ms
+                      << " transpose_ms=" << loaded_graph.transpose_ms << '\n';
 
             if (use_batch_engine) {
                 std::vector<double> timings;
@@ -1114,7 +1620,7 @@ int main(int argc, char** argv) {
                             graph, graph_transposed, graph_size, prepared.plan,
                             prepared.selection, prepared.starts, prepared.finals, options.batch_size,
                             options.cpu_backend, options.download_output,
-                            count_result, run_profile);
+                            count_result, run_profile, needs_diagonal_answer(query, options));
                 };
 
                 if (options.time_scope == TimeScope::compute) {

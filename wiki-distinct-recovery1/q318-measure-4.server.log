@@ -1,0 +1,47 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    ?x1 (<P138>/<P106>) <Q1028181> .
+  }
+}
+
+Cancellation: 16 ceeabd41-3e0e-4b20-b26f-24209f8aac72
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, <Q1028181>, (:P138/:P106))
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpTriple(?.1 <P106> <Q1028181>)
+      OpTriple(?x1 <P138> ?.1)
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1)
+      DistinctHash()
+        LeapfrogJoin(?.1)
+          LeapfrogBptIter(ranges: <P106> <Q1028181> ?.1)
+          LeapfrogBptIter(ranges: <P138> ?.1 ?x1)
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 8136, reset: 0, results: 8135]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1)
+      [begin: 1, next: 8136, reset: 0, results: 8135, processed: 8196]
+      DistinctHash()
+        [begin: 1, next: 8197, reset: 0, results: 8196, seeks: 77608]
+        LeapfrogJoin(?.1)
+          LeapfrogBptIter(ranges: <P106> <Q1028181> ?.1)
+          LeapfrogBptIter(ranges: <P138> ?.1 ?x1)
+
+Results            : 1
+Parser duration    : 0.173655 ms
+Optimizer duration : 2.67394 ms
+Execution duration : 166.955 ms

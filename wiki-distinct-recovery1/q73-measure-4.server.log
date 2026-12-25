@@ -1,0 +1,42 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    <Q3947> (<P279>)* ?x1 .
+  }
+}
+
+Cancellation: 0 eff26b3a-20fd-4085-8b6f-45ea5395f7e8
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, <Q3947>, ?x1, (:P279)*)
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, <Q3947>, ?x1, (:P279)*)
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1)
+      DistinctHash()
+        Paths::Any::BFSEnum<false>()
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 31, reset: 0, results: 30]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1)
+      [begin: 1, next: 31, reset: 0, results: 30, processed: 30]
+      DistinctHash()
+        [begin: 1, next: 31, reset: 0, results: 30, idx_searches: 30]
+        Paths::Any::BFSEnum<false>()
+
+Results            : 1
+Parser duration    : 0.157104 ms
+Optimizer duration : 0.186981 ms
+Execution duration : 0.172634 ms

@@ -37,6 +37,13 @@ struct RpqQuery {
     RpqEndpoint target;
     std::string expression;
     RpqAutomaton automaton;
+
+    // SPARQL reuses one binding for repeated endpoint variable names.
+    bool requires_equal_endpoints() const {
+        return source.kind == RpqEndpointKind::variable &&
+               target.kind == RpqEndpointKind::variable &&
+               source.value == target.value;
+    }
 };
 
 // Parses one RPQBench query, including '/', '|', parentheses, '*', '+', '?'

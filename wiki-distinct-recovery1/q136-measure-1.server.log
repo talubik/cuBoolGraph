@@ -1,0 +1,56 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    ?x1 ((<P106>/(<P279>)*)/(<P279>)*) <Q483501> .
+  }
+}
+
+Cancellation: 6 7235b226-40a9-4b55-8a04-2dde8f8a429f
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, <Q483501>, ((:P106/(:P279)*)/(:P279)*))
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpTriple(?x1 <P106> ?.3)
+      OpPath(DEFAULT, .2, ?.1, <Q483501>, (:P279)*)
+      OpPath(DEFAULT, .4, ?.3, ?.1, (:P279)*)
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1, ?.3)
+      DistinctHash()
+        IndexNestedLoopJoin()
+          IndexNestedLoopJoin()
+            Paths::Any::BFSEnum<false>()
+            Paths::Any::BFSEnum<false>()
+          IndexScan(ranges: <P106> [?.3] ?x1)
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 1246250, reset: 0, results: 1246249]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1, ?.3)
+      [begin: 1, next: 1246250, reset: 0, results: 1246249, processed: 6236750]
+      DistinctHash()
+        [begin: 1, next: 6236751, reset: 0, results: 6236750]
+        IndexNestedLoopJoin()
+          [begin: 1, next: 6829, reset: 0, results: 6828]
+          IndexNestedLoopJoin()
+            [begin: 1, next: 1417, reset: 0, results: 1416, idx_searches: 1416]
+            Paths::Any::BFSEnum<false>()
+            [begin: 1, next: 8244, reset: 1415, results: 6828, idx_searches: 6828]
+            Paths::Any::BFSEnum<false>()
+          [begin: 1, next: 6243578, reset: 6827, results: 6236750, bpt_searches: 6828]
+          IndexScan(ranges: <P106> [?.3] ?x1)
+
+Results            : 1
+Parser duration    : 0.386004 ms
+Optimizer duration : 0.351851 ms
+Execution duration : 3621.32 ms

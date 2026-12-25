@@ -1,0 +1,49 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    ?x1 (<P166>/(<P279>)*) <Q19020> .
+  }
+}
+
+Cancellation: 8 2006dae4-b064-4953-ae9b-8ccfabea1a91
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, <Q19020>, (:P166/(:P279)*))
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpTriple(?x1 <P166> ?.1)
+      OpPath(DEFAULT, .2, ?.1, <Q19020>, (:P279)*)
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1)
+      DistinctHash()
+        IndexNestedLoopJoin()
+          Paths::Any::BFSEnum<false>()
+          IndexScan(ranges: <P166> [?.1] ?x1)
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 129, reset: 0, results: 128]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1)
+      [begin: 1, next: 129, reset: 0, results: 128, processed: 128]
+      DistinctHash()
+        [begin: 1, next: 129, reset: 0, results: 128]
+        IndexNestedLoopJoin()
+          [begin: 1, next: 2, reset: 0, results: 1, idx_searches: 1]
+          Paths::Any::BFSEnum<false>()
+          [begin: 1, next: 129, reset: 0, results: 128, bpt_searches: 1]
+          IndexScan(ranges: <P166> [?.1] ?x1)
+
+Results            : 1
+Parser duration    : 0.24521 ms
+Optimizer duration : 0.311454 ms
+Execution duration : 0.124093 ms

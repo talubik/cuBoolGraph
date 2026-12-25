@@ -1,0 +1,1374 @@
+warmup 1 query=1 status=ok actual=6
+warmup 1 query=2 status=ok actual=20
+warmup 1 query=3 status=ok actual=11
+warmup 1 query=4 status=ok actual=16
+warmup 1 query=5 status=ok actual=18
+warmup 1 query=6 status=ok actual=17
+warmup 1 query=7 status=ok actual=63
+warmup 1 query=8 status=ok actual=7
+warmup 1 query=9 status=ok actual=6
+warmup 1 query=10 status=ok actual=42
+warmup 1 query=12 status=ok actual=6
+warmup 1 query=13 status=ok actual=6
+warmup 1 query=14 status=ok actual=6
+warmup 1 query=15 status=ok actual=6
+warmup 1 query=16 status=ok actual=6
+warmup 1 query=17 status=ok actual=6
+warmup 1 query=18 status=ok actual=6
+warmup 1 query=19 status=ok actual=6
+warmup 1 query=20 status=ok actual=6
+warmup 1 query=21 status=ok actual=7
+warmup 1 query=22 status=ok actual=7
+warmup 1 query=23 status=ok actual=5
+warmup 1 query=24 status=ok actual=36
+warmup 1 query=25 status=ok actual=7
+warmup 1 query=26 status=ok actual=8
+warmup 1 query=27 status=ok actual=4
+warmup 1 query=28 status=ok actual=5
+warmup 1 query=29 status=ok actual=5
+warmup 1 query=30 status=ok actual=1
+warmup 1 query=31 status=ok actual=6
+warmup 1 query=32 status=ok actual=3
+warmup 1 query=33 status=ok actual=5
+warmup 1 query=34 status=ok actual=9
+warmup 1 query=35 status=ok actual=6
+warmup 1 query=36 status=ok actual=6
+warmup 1 query=37 status=ok actual=6
+warmup 1 query=38 status=ok actual=237
+warmup 1 query=39 status=ok actual=5
+warmup 1 query=40 status=ok actual=6
+warmup 1 query=41 status=ok actual=7
+warmup 1 query=42 status=ok actual=5
+warmup 1 query=43 status=ok actual=7
+warmup 1 query=44 status=ok actual=7
+warmup 1 query=45 status=ok actual=7
+warmup 1 query=46 status=ok actual=7
+warmup 1 query=47 status=ok actual=7
+warmup 1 query=48 status=ok actual=7
+warmup 1 query=49 status=ok actual=4
+warmup 1 query=50 status=ok actual=4
+warmup 1 query=51 status=ok actual=4
+warmup 1 query=52 status=ok actual=4
+warmup 1 query=53 status=ok actual=4
+warmup 1 query=54 status=ok actual=4
+warmup 1 query=55 status=ok actual=4
+warmup 1 query=56 status=ok actual=4
+warmup 1 query=57 status=ok actual=4
+warmup 1 query=58 status=ok actual=20
+warmup 1 query=59 status=ok actual=16
+warmup 1 query=60 status=ok actual=20
+warmup 1 query=61 status=ok actual=19
+warmup 1 query=62 status=ok actual=302258
+warmup 1 query=63 status=ok actual=1
+warmup 1 query=64 status=ok actual=113
+warmup 1 query=65 status=ok actual=6
+warmup 1 query=66 status=ok actual=6
+warmup 1 query=68 status=ok actual=4
+warmup 1 query=69 status=ok actual=4
+warmup 1 query=70 status=ok actual=4
+warmup 1 query=71 status=ok actual=2
+warmup 1 query=73 status=ok actual=30
+warmup 1 query=74 status=ok actual=7
+warmup 1 query=75 status=ok actual=6
+warmup 1 query=76 status=ok actual=6
+warmup 1 query=77 status=ok actual=6
+warmup 1 query=78 status=ok actual=6
+warmup 1 query=79 status=ok actual=5
+warmup 1 query=80 status=ok actual=5
+warmup 1 query=81 status=ok actual=0
+warmup 1 query=82 status=ok actual=18
+warmup 1 query=83 status=ok actual=5
+warmup 1 query=84 status=ok actual=22
+warmup 1 query=85 status=ok actual=7
+warmup 1 query=86 status=ok actual=7
+warmup 1 query=87 status=ok actual=5
+warmup 1 query=88 status=ok actual=5
+warmup 1 query=89 status=ok actual=7
+warmup 1 query=90 status=ok actual=6
+warmup 1 query=91 status=ok actual=1
+warmup 1 query=92 status=ok actual=6
+warmup 1 query=93 status=ok actual=30
+warmup 1 query=94 status=ok actual=30
+warmup 1 query=95 status=ok actual=20
+warmup 1 query=96 status=ok actual=5
+warmup 1 query=97 status=ok actual=1
+warmup 1 query=98 status=ok actual=1
+warmup 1 query=99 status=ok actual=4
+warmup 1 query=100 status=ok actual=46
+warmup 1 query=101 status=ok actual=18
+warmup 1 query=103 status=ok actual=5
+warmup 1 query=104 status=ok actual=0
+warmup 1 query=105 status=ok actual=0
+warmup 1 query=106 status=ok actual=18
+warmup 1 query=107 status=ok actual=5
+warmup 1 query=108 status=ok actual=71
+warmup 1 query=109 status=ok actual=5
+warmup 1 query=110 status=ok actual=3
+warmup 1 query=111 status=ok actual=6
+warmup 1 query=112 status=ok actual=5
+warmup 1 query=113 status=ok actual=5
+warmup 1 query=115 status=ok actual=23050
+warmup 1 query=116 status=ok actual=2004929
+warmup 1 query=117 status=ok actual=30
+warmup 1 query=118 status=ok actual=1
+warmup 1 query=120 status=server_crash actual=
+Restarting MDB after query=120; failed attempt preserved
+warmup 1 query=121 status=server_crash actual=
+Restarting MDB after query=121; failed attempt preserved
+warmup 1 query=122 status=ok actual=0
+warmup 1 query=123 status=ok actual=3
+warmup 1 query=124 status=server_crash actual=
+Restarting MDB after query=124; failed attempt preserved
+warmup 1 query=125 status=ok actual=27850
+warmup 1 query=126 status=server_crash actual=
+Restarting MDB after query=126; failed attempt preserved
+warmup 1 query=127 status=ok actual=527701
+warmup 1 query=128 status=ok actual=276
+warmup 1 query=129 status=server_crash actual=
+Restarting MDB after query=129; failed attempt preserved
+warmup 1 query=130 status=ok actual=48992
+warmup 1 query=132 status=server_crash actual=
+Restarting MDB after query=132; failed attempt preserved
+warmup 1 query=133 status=server_crash actual=
+Restarting MDB after query=133; failed attempt preserved
+warmup 1 query=134 status=server_crash actual=
+Restarting MDB after query=134; failed attempt preserved
+warmup 1 query=135 status=ok actual=2026975
+warmup 1 query=136 status=ok actual=1246249
+warmup 1 query=137 status=ok actual=1008687
+warmup 1 query=138 status=ok actual=79853
+warmup 1 query=140 status=ok actual=781652
+warmup 1 query=141 status=ok actual=102347
+warmup 1 query=142 status=ok actual=151102
+warmup 1 query=143 status=ok actual=39152
+warmup 1 query=144 status=server_crash actual=
+Restarting MDB after query=144; failed attempt preserved
+warmup 1 query=145 status=ok actual=5554
+warmup 1 query=146 status=ok actual=41592
+warmup 1 query=147 status=ok actual=2095
+warmup 1 query=149 status=ok actual=43405
+warmup 1 query=150 status=ok actual=50972
+warmup 1 query=151 status=ok actual=0
+warmup 1 query=152 status=ok actual=869831
+warmup 1 query=153 status=server_crash actual=
+Restarting MDB after query=153; failed attempt preserved
+warmup 1 query=154 status=ok actual=426409
+warmup 1 query=155 status=ok actual=592340
+warmup 1 query=156 status=server_crash actual=
+Restarting MDB after query=156; failed attempt preserved
+warmup 1 query=157 status=ok actual=136607
+warmup 1 query=158 status=ok actual=459
+warmup 1 query=159 status=ok actual=239
+warmup 1 query=160 status=ok actual=10666
+warmup 1 query=161 status=ok actual=471026
+warmup 1 query=162 status=ok actual=284700
+warmup 1 query=163 status=ok actual=12107
+warmup 1 query=164 status=ok actual=20
+warmup 1 query=165 status=ok actual=9
+warmup 1 query=166 status=ok actual=1507
+warmup 1 query=167 status=ok actual=3
+warmup 1 query=168 status=ok actual=986775
+warmup 1 query=169 status=ok actual=2517306
+warmup 1 query=170 status=ok actual=195192
+warmup 1 query=171 status=ok actual=23347
+warmup 1 query=172 status=ok actual=46
+warmup 1 query=173 status=ok actual=2064
+warmup 1 query=174 status=ok actual=4200
+warmup 1 query=175 status=ok actual=6
+warmup 1 query=176 status=ok actual=19
+warmup 1 query=177 status=ok actual=1
+warmup 1 query=178 status=ok actual=5477
+warmup 1 query=179 status=ok actual=12922
+warmup 1 query=180 status=ok actual=7
+warmup 1 query=181 status=ok actual=10713
+warmup 1 query=182 status=ok actual=856400
+warmup 1 query=183 status=ok actual=2657899
+warmup 1 query=184 status=ok actual=2205875
+warmup 1 query=185 status=server_crash actual=
+Restarting MDB after query=185; failed attempt preserved
+warmup 1 query=186 status=server_crash actual=
+Restarting MDB after query=186; failed attempt preserved
+warmup 1 query=187 status=ok actual=25
+warmup 1 query=188 status=server_crash actual=
+Restarting MDB after query=188; failed attempt preserved
+warmup 1 query=189 status=ok actual=99648
+warmup 1 query=190 status=ok actual=518
+warmup 1 query=191 status=ok actual=299799
+warmup 1 query=192 status=ok actual=7128
+warmup 1 query=193 status=server_crash actual=
+Restarting MDB after query=193; failed attempt preserved
+warmup 1 query=194 status=ok actual=61755
+warmup 1 query=195 status=server_crash actual=
+Restarting MDB after query=195; failed attempt preserved
+warmup 1 query=196 status=ok actual=197783
+warmup 1 query=197 status=server_crash actual=
+Restarting MDB after query=197; failed attempt preserved
+warmup 1 query=198 status=ok actual=13656
+warmup 1 query=199 status=ok actual=9107
+warmup 1 query=200 status=server_crash actual=
+Restarting MDB after query=200; failed attempt preserved
+warmup 1 query=201 status=timeout actual=
+warmup 1 query=202 status=server_crash actual=
+Restarting MDB after query=202; failed attempt preserved
+warmup 1 query=203 status=server_crash actual=
+Restarting MDB after query=203; failed attempt preserved
+warmup 1 query=204 status=ok actual=754
+warmup 1 query=205 status=server_crash actual=
+Restarting MDB after query=205; failed attempt preserved
+warmup 1 query=206 status=ok actual=519474
+warmup 1 query=207 status=server_crash actual=
+Restarting MDB after query=207; failed attempt preserved
+warmup 1 query=208 status=timeout actual=
+warmup 1 query=209 status=ok actual=14545
+warmup 1 query=210 status=ok actual=1153
+warmup 1 query=211 status=ok actual=276636
+warmup 1 query=212 status=server_crash actual=
+Restarting MDB after query=212; failed attempt preserved
+warmup 1 query=213 status=ok actual=7144
+warmup 1 query=215 status=ok actual=221804
+warmup 1 query=216 status=ok actual=153
+warmup 1 query=217 status=ok actual=2524828
+warmup 1 query=218 status=ok actual=100654
+warmup 1 query=219 status=ok actual=44946
+warmup 1 query=220 status=ok actual=666755
+warmup 1 query=221 status=ok actual=175856
+warmup 1 query=222 status=ok actual=0
+warmup 1 query=223 status=ok actual=120963
+warmup 1 query=224 status=ok actual=1044293
+warmup 1 query=225 status=ok actual=515234
+warmup 1 query=226 status=ok actual=346494
+warmup 1 query=227 status=ok actual=110668
+warmup 1 query=228 status=ok actual=1246249
+warmup 1 query=229 status=ok actual=330263
+warmup 1 query=230 status=ok actual=10634
+warmup 1 query=231 status=ok actual=707921
+warmup 1 query=232 status=server_crash actual=
+Restarting MDB after query=232; failed attempt preserved
+warmup 1 query=233 status=ok actual=137062
+warmup 1 query=234 status=ok actual=210707
+warmup 1 query=235 status=ok actual=10651
+warmup 1 query=236 status=ok actual=1583
+warmup 1 query=237 status=ok actual=2137
+warmup 1 query=238 status=ok actual=903
+warmup 1 query=239 status=ok actual=1174
+warmup 1 query=240 status=ok actual=23043
+warmup 1 query=241 status=ok actual=38974
+warmup 1 query=242 status=ok actual=57427
+warmup 1 query=243 status=ok actual=129623
+warmup 1 query=244 status=ok actual=3079
+warmup 1 query=245 status=ok actual=2692
+warmup 1 query=246 status=ok actual=163913
+warmup 1 query=247 status=ok actual=63946
+warmup 1 query=248 status=ok actual=31198
+warmup 1 query=249 status=ok actual=470510
+warmup 1 query=250 status=ok actual=698052
+warmup 1 query=251 status=ok actual=6971
+warmup 1 query=252 status=ok actual=267
+warmup 1 query=253 status=ok actual=781475
+warmup 1 query=254 status=ok actual=40411
+warmup 1 query=255 status=ok actual=16737
+warmup 1 query=256 status=ok actual=255719
+warmup 1 query=257 status=ok actual=509196
+warmup 1 query=258 status=ok actual=328
+warmup 1 query=259 status=ok actual=223250
+warmup 1 query=260 status=ok actual=57782
+warmup 1 query=261 status=ok actual=853
+warmup 1 query=262 status=ok actual=791
+warmup 1 query=263 status=ok actual=5457
+warmup 1 query=264 status=ok actual=17017
+warmup 1 query=265 status=ok actual=261362
+warmup 1 query=266 status=ok actual=986547
+warmup 1 query=267 status=ok actual=1983
+warmup 1 query=268 status=ok actual=42
+warmup 1 query=269 status=ok actual=1827
+warmup 1 query=270 status=ok actual=415
+warmup 1 query=271 status=ok actual=861
+warmup 1 query=272 status=ok actual=570
+warmup 1 query=273 status=ok actual=14544
+warmup 1 query=274 status=ok actual=5924
+warmup 1 query=275 status=ok actual=349595
+warmup 1 query=276 status=ok actual=105025
+warmup 1 query=277 status=ok actual=6131
+warmup 1 query=278 status=ok actual=10685
+warmup 1 query=279 status=ok actual=3665
+warmup 1 query=280 status=ok actual=1514
+warmup 1 query=281 status=ok actual=8841
+warmup 1 query=282 status=ok actual=17465
+warmup 1 query=283 status=ok actual=4895
+warmup 1 query=284 status=ok actual=134
+warmup 1 query=285 status=ok actual=9210
+warmup 1 query=286 status=ok actual=21463
+warmup 1 query=287 status=ok actual=2356
+warmup 1 query=288 status=ok actual=23956
+warmup 1 query=289 status=ok actual=3353
+warmup 1 query=290 status=server_crash actual=
+Restarting MDB after query=290; failed attempt preserved
+warmup 1 query=291 status=ok actual=57426
+warmup 1 query=292 status=ok actual=6660
+warmup 1 query=293 status=ok actual=7348
+warmup 1 query=294 status=ok actual=3078
+warmup 1 query=295 status=ok actual=31197
+warmup 1 query=296 status=ok actual=470509
+warmup 1 query=297 status=ok actual=1783
+warmup 1 query=298 status=ok actual=12106
+warmup 1 query=299 status=ok actual=8277
+warmup 1 query=300 status=ok actual=89382
+warmup 1 query=301 status=ok actual=12385
+warmup 1 query=302 status=ok actual=122621
+warmup 1 query=303 status=ok actual=1591
+warmup 1 query=304 status=ok actual=256853
+warmup 1 query=305 status=ok actual=23955
+warmup 1 query=306 status=ok actual=49734
+warmup 1 query=307 status=ok actual=46
+warmup 1 query=308 status=server_crash actual=
+Restarting MDB after query=308; failed attempt preserved
+warmup 1 query=309 status=ok actual=42300
+warmup 1 query=310 status=ok actual=89382
+warmup 1 query=311 status=ok actual=781474
+warmup 1 query=312 status=ok actual=57781
+warmup 1 query=313 status=ok actual=260595
+warmup 1 query=314 status=ok actual=291589
+warmup 1 query=315 status=ok actual=246825
+warmup 1 query=316 status=ok actual=2680
+warmup 1 query=317 status=server_crash actual=
+Restarting MDB after query=317; failed attempt preserved
+warmup 1 query=318 status=ok actual=8135
+warmup 1 query=319 status=server_crash actual=
+Restarting MDB after query=319; failed attempt preserved
+warmup 1 query=320 status=ok actual=1
+warmup 1 query=321 status=ok actual=2061518
+warmup 1 query=322 status=ok actual=403869
+warmup 1 query=323 status=ok actual=128
+warmup 1 query=324 status=ok actual=959
+warmup 1 query=325 status=ok actual=1170095
+warmup 1 query=326 status=ok actual=107
+warmup 1 query=327 status=ok actual=316
+warmup 1 query=328 status=ok actual=1051
+warmup 1 query=329 status=ok actual=383
+warmup 1 query=330 status=ok actual=116
+warmup 1 query=331 status=ok actual=997
+warmup 1 query=332 status=ok actual=206
+warmup 1 query=333 status=ok actual=96
+warmup 1 query=334 status=ok actual=329816
+warmup 1 query=335 status=ok actual=1142
+warmup 1 query=336 status=ok actual=409
+warmup 1 query=337 status=ok actual=268
+warmup 1 query=338 status=ok actual=2004929
+warmup 1 query=339 status=ok actual=843968
+warmup 1 query=340 status=ok actual=235
+warmup 1 query=341 status=server_crash actual=
+Restarting MDB after query=341; failed attempt preserved
+warmup 1 query=342 status=ok actual=26206
+warmup 1 query=343 status=ok actual=13517
+warmup 1 query=344 status=ok actual=3182
+warmup 1 query=345 status=ok actual=28872
+warmup 1 query=346 status=ok actual=843967
+warmup 1 query=347 status=server_crash actual=
+Restarting MDB after query=347; failed attempt preserved
+warmup 1 query=348 status=ok actual=75
+warmup 1 query=349 status=ok actual=0
+warmup 1 query=350 status=ok actual=996950
+warmup 1 query=351 status=ok actual=966899
+warmup 1 query=352 status=server_crash actual=
+Restarting MDB after query=352; failed attempt preserved
+warmup 1 query=353 status=ok actual=903514
+warmup 1 query=354 status=ok actual=966899
+warmup 1 query=355 status=ok actual=386634
+warmup 1 query=356 status=server_crash actual=
+Restarting MDB after query=356; failed attempt preserved
+warmup 1 query=357 status=ok actual=1697681
+warmup 1 query=358 status=server_crash actual=
+Restarting MDB after query=358; failed attempt preserved
+warmup 1 query=359 status=ok actual=192
+warmup 1 query=360 status=ok actual=10047
+warmup 1 query=361 status=ok actual=14707
+warmup 1 query=362 status=ok actual=1704
+warmup 1 query=363 status=ok actual=0
+warmup 1 query=364 status=ok actual=0
+warmup 1 query=365 status=ok actual=53
+warmup 1 query=366 status=server_crash actual=
+Restarting MDB after query=366; failed attempt preserved
+warmup 1 query=367 status=ok actual=601
+warmup 1 query=368 status=ok actual=5856
+warmup 1 query=369 status=ok actual=290937
+warmup 1 query=370 status=ok actual=4086
+warmup 1 query=371 status=ok actual=30030
+warmup 1 query=372 status=ok actual=239
+warmup 1 query=373 status=ok actual=109029
+warmup 1 query=374 status=ok actual=789
+warmup 1 query=375 status=ok actual=269
+warmup 1 query=376 status=ok actual=900
+warmup 1 query=377 status=ok actual=13
+warmup 1 query=378 status=ok actual=59
+warmup 1 query=379 status=ok actual=289
+warmup 1 query=380 status=ok actual=1088152
+warmup 1 query=381 status=ok actual=311
+warmup 1 query=382 status=ok actual=891
+warmup 1 query=383 status=ok actual=57
+warmup 1 query=384 status=ok actual=537
+warmup 1 query=385 status=ok actual=1006
+warmup 1 query=386 status=ok actual=390
+warmup 1 query=387 status=ok actual=24859
+warmup 1 query=388 status=ok actual=75470
+warmup 1 query=389 status=ok actual=3848
+warmup 1 query=390 status=ok actual=146
+warmup 1 query=391 status=ok actual=3835
+warmup 1 query=392 status=ok actual=2498646
+warmup 1 query=393 status=ok actual=127
+warmup 1 query=394 status=ok actual=122137
+warmup 1 query=395 status=ok actual=1363411
+warmup 1 query=396 status=ok actual=179
+warmup 1 query=397 status=ok actual=5942
+warmup 1 query=398 status=ok actual=3168
+warmup 1 query=399 status=ok actual=28849
+warmup 1 query=400 status=ok actual=8201
+warmup 1 query=401 status=ok actual=439
+warmup 1 query=402 status=ok actual=27
+warmup 1 query=403 status=ok actual=11601
+warmup 1 query=404 status=ok actual=2386
+warmup 1 query=405 status=ok actual=2528769
+warmup 1 query=406 status=server_crash actual=
+Restarting MDB after query=406; failed attempt preserved
+warmup 1 query=407 status=ok actual=783
+warmup 1 query=408 status=ok actual=1085122
+warmup 1 query=409 status=ok actual=61698
+warmup 1 query=410 status=ok actual=24629
+warmup 1 query=411 status=ok actual=2498645
+warmup 1 query=412 status=ok actual=1973
+warmup 1 query=413 status=ok actual=1363410
+warmup 1 query=414 status=ok actual=693
+warmup 1 query=415 status=ok actual=28848
+warmup 1 query=416 status=ok actual=1111408
+warmup 1 query=417 status=ok actual=2938
+warmup 1 query=418 status=ok actual=644
+warmup 1 query=419 status=timeout actual=
+warmup 1 query=420 status=server_crash actual=
+Restarting MDB after query=420; failed attempt preserved
+warmup 1 query=421 status=ok actual=877571
+warmup 1 query=422 status=server_crash actual=
+Restarting MDB after query=422; failed attempt preserved
+warmup 1 query=423 status=ok actual=26817
+warmup 1 query=424 status=ok actual=78689
+warmup 1 query=425 status=ok actual=38715
+warmup 1 query=426 status=ok actual=24598
+warmup 1 query=427 status=ok actual=343827
+warmup 1 query=428 status=ok actual=2980690
+warmup 1 query=429 status=ok actual=1
+warmup 1 query=430 status=ok actual=6997
+warmup 1 query=431 status=ok actual=1
+warmup 1 query=432 status=ok actual=148521
+warmup 1 query=433 status=ok actual=121
+warmup 1 query=434 status=ok actual=10807
+warmup 1 query=435 status=ok actual=40612
+warmup 1 query=436 status=ok actual=13698
+warmup 1 query=437 status=ok actual=14188
+warmup 1 query=438 status=ok actual=15692
+warmup 1 query=439 status=ok actual=1357292
+warmup 1 query=440 status=ok actual=40274
+warmup 1 query=441 status=ok actual=9132
+warmup 1 query=442 status=ok actual=33
+warmup 1 query=443 status=server_crash actual=
+Restarting MDB after query=443; failed attempt preserved
+warmup 1 query=444 status=ok actual=224
+warmup 1 query=445 status=ok actual=148635
+warmup 1 query=446 status=ok actual=1
+warmup 1 query=447 status=server_crash actual=
+Restarting MDB after query=447; failed attempt preserved
+warmup 1 query=448 status=ok actual=190623
+warmup 1 query=449 status=ok actual=595733
+warmup 1 query=450 status=server_crash actual=
+Restarting MDB after query=450; failed attempt preserved
+warmup 1 query=451 status=server_crash actual=
+Restarting MDB after query=451; failed attempt preserved
+warmup 1 query=452 status=ok actual=525427
+warmup 1 query=453 status=ok actual=471980
+warmup 1 query=454 status=ok actual=187488
+warmup 1 query=455 status=ok actual=623
+warmup 1 query=456 status=ok actual=6603
+warmup 1 query=457 status=ok actual=54309
+warmup 1 query=458 status=ok actual=2312241
+warmup 1 query=459 status=ok actual=907443
+warmup 1 query=460 status=ok actual=58404
+warmup 1 query=461 status=ok actual=323338
+warmup 1 query=462 status=ok actual=114246
+warmup 1 query=463 status=ok actual=332244
+warmup 1 query=464 status=server_crash actual=
+Restarting MDB after query=464; failed attempt preserved
+warmup 1 query=465 status=ok actual=250
+warmup 1 query=466 status=ok actual=3172
+warmup 1 query=467 status=ok actual=40641
+warmup 1 query=468 status=ok actual=75658
+warmup 1 query=469 status=ok actual=25297
+warmup 1 query=470 status=ok actual=372911
+warmup 1 query=471 status=ok actual=19764
+warmup 1 query=472 status=server_crash actual=
+Restarting MDB after query=472; failed attempt preserved
+warmup 1 query=473 status=ok actual=412629
+warmup 1 query=474 status=ok actual=4
+warmup 1 query=475 status=ok actual=1389450
+warmup 1 query=476 status=ok actual=3849
+warmup 1 query=477 status=ok actual=720660
+warmup 1 query=478 status=ok actual=7072
+warmup 1 query=479 status=ok actual=196991
+warmup 1 query=480 status=ok actual=1407164
+warmup 1 query=481 status=ok actual=0
+warmup 1 query=482 status=ok actual=15674
+warmup 1 query=483 status=ok actual=2482606
+warmup 1 query=484 status=ok actual=34
+warmup 1 query=485 status=ok actual=14950
+warmup 1 query=486 status=ok actual=3223122
+warmup 1 query=487 status=ok actual=1002697
+warmup 1 query=488 status=ok actual=2806245
+warmup 1 query=489 status=ok actual=46544
+warmup 1 query=490 status=ok actual=298949
+warmup 1 query=491 status=server_crash actual=
+Restarting MDB after query=491; failed attempt preserved
+warmup 1 query=492 status=ok actual=21673
+warmup 1 query=493 status=ok actual=15654
+warmup 1 query=494 status=ok actual=0
+warmup 1 query=495 status=ok actual=5007
+warmup 1 query=496 status=ok actual=10669
+warmup 1 query=497 status=ok actual=503
+warmup 1 query=498 status=ok actual=0
+warmup 1 query=499 status=ok actual=1217
+warmup 1 query=500 status=ok actual=217394
+warmup 1 query=501 status=ok actual=9804
+warmup 1 query=502 status=server_crash actual=
+Restarting MDB after query=502; failed attempt preserved
+warmup 1 query=503 status=ok actual=120157
+warmup 1 query=504 status=ok actual=67395
+warmup 1 query=505 status=ok actual=1
+warmup 1 query=506 status=ok actual=4606
+warmup 1 query=507 status=ok actual=13685
+warmup 1 query=508 status=ok actual=304233
+warmup 1 query=509 status=ok actual=44
+warmup 1 query=510 status=ok actual=7431
+warmup 1 query=511 status=ok actual=0
+warmup 1 query=512 status=ok actual=18895
+warmup 1 query=513 status=ok actual=619721
+warmup 1 query=514 status=server_crash actual=
+Restarting MDB after query=514; failed attempt preserved
+warmup 1 query=515 status=server_crash actual=
+Restarting MDB after query=515; failed attempt preserved
+warmup 1 query=516 status=ok actual=99335
+warmup 1 query=517 status=ok actual=299672
+warmup 1 query=518 status=ok actual=28466
+warmup 1 query=519 status=ok actual=168371
+warmup 1 query=520 status=server_crash actual=
+Restarting MDB after query=520; failed attempt preserved
+warmup 1 query=521 status=ok actual=535787
+warmup 1 query=522 status=server_crash actual=
+Restarting MDB after query=522; failed attempt preserved
+warmup 1 query=523 status=ok actual=412629
+warmup 1 query=524 status=ok actual=38542
+warmup 1 query=525 status=ok actual=9
+warmup 1 query=526 status=ok actual=12049
+warmup 1 query=527 status=ok actual=46
+warmup 1 query=528 status=ok actual=6312
+warmup 1 query=529 status=ok actual=24
+warmup 1 query=530 status=ok actual=0
+warmup 1 query=531 status=ok actual=3331
+warmup 1 query=532 status=ok actual=2043472
+warmup 1 query=533 status=ok actual=440
+warmup 1 query=534 status=ok actual=419
+warmup 1 query=535 status=ok actual=547067
+warmup 1 query=536 status=ok actual=58191
+warmup 1 query=537 status=server_crash actual=
+Restarting MDB after query=537; failed attempt preserved
+warmup 1 query=538 status=ok actual=679117
+warmup 1 query=539 status=ok actual=18635
+warmup 1 query=540 status=server_crash actual=
+Restarting MDB after query=540; failed attempt preserved
+warmup 1 query=541 status=ok actual=856148
+warmup 1 query=542 status=ok actual=6630
+warmup 1 query=543 status=ok actual=353
+warmup 1 query=544 status=ok actual=1980
+warmup 1 query=545 status=server_crash actual=
+Restarting MDB after query=545; failed attempt preserved
+warmup 1 query=546 status=ok actual=35915
+warmup 1 query=547 status=ok actual=439163
+warmup 1 query=548 status=ok actual=16711
+warmup 1 query=549 status=ok actual=47444
+warmup 1 query=550 status=ok actual=402620
+warmup 1 query=551 status=ok actual=1978576
+warmup 1 query=552 status=ok actual=2500603
+warmup 1 query=553 status=ok actual=268452
+warmup 1 query=554 status=ok actual=406072
+warmup 1 query=555 status=ok actual=40268
+warmup 1 query=556 status=ok actual=2651800
+warmup 1 query=557 status=server_crash actual=
+Restarting MDB after query=557; failed attempt preserved
+warmup 1 query=558 status=ok actual=363518
+warmup 1 query=559 status=ok actual=126
+warmup 1 query=560 status=ok actual=27850
+warmup 1 query=561 status=ok actual=1242624
+warmup 1 query=562 status=ok actual=550791
+warmup 1 query=563 status=ok actual=70830
+warmup 1 query=564 status=ok actual=7318
+warmup 1 query=565 status=ok actual=2197996
+warmup 1 query=566 status=ok actual=82820
+warmup 1 query=567 status=ok actual=223
+warmup 1 query=568 status=ok actual=62734
+warmup 1 query=569 status=server_crash actual=
+Restarting MDB after query=569; failed attempt preserved
+warmup 1 query=570 status=server_crash actual=
+Restarting MDB after query=570; failed attempt preserved
+warmup 1 query=571 status=ok actual=490
+warmup 1 query=572 status=ok actual=10331
+warmup 1 query=573 status=server_crash actual=
+Restarting MDB after query=573; failed attempt preserved
+warmup 1 query=574 status=ok actual=75043
+warmup 1 query=575 status=server_crash actual=
+Restarting MDB after query=575; failed attempt preserved
+warmup 1 query=576 status=ok actual=0
+warmup 1 query=577 status=ok actual=4349
+warmup 1 query=578 status=ok actual=15293
+warmup 1 query=579 status=ok actual=109733
+warmup 1 query=580 status=ok actual=586513
+warmup 1 query=581 status=ok actual=2334221
+warmup 1 query=582 status=server_crash actual=
+Restarting MDB after query=582; failed attempt preserved
+warmup 1 query=583 status=ok actual=50518
+warmup 1 query=584 status=server_crash actual=
+Restarting MDB after query=584; failed attempt preserved
+warmup 1 query=585 status=server_crash actual=
+Restarting MDB after query=585; failed attempt preserved
+warmup 1 query=586 status=ok actual=630275
+warmup 1 query=587 status=ok actual=26160
+warmup 1 query=588 status=ok actual=795778
+warmup 1 query=589 status=ok actual=2261878
+warmup 1 query=590 status=ok actual=199106
+warmup 1 query=591 status=ok actual=527700
+warmup 1 query=592 status=ok actual=125051
+warmup 1 query=593 status=ok actual=45892
+warmup 1 query=594 status=ok actual=104
+warmup 1 query=595 status=ok actual=13303
+warmup 1 query=596 status=ok actual=15015
+warmup 1 query=597 status=ok actual=802694
+warmup 1 query=598 status=ok actual=90422
+warmup 1 query=599 status=ok actual=1605
+warmup 1 query=600 status=ok actual=0
+warmup 1 query=601 status=server_crash actual=
+Restarting MDB after query=601; failed attempt preserved
+warmup 1 query=602 status=server_crash actual=
+Restarting MDB after query=602; failed attempt preserved
+warmup 1 query=603 status=ok actual=95401
+warmup 1 query=604 status=ok actual=17215
+warmup 1 query=605 status=server_crash actual=
+Restarting MDB after query=605; failed attempt preserved
+warmup 1 query=606 status=server_crash actual=
+Restarting MDB after query=606; failed attempt preserved
+warmup 1 query=607 status=ok actual=3206
+warmup 1 query=608 status=server_crash actual=
+Restarting MDB after query=608; failed attempt preserved
+warmup 1 query=609 status=ok actual=2980689
+warmup 1 query=610 status=ok actual=82052
+warmup 1 query=611 status=ok actual=4531
+warmup 1 query=612 status=ok actual=245925
+warmup 1 query=613 status=ok actual=188351
+warmup 1 query=614 status=ok actual=0
+warmup 1 query=615 status=ok actual=0
+warmup 1 query=616 status=ok actual=7272
+warmup 1 query=617 status=ok actual=581652
+warmup 1 query=618 status=ok actual=18192
+warmup 1 query=619 status=ok actual=50091
+warmup 1 query=620 status=ok actual=4889
+warmup 1 query=621 status=server_crash actual=
+Restarting MDB after query=621; failed attempt preserved
+warmup 1 query=622 status=server_crash actual=
+Restarting MDB after query=622; failed attempt preserved
+warmup 1 query=623 status=ok actual=0
+warmup 1 query=624 status=ok actual=577627
+warmup 1 query=625 status=ok actual=27850
+warmup 1 query=626 status=server_crash actual=
+Restarting MDB after query=626; failed attempt preserved
+warmup 1 query=627 status=ok actual=14027
+warmup 1 query=628 status=ok actual=78
+warmup 1 query=629 status=ok actual=29
+warmup 1 query=630 status=server_crash actual=
+Restarting MDB after query=630; failed attempt preserved
+warmup 1 query=631 status=ok actual=228
+warmup 1 query=632 status=ok actual=16
+warmup 1 query=633 status=server_crash actual=
+Restarting MDB after query=633; failed attempt preserved
+warmup 1 query=634 status=ok actual=61
+warmup 1 query=635 status=server_crash actual=
+Restarting MDB after query=635; failed attempt preserved
+warmup 1 query=636 status=ok actual=0
+warmup 1 query=637 status=ok actual=8
+warmup 1 query=638 status=ok actual=4731
+warmup 1 query=639 status=ok actual=140
+warmup 1 query=640 status=ok actual=22336
+warmup 1 query=641 status=ok actual=781
+warmup 1 query=642 status=ok actual=17700
+warmup 1 query=643 status=ok actual=22335
+warmup 1 query=644 status=ok actual=17699
+warmup 1 query=645 status=ok actual=204
+warmup 1 query=646 status=ok actual=221804
+warmup 1 query=647 status=server_crash actual=
+Restarting MDB after query=647; failed attempt preserved
+warmup 1 query=648 status=ok actual=842928
+warmup 1 query=649 status=ok actual=47609
+warmup 1 query=650 status=ok actual=0
+warmup 1 query=651 status=ok actual=211
+warmup 1 query=652 status=ok actual=642941
+warmup 1 query=653 status=server_crash actual=
+Restarting MDB after query=653; failed attempt preserved
+measure 1 query=1 status=ok actual=6
+measure 1 query=2 status=ok actual=20
+measure 1 query=3 status=ok actual=11
+measure 1 query=4 status=ok actual=16
+measure 1 query=5 status=ok actual=18
+measure 1 query=6 status=ok actual=17
+measure 1 query=7 status=ok actual=63
+measure 1 query=8 status=ok actual=7
+measure 1 query=9 status=ok actual=6
+measure 1 query=10 status=ok actual=42
+measure 1 query=12 status=ok actual=6
+measure 1 query=13 status=ok actual=6
+measure 1 query=14 status=ok actual=6
+measure 1 query=15 status=ok actual=6
+measure 1 query=16 status=ok actual=6
+measure 1 query=17 status=ok actual=6
+measure 1 query=18 status=ok actual=6
+measure 1 query=19 status=ok actual=6
+measure 1 query=20 status=ok actual=6
+measure 1 query=21 status=ok actual=7
+measure 1 query=22 status=ok actual=7
+measure 1 query=23 status=ok actual=5
+measure 1 query=24 status=ok actual=36
+measure 1 query=25 status=ok actual=7
+measure 1 query=26 status=ok actual=8
+measure 1 query=27 status=ok actual=4
+measure 1 query=28 status=ok actual=5
+measure 1 query=29 status=ok actual=5
+measure 1 query=30 status=ok actual=1
+measure 1 query=31 status=ok actual=6
+measure 1 query=32 status=ok actual=3
+measure 1 query=33 status=ok actual=5
+measure 1 query=34 status=ok actual=9
+measure 1 query=35 status=ok actual=6
+measure 1 query=36 status=ok actual=6
+measure 1 query=37 status=ok actual=6
+measure 1 query=38 status=ok actual=237
+measure 1 query=39 status=ok actual=5
+measure 1 query=40 status=ok actual=6
+measure 1 query=41 status=ok actual=7
+measure 1 query=42 status=ok actual=5
+measure 1 query=43 status=ok actual=7
+measure 1 query=44 status=ok actual=7
+measure 1 query=45 status=ok actual=7
+measure 1 query=46 status=ok actual=7
+measure 1 query=47 status=ok actual=7
+measure 1 query=48 status=ok actual=7
+measure 1 query=49 status=ok actual=4
+measure 1 query=50 status=ok actual=4
+measure 1 query=51 status=ok actual=4
+measure 1 query=52 status=ok actual=4
+measure 1 query=53 status=ok actual=4
+measure 1 query=54 status=ok actual=4
+measure 1 query=55 status=ok actual=4
+measure 1 query=56 status=ok actual=4
+measure 1 query=57 status=ok actual=4
+measure 1 query=58 status=ok actual=20
+measure 1 query=59 status=ok actual=16
+measure 1 query=60 status=ok actual=20
+measure 1 query=61 status=ok actual=19
+measure 1 query=62 status=ok actual=302258
+measure 1 query=63 status=ok actual=1
+measure 1 query=64 status=ok actual=113
+measure 1 query=65 status=ok actual=6
+measure 1 query=66 status=ok actual=6
+measure 1 query=68 status=ok actual=4
+measure 1 query=69 status=ok actual=4
+measure 1 query=70 status=ok actual=4
+measure 1 query=71 status=ok actual=2
+measure 1 query=73 status=ok actual=30
+measure 1 query=74 status=ok actual=7
+measure 1 query=75 status=ok actual=6
+measure 1 query=76 status=ok actual=6
+measure 1 query=77 status=ok actual=6
+measure 1 query=78 status=ok actual=6
+measure 1 query=79 status=ok actual=5
+measure 1 query=80 status=ok actual=5
+measure 1 query=81 status=ok actual=0
+measure 1 query=82 status=ok actual=18
+measure 1 query=83 status=ok actual=5
+measure 1 query=84 status=ok actual=22
+measure 1 query=85 status=ok actual=7
+measure 1 query=86 status=ok actual=7
+measure 1 query=87 status=ok actual=5
+measure 1 query=88 status=ok actual=5
+measure 1 query=89 status=ok actual=7
+measure 1 query=90 status=ok actual=6
+measure 1 query=91 status=ok actual=1
+measure 1 query=92 status=ok actual=6
+measure 1 query=93 status=ok actual=30
+measure 1 query=94 status=ok actual=30
+measure 1 query=95 status=ok actual=20
+measure 1 query=96 status=ok actual=5
+measure 1 query=97 status=ok actual=1
+measure 1 query=98 status=ok actual=1
+measure 1 query=99 status=ok actual=4
+measure 1 query=100 status=ok actual=46
+measure 1 query=101 status=ok actual=18
+measure 1 query=103 status=ok actual=5
+measure 1 query=104 status=ok actual=0
+measure 1 query=105 status=ok actual=0
+measure 1 query=106 status=ok actual=18
+measure 1 query=107 status=ok actual=5
+measure 1 query=108 status=ok actual=71
+measure 1 query=109 status=ok actual=5
+measure 1 query=110 status=ok actual=3
+measure 1 query=111 status=ok actual=6
+measure 1 query=112 status=ok actual=5
+measure 1 query=113 status=ok actual=5
+measure 1 query=115 status=ok actual=23050
+measure 1 query=116 status=ok actual=2004929
+measure 1 query=117 status=ok actual=30
+measure 1 query=118 status=ok actual=1
+measure 1 query=120 status=server_crash actual=
+Restarting MDB after query=120; failed attempt preserved
+measure 1 query=121 status=server_crash actual=
+Restarting MDB after query=121; failed attempt preserved
+measure 1 query=122 status=ok actual=0
+measure 1 query=123 status=ok actual=3
+measure 1 query=124 status=server_crash actual=
+Restarting MDB after query=124; failed attempt preserved
+measure 1 query=125 status=ok actual=27850
+measure 1 query=126 status=server_crash actual=
+Restarting MDB after query=126; failed attempt preserved
+measure 1 query=127 status=ok actual=527701
+measure 1 query=128 status=ok actual=276
+measure 1 query=129 status=server_crash actual=
+Restarting MDB after query=129; failed attempt preserved
+measure 1 query=130 status=ok actual=48992
+measure 1 query=132 status=server_crash actual=
+Restarting MDB after query=132; failed attempt preserved
+measure 1 query=133 status=server_crash actual=
+Restarting MDB after query=133; failed attempt preserved
+measure 1 query=134 status=server_crash actual=
+Restarting MDB after query=134; failed attempt preserved
+measure 1 query=135 status=ok actual=2026975
+measure 1 query=136 status=ok actual=1246249
+measure 1 query=137 status=ok actual=1008687
+measure 1 query=138 status=ok actual=79853
+measure 1 query=140 status=ok actual=781652
+measure 1 query=141 status=ok actual=102347
+measure 1 query=142 status=ok actual=151102
+measure 1 query=143 status=ok actual=39152
+measure 1 query=144 status=server_crash actual=
+Restarting MDB after query=144; failed attempt preserved
+measure 1 query=145 status=ok actual=5554
+measure 1 query=146 status=ok actual=41592
+measure 1 query=147 status=ok actual=2095
+measure 1 query=149 status=ok actual=43405
+measure 1 query=150 status=ok actual=50972
+measure 1 query=151 status=ok actual=0
+measure 1 query=152 status=ok actual=869831
+measure 1 query=153 status=server_crash actual=
+Restarting MDB after query=153; failed attempt preserved
+measure 1 query=154 status=ok actual=426409
+measure 1 query=155 status=ok actual=592340
+measure 1 query=156 status=server_crash actual=
+Restarting MDB after query=156; failed attempt preserved
+measure 1 query=157 status=ok actual=136607
+measure 1 query=158 status=ok actual=459
+measure 1 query=159 status=ok actual=239
+measure 1 query=160 status=ok actual=10666
+measure 1 query=161 status=ok actual=471026
+measure 1 query=162 status=ok actual=284700
+measure 1 query=163 status=ok actual=12107
+measure 1 query=164 status=ok actual=20
+measure 1 query=165 status=ok actual=9
+measure 1 query=166 status=ok actual=1507
+measure 1 query=167 status=ok actual=3
+measure 1 query=168 status=ok actual=986775
+measure 1 query=169 status=ok actual=2517306
+measure 1 query=170 status=ok actual=195192
+measure 1 query=171 status=ok actual=23347
+measure 1 query=172 status=ok actual=46
+measure 1 query=173 status=ok actual=2064
+measure 1 query=174 status=ok actual=4200
+measure 1 query=175 status=ok actual=6
+measure 1 query=176 status=ok actual=19
+measure 1 query=177 status=ok actual=1
+measure 1 query=178 status=ok actual=5477
+measure 1 query=179 status=ok actual=12922
+measure 1 query=180 status=ok actual=7
+measure 1 query=181 status=ok actual=10713
+measure 1 query=182 status=ok actual=856400
+measure 1 query=183 status=ok actual=2657899
+measure 1 query=184 status=ok actual=2205875
+measure 1 query=185 status=server_crash actual=
+Restarting MDB after query=185; failed attempt preserved
+measure 1 query=186 status=server_crash actual=
+Restarting MDB after query=186; failed attempt preserved
+measure 1 query=187 status=ok actual=25
+measure 1 query=188 status=server_crash actual=
+Restarting MDB after query=188; failed attempt preserved
+measure 1 query=189 status=ok actual=99648
+measure 1 query=190 status=ok actual=518
+measure 1 query=191 status=ok actual=299799
+measure 1 query=192 status=ok actual=7128
+measure 1 query=193 status=server_crash actual=
+Restarting MDB after query=193; failed attempt preserved
+measure 1 query=194 status=ok actual=61755
+measure 1 query=195 status=server_crash actual=
+Restarting MDB after query=195; failed attempt preserved
+measure 1 query=196 status=ok actual=197783
+measure 1 query=197 status=server_crash actual=
+Restarting MDB after query=197; failed attempt preserved
+measure 1 query=198 status=ok actual=13656
+measure 1 query=199 status=ok actual=9107
+measure 1 query=200 status=server_crash actual=
+Restarting MDB after query=200; failed attempt preserved
+measure 1 query=201 status=timeout actual=
+measure 1 query=202 status=server_crash actual=
+Restarting MDB after query=202; failed attempt preserved
+measure 1 query=203 status=server_crash actual=
+Restarting MDB after query=203; failed attempt preserved
+measure 1 query=204 status=ok actual=754
+measure 1 query=205 status=server_crash actual=
+Restarting MDB after query=205; failed attempt preserved
+measure 1 query=206 status=ok actual=519474
+measure 1 query=207 status=server_crash actual=
+Restarting MDB after query=207; failed attempt preserved
+measure 1 query=208 status=timeout actual=
+measure 1 query=209 status=ok actual=14545
+measure 1 query=210 status=ok actual=1153
+measure 1 query=211 status=ok actual=276636
+measure 1 query=212 status=server_crash actual=
+Restarting MDB after query=212; failed attempt preserved
+measure 1 query=213 status=ok actual=7144
+measure 1 query=215 status=ok actual=221804
+measure 1 query=216 status=ok actual=153
+measure 1 query=217 status=ok actual=2524828
+measure 1 query=218 status=ok actual=100654
+measure 1 query=219 status=ok actual=44946
+measure 1 query=220 status=ok actual=666755
+measure 1 query=221 status=ok actual=175856
+measure 1 query=222 status=ok actual=0
+measure 1 query=223 status=ok actual=120963
+measure 1 query=224 status=ok actual=1044293
+measure 1 query=225 status=ok actual=515234
+measure 1 query=226 status=ok actual=346494
+measure 1 query=227 status=ok actual=110668
+measure 1 query=228 status=ok actual=1246249
+measure 1 query=229 status=ok actual=330263
+measure 1 query=230 status=ok actual=10634
+measure 1 query=231 status=ok actual=707921
+measure 1 query=232 status=server_crash actual=
+Restarting MDB after query=232; failed attempt preserved
+measure 1 query=233 status=ok actual=137062
+measure 1 query=234 status=ok actual=210707
+measure 1 query=235 status=ok actual=10651
+measure 1 query=236 status=ok actual=1583
+measure 1 query=237 status=ok actual=2137
+measure 1 query=238 status=ok actual=903
+measure 1 query=239 status=ok actual=1174
+measure 1 query=240 status=ok actual=23043
+measure 1 query=241 status=ok actual=38974
+measure 1 query=242 status=ok actual=57427
+measure 1 query=243 status=ok actual=129623
+measure 1 query=244 status=ok actual=3079
+measure 1 query=245 status=ok actual=2692
+measure 1 query=246 status=ok actual=163913
+measure 1 query=247 status=ok actual=63946
+measure 1 query=248 status=ok actual=31198
+measure 1 query=249 status=ok actual=470510
+measure 1 query=250 status=ok actual=698052
+measure 1 query=251 status=ok actual=6971
+measure 1 query=252 status=ok actual=267
+measure 1 query=253 status=ok actual=781475
+measure 1 query=254 status=ok actual=40411
+measure 1 query=255 status=ok actual=16737
+measure 1 query=256 status=ok actual=255719
+measure 1 query=257 status=ok actual=509196
+measure 1 query=258 status=ok actual=328
+measure 1 query=259 status=ok actual=223250
+measure 1 query=260 status=ok actual=57782
+measure 1 query=261 status=ok actual=853
+measure 1 query=262 status=ok actual=791
+measure 1 query=263 status=ok actual=5457
+measure 1 query=264 status=ok actual=17017
+measure 1 query=265 status=ok actual=261362
+measure 1 query=266 status=ok actual=986547
+measure 1 query=267 status=ok actual=1983
+measure 1 query=268 status=ok actual=42
+measure 1 query=269 status=ok actual=1827
+measure 1 query=270 status=ok actual=415
+measure 1 query=271 status=ok actual=861
+measure 1 query=272 status=ok actual=570
+measure 1 query=273 status=ok actual=14544
+measure 1 query=274 status=ok actual=5924
+measure 1 query=275 status=ok actual=349595
+measure 1 query=276 status=ok actual=105025
+measure 1 query=277 status=ok actual=6131
+measure 1 query=278 status=ok actual=10685
+measure 1 query=279 status=ok actual=3665
+measure 1 query=280 status=ok actual=1514
+measure 1 query=281 status=ok actual=8841
+measure 1 query=282 status=ok actual=17465
+measure 1 query=283 status=ok actual=4895
+measure 1 query=284 status=ok actual=134
+measure 1 query=285 status=ok actual=9210
+measure 1 query=286 status=ok actual=21463
+measure 1 query=287 status=ok actual=2356
+measure 1 query=288 status=ok actual=23956
+measure 1 query=289 status=ok actual=3353
+measure 1 query=290 status=server_crash actual=
+Restarting MDB after query=290; failed attempt preserved
+measure 1 query=291 status=ok actual=57426
+measure 1 query=292 status=ok actual=6660
+measure 1 query=293 status=ok actual=7348
+measure 1 query=294 status=ok actual=3078
+measure 1 query=295 status=ok actual=31197
+measure 1 query=296 status=ok actual=470509
+measure 1 query=297 status=ok actual=1783
+measure 1 query=298 status=ok actual=12106
+measure 1 query=299 status=ok actual=8277
+measure 1 query=300 status=ok actual=89382
+measure 1 query=301 status=ok actual=12385
+measure 1 query=302 status=ok actual=122621
+measure 1 query=303 status=ok actual=1591
+measure 1 query=304 status=ok actual=256853
+measure 1 query=305 status=ok actual=23955
+measure 1 query=306 status=ok actual=49734
+measure 1 query=307 status=ok actual=46
+measure 1 query=308 status=server_crash actual=
+Restarting MDB after query=308; failed attempt preserved
+measure 1 query=309 status=ok actual=42300
+measure 1 query=310 status=ok actual=89382
+measure 1 query=311 status=ok actual=781474
+measure 1 query=312 status=ok actual=57781
+measure 1 query=313 status=ok actual=260595
+measure 1 query=314 status=ok actual=291589
+measure 1 query=315 status=ok actual=246825
+measure 1 query=316 status=ok actual=2680
+measure 1 query=317 status=server_crash actual=
+Restarting MDB after query=317; failed attempt preserved
+measure 1 query=318 status=ok actual=8135
+measure 1 query=319 status=server_crash actual=
+Restarting MDB after query=319; failed attempt preserved
+measure 1 query=320 status=ok actual=1
+measure 1 query=321 status=ok actual=2061518
+measure 1 query=322 status=ok actual=403869
+measure 1 query=323 status=ok actual=128
+measure 1 query=324 status=ok actual=959
+measure 1 query=325 status=ok actual=1170095
+measure 1 query=326 status=ok actual=107
+measure 1 query=327 status=ok actual=316
+measure 1 query=328 status=ok actual=1051
+measure 1 query=329 status=ok actual=383
+measure 1 query=330 status=ok actual=116
+measure 1 query=331 status=ok actual=997
+measure 1 query=332 status=ok actual=206
+measure 1 query=333 status=ok actual=96
+measure 1 query=334 status=ok actual=329816
+measure 1 query=335 status=ok actual=1142
+measure 1 query=336 status=ok actual=409
+measure 1 query=337 status=ok actual=268
+measure 1 query=338 status=ok actual=2004929
+measure 1 query=339 status=ok actual=843968
+measure 1 query=340 status=ok actual=235
+measure 1 query=341 status=server_crash actual=
+Restarting MDB after query=341; failed attempt preserved
+measure 1 query=342 status=ok actual=26206
+measure 1 query=343 status=ok actual=13517
+measure 1 query=344 status=ok actual=3182
+measure 1 query=345 status=ok actual=28872
+measure 1 query=346 status=ok actual=843967
+measure 1 query=347 status=server_crash actual=
+Restarting MDB after query=347; failed attempt preserved
+measure 1 query=348 status=ok actual=75
+measure 1 query=349 status=ok actual=0
+measure 1 query=350 status=ok actual=996950
+measure 1 query=351 status=ok actual=966899
+measure 1 query=352 status=server_crash actual=
+Restarting MDB after query=352; failed attempt preserved
+measure 1 query=353 status=ok actual=903514
+measure 1 query=354 status=ok actual=966899
+measure 1 query=355 status=ok actual=386634
+measure 1 query=356 status=server_crash actual=
+Restarting MDB after query=356; failed attempt preserved
+measure 1 query=357 status=ok actual=1697681
+measure 1 query=358 status=server_crash actual=
+Restarting MDB after query=358; failed attempt preserved
+measure 1 query=359 status=ok actual=192
+measure 1 query=360 status=ok actual=10047
+measure 1 query=361 status=ok actual=14707
+measure 1 query=362 status=ok actual=1704
+measure 1 query=363 status=ok actual=0
+measure 1 query=364 status=ok actual=0
+measure 1 query=365 status=ok actual=53
+measure 1 query=366 status=server_crash actual=
+Restarting MDB after query=366; failed attempt preserved
+measure 1 query=367 status=ok actual=601
+measure 1 query=368 status=ok actual=5856
+measure 1 query=369 status=ok actual=290937
+measure 1 query=370 status=ok actual=4086
+measure 1 query=371 status=ok actual=30030
+measure 1 query=372 status=ok actual=239
+measure 1 query=373 status=ok actual=109029
+measure 1 query=374 status=ok actual=789
+measure 1 query=375 status=ok actual=269
+measure 1 query=376 status=ok actual=900
+measure 1 query=377 status=ok actual=13
+measure 1 query=378 status=ok actual=59
+measure 1 query=379 status=ok actual=289
+measure 1 query=380 status=ok actual=1088152
+measure 1 query=381 status=ok actual=311
+measure 1 query=382 status=ok actual=891
+measure 1 query=383 status=ok actual=57
+measure 1 query=384 status=ok actual=537
+measure 1 query=385 status=ok actual=1006
+measure 1 query=386 status=ok actual=390
+measure 1 query=387 status=ok actual=24859
+measure 1 query=388 status=ok actual=75470
+measure 1 query=389 status=ok actual=3848
+measure 1 query=390 status=ok actual=146
+measure 1 query=391 status=ok actual=3835
+measure 1 query=392 status=ok actual=2498646
+measure 1 query=393 status=ok actual=127
+measure 1 query=394 status=ok actual=122137
+measure 1 query=395 status=ok actual=1363411
+measure 1 query=396 status=ok actual=179
+measure 1 query=397 status=ok actual=5942
+measure 1 query=398 status=ok actual=3168
+measure 1 query=399 status=ok actual=28849
+measure 1 query=400 status=ok actual=8201
+measure 1 query=401 status=ok actual=439
+measure 1 query=402 status=ok actual=27
+measure 1 query=403 status=ok actual=11601
+measure 1 query=404 status=ok actual=2386
+measure 1 query=405 status=ok actual=2528769
+measure 1 query=406 status=server_crash actual=
+Restarting MDB after query=406; failed attempt preserved
+measure 1 query=407 status=ok actual=783
+measure 1 query=408 status=ok actual=1085122
+measure 1 query=409 status=ok actual=61698
+measure 1 query=410 status=ok actual=24629
+measure 1 query=411 status=ok actual=2498645
+measure 1 query=412 status=ok actual=1973
+measure 1 query=413 status=ok actual=1363410
+measure 1 query=414 status=ok actual=693
+measure 1 query=415 status=ok actual=28848
+measure 1 query=416 status=ok actual=1111408
+measure 1 query=417 status=ok actual=2938
+measure 1 query=418 status=ok actual=644
+measure 1 query=419 status=timeout actual=
+measure 1 query=420 status=server_crash actual=
+Restarting MDB after query=420; failed attempt preserved
+measure 1 query=421 status=ok actual=877571
+measure 1 query=422 status=server_crash actual=
+Restarting MDB after query=422; failed attempt preserved
+measure 1 query=423 status=ok actual=26817
+measure 1 query=424 status=ok actual=78689
+measure 1 query=425 status=ok actual=38715
+measure 1 query=426 status=ok actual=24598
+measure 1 query=427 status=ok actual=343827
+measure 1 query=428 status=ok actual=2980690
+measure 1 query=429 status=ok actual=1
+measure 1 query=430 status=ok actual=6997
+measure 1 query=431 status=ok actual=1
+measure 1 query=432 status=ok actual=148521
+measure 1 query=433 status=ok actual=121
+measure 1 query=434 status=ok actual=10807
+measure 1 query=435 status=ok actual=40612
+measure 1 query=436 status=ok actual=13698
+measure 1 query=437 status=ok actual=14188
+measure 1 query=438 status=ok actual=15692
+measure 1 query=439 status=ok actual=1357292
+measure 1 query=440 status=ok actual=40274
+measure 1 query=441 status=ok actual=9132
+measure 1 query=442 status=ok actual=33
+measure 1 query=443 status=server_crash actual=
+Restarting MDB after query=443; failed attempt preserved
+measure 1 query=444 status=ok actual=224
+measure 1 query=445 status=ok actual=148635
+measure 1 query=446 status=ok actual=1
+measure 1 query=447 status=server_crash actual=
+Restarting MDB after query=447; failed attempt preserved
+measure 1 query=448 status=ok actual=190623
+measure 1 query=449 status=ok actual=595733
+measure 1 query=450 status=server_crash actual=
+Restarting MDB after query=450; failed attempt preserved
+measure 1 query=451 status=server_crash actual=
+Restarting MDB after query=451; failed attempt preserved
+measure 1 query=452 status=ok actual=525427
+measure 1 query=453 status=ok actual=471980
+measure 1 query=454 status=ok actual=187488
+measure 1 query=455 status=ok actual=623
+measure 1 query=456 status=ok actual=6603
+measure 1 query=457 status=ok actual=54309
+measure 1 query=458 status=ok actual=2312241
+measure 1 query=459 status=ok actual=907443
+measure 1 query=460 status=ok actual=58404
+measure 1 query=461 status=ok actual=323338
+measure 1 query=462 status=ok actual=114246
+measure 1 query=463 status=ok actual=332244
+measure 1 query=464 status=server_crash actual=
+Restarting MDB after query=464; failed attempt preserved
+measure 1 query=465 status=ok actual=250
+measure 1 query=466 status=ok actual=3172
+measure 1 query=467 status=ok actual=40641
+measure 1 query=468 status=ok actual=75658
+measure 1 query=469 status=ok actual=25297
+measure 1 query=470 status=ok actual=372911
+measure 1 query=471 status=ok actual=19764
+measure 1 query=472 status=server_crash actual=
+Restarting MDB after query=472; failed attempt preserved
+measure 1 query=473 status=ok actual=412629
+measure 1 query=474 status=ok actual=4
+measure 1 query=475 status=ok actual=1389450
+measure 1 query=476 status=ok actual=3849
+measure 1 query=477 status=ok actual=720660
+measure 1 query=478 status=ok actual=7072
+measure 1 query=479 status=ok actual=196991
+measure 1 query=480 status=ok actual=1407164
+measure 1 query=481 status=ok actual=0
+measure 1 query=482 status=ok actual=15674
+measure 1 query=483 status=ok actual=2482606
+measure 1 query=484 status=ok actual=34
+measure 1 query=485 status=ok actual=14950
+measure 1 query=486 status=ok actual=3223122
+measure 1 query=487 status=ok actual=1002697
+measure 1 query=488 status=ok actual=2806245
+measure 1 query=489 status=ok actual=46544
+measure 1 query=490 status=ok actual=298949
+measure 1 query=491 status=server_crash actual=
+Restarting MDB after query=491; failed attempt preserved
+measure 1 query=492 status=ok actual=21673
+measure 1 query=493 status=ok actual=15654
+measure 1 query=494 status=ok actual=0
+measure 1 query=495 status=ok actual=5007
+measure 1 query=496 status=ok actual=10669
+measure 1 query=497 status=ok actual=503
+measure 1 query=498 status=ok actual=0
+measure 1 query=499 status=ok actual=1217
+measure 1 query=500 status=ok actual=217394
+measure 1 query=501 status=ok actual=9804
+measure 1 query=502 status=server_crash actual=
+Restarting MDB after query=502; failed attempt preserved
+measure 1 query=503 status=ok actual=120157
+measure 1 query=504 status=ok actual=67395
+measure 1 query=505 status=ok actual=1
+measure 1 query=506 status=ok actual=4606
+measure 1 query=507 status=ok actual=13685
+measure 1 query=508 status=ok actual=304233
+measure 1 query=509 status=ok actual=44
+measure 1 query=510 status=ok actual=7431
+measure 1 query=511 status=ok actual=0
+measure 1 query=512 status=ok actual=18895
+measure 1 query=513 status=ok actual=619721
+measure 1 query=514 status=server_crash actual=
+Restarting MDB after query=514; failed attempt preserved
+measure 1 query=515 status=server_crash actual=
+Restarting MDB after query=515; failed attempt preserved
+measure 1 query=516 status=ok actual=99335
+measure 1 query=517 status=ok actual=299672
+measure 1 query=518 status=ok actual=28466
+measure 1 query=519 status=ok actual=168371
+measure 1 query=520 status=server_crash actual=
+Restarting MDB after query=520; failed attempt preserved
+measure 1 query=521 status=ok actual=535787
+measure 1 query=522 status=server_crash actual=
+Restarting MDB after query=522; failed attempt preserved
+measure 1 query=523 status=ok actual=412629
+measure 1 query=524 status=ok actual=38542
+measure 1 query=525 status=ok actual=9
+measure 1 query=526 status=ok actual=12049
+measure 1 query=527 status=ok actual=46
+measure 1 query=528 status=ok actual=6312
+measure 1 query=529 status=ok actual=24
+measure 1 query=530 status=ok actual=0
+measure 1 query=531 status=ok actual=3331
+measure 1 query=532 status=ok actual=2043472
+measure 1 query=533 status=ok actual=440
+measure 1 query=534 status=ok actual=419
+measure 1 query=535 status=ok actual=547067
+measure 1 query=536 status=ok actual=58191
+measure 1 query=537 status=server_crash actual=
+Restarting MDB after query=537; failed attempt preserved
+measure 1 query=538 status=ok actual=679117
+measure 1 query=539 status=ok actual=18635
+measure 1 query=540 status=server_crash actual=
+Restarting MDB after query=540; failed attempt preserved
+measure 1 query=541 status=ok actual=856148
+measure 1 query=542 status=ok actual=6630
+measure 1 query=543 status=ok actual=353
+measure 1 query=544 status=ok actual=1980
+measure 1 query=545 status=server_crash actual=
+Restarting MDB after query=545; failed attempt preserved
+measure 1 query=546 status=ok actual=35915
+measure 1 query=547 status=ok actual=439163
+measure 1 query=548 status=ok actual=16711
+measure 1 query=549 status=ok actual=47444
+measure 1 query=550 status=ok actual=402620
+measure 1 query=551 status=ok actual=1978576
+measure 1 query=552 status=ok actual=2500603
+measure 1 query=553 status=ok actual=268452
+measure 1 query=554 status=ok actual=406072
+measure 1 query=555 status=ok actual=40268
+measure 1 query=556 status=ok actual=2651800
+measure 1 query=557 status=server_crash actual=
+Restarting MDB after query=557; failed attempt preserved
+measure 1 query=558 status=ok actual=363518
+measure 1 query=559 status=ok actual=126
+measure 1 query=560 status=ok actual=27850
+measure 1 query=561 status=ok actual=1242624
+measure 1 query=562 status=ok actual=550791
+measure 1 query=563 status=ok actual=70830
+measure 1 query=564 status=ok actual=7318
+measure 1 query=565 status=ok actual=2197996
+measure 1 query=566 status=ok actual=82820
+measure 1 query=567 status=ok actual=223
+measure 1 query=568 status=ok actual=62734
+measure 1 query=569 status=server_crash actual=
+Restarting MDB after query=569; failed attempt preserved
+measure 1 query=570 status=server_crash actual=
+Restarting MDB after query=570; failed attempt preserved
+measure 1 query=571 status=ok actual=490
+measure 1 query=572 status=ok actual=10331
+measure 1 query=573 status=server_crash actual=
+Restarting MDB after query=573; failed attempt preserved
+measure 1 query=574 status=ok actual=75043
+measure 1 query=575 status=server_crash actual=
+Restarting MDB after query=575; failed attempt preserved
+measure 1 query=576 status=ok actual=0
+measure 1 query=577 status=ok actual=4349
+measure 1 query=578 status=ok actual=15293
+measure 1 query=579 status=ok actual=109733
+measure 1 query=580 status=ok actual=586513
+measure 1 query=581 status=ok actual=2334221
+measure 1 query=582 status=server_crash actual=
+Restarting MDB after query=582; failed attempt preserved
+measure 1 query=583 status=ok actual=50518
+measure 1 query=584 status=server_crash actual=
+Restarting MDB after query=584; failed attempt preserved
+measure 1 query=585 status=server_crash actual=
+Restarting MDB after query=585; failed attempt preserved
+measure 1 query=586 status=ok actual=630275
+measure 1 query=587 status=ok actual=26160
+measure 1 query=588 status=ok actual=795778
+measure 1 query=589 status=ok actual=2261878
+measure 1 query=590 status=ok actual=199106
+measure 1 query=591 status=ok actual=527700
+measure 1 query=592 status=ok actual=125051
+measure 1 query=593 status=ok actual=45892
+measure 1 query=594 status=ok actual=104
+measure 1 query=595 status=ok actual=13303
+measure 1 query=596 status=ok actual=15015
+measure 1 query=597 status=ok actual=802694
+measure 1 query=598 status=ok actual=90422
+measure 1 query=599 status=ok actual=1605
+measure 1 query=600 status=ok actual=0
+measure 1 query=601 status=server_crash actual=
+Restarting MDB after query=601; failed attempt preserved
+measure 1 query=602 status=server_crash actual=
+Restarting MDB after query=602; failed attempt preserved
+measure 1 query=603 status=ok actual=95401
+measure 1 query=604 status=ok actual=17215
+measure 1 query=605 status=server_crash actual=
+Restarting MDB after query=605; failed attempt preserved

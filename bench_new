@@ -1,0 +1,408 @@
+#!/usr/bin/env python3
+"""Benchmark unique RPQ endpoint pairs in MillenniumDB; see docs/mdb-benchmark.md."""
+
+import argparse
+import csv
+from dataclasses import dataclass
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import socket
+import statistics
+import subprocess
+import sys
+import time
+
+
+@dataclass(frozen=True)
+class Query:
+    query_id: int
+    line: int
+    source: str
+    expression: str
+    target: str
+
+    @property
+    def kind(self):
+        return ("any" if self.source.startswith("?") else "con") + "-" + (
+            "any" if self.target.startswith("?") else "con")
+
+    def sparql(self, query_mode="distinct", endpoint_semantics="sparql"):
+        if endpoint_semantics == "sparql":
+            # Preserve the input: repeated variable names constrain src == dst.
+            source, target = self.source, self.target
+        elif endpoint_semantics == "independent":
+            # Explicit compatibility with the historical GPU endpoint slots.
+            source = "?src" if self.source.startswith("?") else self.source
+            target = "?dst" if self.target.startswith("?") else self.target
+        else:
+            raise ValueError(f"unknown endpoint semantics: {endpoint_semantics}")
+        if query_mode == "any-walks":
+            # MDB extension: keep the entire RPQ in the automaton executor.
+            # ANY yields one witness per endpoint pair; do not project the
+            # witness or wrap this query in an external DISTINCT.
+            witness = "?__rpq_path"
+            while witness in (source, target):
+                witness += "_"
+            return (
+                "SELECT (COUNT(*) AS ?c) WHERE {\n"
+                f"  {source} ANY WALKS (({self.expression}) AS {witness}) {target} .\n"
+                "}\n"
+            )
+        if query_mode != "distinct":
+            raise ValueError(f"unknown query mode: {query_mode}")
+        variables = list(dict.fromkeys(v for v in (source, target) if v.startswith("?")))
+        projection = " ".join(variables) if variables else "(1 AS ?exists)"
+        return (
+            "SELECT (COUNT(*) AS ?c) WHERE {\n"
+            f"  SELECT DISTINCT {projection} WHERE {{\n"
+            f"    {source} {self.expression} {target} .\n"
+            "  }\n}\n"
+        )
+
+
+def load_queries(path):
+    queries, ids = [], set()
+    endpoint = re.compile(r"(?:\?[A-Za-z_][A-Za-z_0-9]*|<[^<>\s]+>)\Z")
+    for line, text in enumerate(path.read_text().splitlines(), 1):
+        if not text.strip():
+            continue
+        try:
+            number, body = text.split(",", 1)
+            source, rest = body.strip().split(maxsplit=1)
+            expression, target = rest.rsplit(maxsplit=1)
+            number = int(number)
+            if number <= 0 or number in ids:
+                raise ValueError("nonpositive or duplicate query ID")
+            if not endpoint.fullmatch(source) or not endpoint.fullmatch(target):
+                raise ValueError("endpoints must be variables or <IRIs>")
+            if any(c in expression for c in "{};\n"):
+                raise ValueError("expected a property-path expression")
+        except ValueError as error:
+            raise ValueError(f"{path}:{line}: {error}") from error
+        ids.add(number)
+        queries.append(Query(number, line, source, expression, target))
+    if not queries:
+        raise ValueError("empty query set")
+    return queries
+
+
+def parse_count(output):
+    """Parse SPARQL JSON, plain integer, or single-column c/?c text/CSV table.
+
+    Unknown formats fail closed; never use the server's aggregate row count.
+    """
+    output = re.sub(r"\x1b\[[0-9;]*m", "", output).strip()
+    if output.startswith("{"):
+        bindings = json.loads(output)["results"]["bindings"]
+        if len(bindings) != 1:
+            raise ValueError("expected exactly one aggregate binding")
+        value = bindings[0]["c"]["value"]
+    else:
+        lines = [line.strip() for line in output.splitlines() if line.strip()]
+        lines = [line for line in lines if not re.fullmatch(r"[-+=|\s]+", line)]
+        cells = [line.strip("| \t").strip('"') for line in lines]
+        if len(cells) == 2 and cells[0] in ("c", "?c"):
+            value = cells[1]
+        elif len(cells) == 1:
+            value = cells[0]
+        else:
+            raise ValueError("unrecognized COUNT response; inspect stdout artifact")
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]+", value):
+        raise ValueError("COUNT is not a nonnegative integer")
+    return int(value)
+
+
+def parse_timings(log):
+    """Only explicit units; missing phases are None rather than fake zeros."""
+    result = {"optimizer_ms": None, "execution_ms": None}
+    factors = {"s": 1000, "ms": 1, "us": .001, "µs": .001, "μs": .001}
+    for phase, key in (("Optimizer", "optimizer_ms"), ("Execution", "execution_ms")):
+        matches = re.findall(
+            rf"^\s*{phase}(?:\s+(?:time|duration))?\s*:\s*"
+            r"([+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)"
+            r"\s*(ms|us|µs|μs|s)\b",
+            log.replace("\x00", ""), re.MULTILINE | re.IGNORECASE)
+        if len(matches) > 1:
+            raise ValueError(f"multiple {phase} timings in one request")
+        if matches:
+            value, unit = matches[0]
+            duration = float(value) * factors[unit.lower()]
+            if not math.isfinite(duration):
+                raise ValueError(f"non-finite {phase} duration")
+            result[key] = duration
+    return result
+
+
+RUN_FIELDS = ["query_id", "query_line", "kind", "phase", "repeat", "status",
+              "actual", "optimizer_ms", "execution_ms", "query_ms",
+              "client_wall_ms", "exit_code", "error", "artifact_prefix",
+              "server_generation", "first_after_restart"]
+
+
+def run_query(args, query, phase, repeat, server_log):
+    prefix = f"q{query.query_id}-{phase}-{repeat}"
+    query_file = args.results / "queries" / f"query-{query.query_id}.rq"
+    offset = server_log.stat().st_size
+    start = time.perf_counter()
+    row = dict.fromkeys(RUN_FIELDS, "")
+    row.update(query_id=query.query_id, query_line=query.line, kind=query.kind,
+               phase=phase, repeat=repeat, artifact_prefix=prefix, status="error")
+    try:
+        # Keep the original ./query FILE interface, with explicit client path.
+        response = subprocess.run([str(args.client), str(query_file)],
+                                  capture_output=True, timeout=args.timeout + 10)
+        stdout, stderr = response.stdout, response.stderr
+        row["exit_code"] = response.returncode
+    except subprocess.TimeoutExpired as error:
+        stdout, stderr = error.stdout or b"", error.stderr or b""
+        row.update(status="client_timeout", error="client deadline exceeded; stopping server")
+        response = None
+    row["client_wall_ms"] = (time.perf_counter() - start) * 1000
+    (args.results / f"{prefix}.stdout").write_bytes(stdout)
+    (args.results / f"{prefix}.stderr").write_bytes(stderr)
+    with server_log.open("rb") as stream:
+        stream.seek(offset)
+        segment = stream.read().decode("utf-8", errors="replace")
+    (args.results / f"{prefix}.server.log").write_text(segment)
+    if response is None:
+        return row
+    if re.search(r"\b(?:Timeout|QueryInterrupted)\b", segment, re.IGNORECASE):
+        row.update(status="timeout", error="server reported an interrupted query")
+        return row
+    if response.returncode:
+        row["error"] = f"client exited with status {response.returncode}; inspect stderr"
+        return row
+    try:
+        row["actual"] = parse_count(stdout.decode("utf-8"))
+        row.update(parse_timings(segment))
+        if row["execution_ms"] is None:
+            raise ValueError("no server Execution timing with explicit units; inspect server log")
+        if row["optimizer_ms"] is not None:
+            row["query_ms"] = row["optimizer_ms"] + row["execution_ms"]
+        row["status"] = "ok"
+    except (ValueError, KeyError, TypeError, UnicodeError) as error:
+        row["error"] = str(error)
+    return row
+
+
+def write_summary(path, queries, rows, repeats):
+    fields = ["query_id", "query_line", "kind", "status", "successful_runs", "repeat",
+              "actual", "median_execution_ms", "p95_execution_ms", "median_optimizer_ms",
+              "median_query_ms", "median_client_wall_ms", "first_after_restart_runs"]
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for query in queries:
+            measured = [r for r in rows if r["query_id"] == query.query_id and r["phase"] == "measure"]
+            good = [r for r in measured if r["status"] == "ok"]
+            counts = {r["actual"] for r in rows if r["query_id"] == query.query_id and r["status"] == "ok"}
+            status = "ok" if len(good) == repeats else "incomplete"
+            if status == "ok" and any(r["query_id"] == query.query_id and r["phase"] == "warmup"
+                                      and r["status"] != "ok" for r in rows):
+                status = "warmup_error"
+            if len(counts) > 1:
+                status = "count_mismatch"
+            result = dict(query_id=query.query_id, query_line=query.line, kind=query.kind,
+                          status=status, successful_runs=len(good), repeat=repeats,
+                          first_after_restart_runs=sum(bool(r.get("first_after_restart")) for r in good))
+            if status == "ok":
+                result["actual"] = good[0]["actual"]
+                times = sorted(r["execution_ms"] for r in good)
+                result["p95_execution_ms"] = times[math.ceil(.95 * len(times)) - 1]
+                for key in ("execution_ms", "optimizer_ms", "query_ms", "client_wall_ms"):
+                    values = [r[key] for r in good]
+                    if all(isinstance(v, (int, float)) for v in values):
+                        result["median_" + key] = statistics.median(values)
+            writer.writerow(result)
+
+
+def wait_server(process, timeout):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            raise RuntimeError("mdb-server exited during startup; inspect mdb_paths.log")
+        try:
+            with socket.create_connection(("127.0.0.1", 1234), timeout=.2):
+                return
+        except OSError:
+            time.sleep(.1)
+    raise RuntimeError("server startup timeout; inspect mdb_paths.log")
+
+
+def stop_server(process):
+    if process is None:
+        return
+    if process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+    else:
+        process.wait()
+
+
+def server_failed(process, artifact):
+    # Assertion output can reach the log before abort()/core dumping finishes.
+    log = artifact.read_text()
+    return process.poll() is not None or bool(re.search(
+        r"Assertion .* failed|Assertion failed|terminate called|Segmentation fault",
+        log, re.IGNORECASE))
+
+
+def server_command(args):
+    interface = args.server_cli
+    if interface == "auto":
+        # Prefer the real unified entry point over a possible mdb-server symlink.
+        interface = "unified" if (args.bin / "mdb").is_file() else "legacy"
+    if interface == "unified":
+        command = [str(args.bin / "mdb"), "server", str(args.database),
+                   "--timeout", str(args.timeout), "--port", "1234",
+                   "--strings-static", "10GB", "--strings-dynamic", "10GB",
+                   "--browser", "false", "--log-timestamp", "false",
+                   "--log-category", "false"]
+        # No --path-mode or --tensor-buffer in this interface. Do not invent
+        # equivalent buffer settings: record the defaults in the manifest.
+    else:
+        command = [str(args.bin / "mdb-server"), str(args.database), "--timeout", str(args.timeout),
+                   "--tensor-buffer", "4GB", "--strings-static", "10GB", "--strings-dynamic", "10GB",
+                   "--no-browser", "--path-mode", "BFS"]
+    return interface, command
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bin", type=Path, help="directory containing mdb or mdb-server")
+    parser.add_argument("--server-cli", choices=("auto", "legacy", "unified"), default="auto",
+                        help="auto prefers 'mdb server'; legacy uses mdb-server")
+    parser.add_argument("database", type=Path)
+    parser.add_argument("queries", type=Path, help="RPQBench ID,source expression target file")
+    parser.add_argument("--query-mode", choices=("distinct", "any-walks"), default="distinct",
+                        help="distinct: standard SPARQL subselect; any-walks: MDB automaton extension without DISTINCT")
+    parser.add_argument("--endpoint-semantics", choices=("sparql", "independent"), default="sparql",
+                        help="sparql preserves input variable names (default); independent renames endpoint slots for historical GPU comparisons")
+    parser.add_argument("--client", type=Path, default=Path("./query"), help="client accepting one query-file argument")
+    parser.add_argument("--count", type=int, default=3, help="measured full-workload passes")
+    parser.add_argument("--warmup", type=int, default=1, help="unmeasured full-workload passes")
+    parser.add_argument("--heatup", action=argparse.BooleanOptionalAction, default=None,
+                        help="compatibility: --no-heatup sets warmup=0")
+    parser.add_argument("--timeout", type=int, default=600, help="server per-query timeout in seconds")
+    parser.add_argument("--startup-timeout", type=int, default=60)
+    parser.add_argument("--restart-on-crash", action=argparse.BooleanOptionalAction, default=True,
+                        help="restart a crashed server and continue with the next query (default); also restart after client deadlines")
+    parser.add_argument("--results", type=Path, default=Path("wiki-results-endpoints"))
+    parser.add_argument("--query", type=int, help="select original query ID, not file line")
+    parser.add_argument("--prepare-only", action="store_true", help="write SPARQL and manifest without starting MDB")
+    args = parser.parse_args(argv)
+    if args.count < 1 or args.warmup < 0 or args.timeout < 1 or args.startup_timeout < 1:
+        parser.error("count/timeouts must be positive and warmup nonnegative")
+    if args.heatup is not None:
+        args.warmup = 1 if args.heatup else 0
+    args.queries, args.results = args.queries.resolve(), args.results.resolve()
+    args.bin, args.database, args.client = args.bin.resolve(), args.database.resolve(), args.client.resolve()
+    interface, command = server_command(args)
+    queries = load_queries(args.queries)
+    if args.query is not None:
+        queries = [q for q in queries if q.query_id == args.query]
+        if not queries:
+            parser.error("query ID not found")
+    if args.results.exists() and any(args.results.iterdir()):
+        parser.error("results directory must be new or empty; existing artifacts will not be overwritten")
+    if not args.prepare_only:
+        for path in (Path(command[0]), args.client):
+            if not path.is_file():
+                parser.error(f"file not found: {path}")
+        if not args.database.is_dir():
+            parser.error(f"database directory not found: {args.database}")
+    (args.results / "queries").mkdir(parents=True, exist_ok=True)
+    for query in queries:
+        (args.results / "queries" / f"query-{query.query_id}.rq").write_text(
+            query.sparql(args.query_mode, args.endpoint_semantics))
+    semantics = ("unique SPARQL endpoint bindings; repeated endpoint variables constrain source=target; no path output"
+                 if args.endpoint_semantics == "sparql" else "unique independent endpoint pairs; no path output")
+    manifest = dict(semantics=semantics, endpoint_semantics=args.endpoint_semantics,
+                    same_variable_query_ids=[q.query_id for q in queries
+                                             if q.source.startswith("?") and q.source == q.target],
+                    database_identity="assumed by user; not verified", database=str(args.database),
+                    query_file=str(args.queries), query_sha256=hashlib.sha256(args.queries.read_bytes()).hexdigest(),
+                    harness_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                    server_command=command, server_cli=interface,
+                    query_mode=args.query_mode,
+                    path_witness=("ANY WALKS binds an internal witness variable, not returned; may add overhead"
+                                  if args.query_mode == "any-walks" else "no explicit path witness"),
+                    server_defaults=("private/versioned/tensor buffers and path strategy use this build's defaults"
+                                     if interface == "unified" else "legacy: explicit tensor-buffer and BFS"),
+                    client=str(args.client), warmup=args.warmup, repeat=args.count,
+                    port=1234, query_ids=[q.query_id for q in queries],
+                    timing="server Execution and Optimizer separately; client wall includes process/transport",
+                    restart_on_crash=args.restart_on_crash,
+                    recovery="failed attempts are not retried; later passes still attempt every query; restart startup excluded from query timing; first post-restart request marked, without extra warmup",
+                    prepared_only=args.prepare_only)
+    (args.results / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    if args.prepare_only:
+        print(f"Prepared {len(queries)} queries in {args.results / 'queries'}")
+        return 0
+    with socket.socket() as probe:
+        if probe.connect_ex(("127.0.0.1", 1234)) == 0:
+            raise RuntimeError("port 1234 already in use; refusing to connect to another server")
+    rows, process = [], None
+    generation, first_after_restart = 0, False
+    try:
+        with (args.results / "mdb_paths.log").open("wb", buffering=0) as server_log:
+            process = subprocess.Popen(command, stdout=server_log, stderr=server_log)
+            wait_server(process, args.startup_timeout)
+            with (args.results / "runs.csv").open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=RUN_FIELDS)
+                writer.writeheader()
+                for phase, repeats in (("warmup", args.warmup), ("measure", args.count)):
+                    for repeat in range(1, repeats + 1):
+                        for query in queries:
+                            if process.poll() is not None:
+                                if not args.restart_on_crash:
+                                    raise RuntimeError("mdb-server exited unexpectedly")
+                                stop_server(process)
+                                process = subprocess.Popen(command, stdout=server_log, stderr=server_log)
+                                wait_server(process, args.startup_timeout)
+                                generation += 1
+                                first_after_restart = True
+                            row = run_query(args, query, phase, repeat, args.results / "mdb_paths.log")
+                            row.update(server_generation=generation, first_after_restart=int(first_after_restart))
+                            first_after_restart = False
+                            crashed = server_failed(process, args.results / f"{row['artifact_prefix']}.server.log")
+                            if crashed:
+                                row.update(status="server_crash", error=f"server crashed (exit={process.poll()}); inspect server log")
+                                for key in ("actual", "optimizer_ms", "execution_ms", "query_ms"):
+                                    row[key] = ""
+                            rows.append(row)
+                            writer.writerow(row)
+                            stream.flush()
+                            print(f"{phase} {repeat} query={query.query_id} status={row['status']} actual={row['actual']}", flush=True)
+                            if crashed or row["status"] == "client_timeout":
+                                if not args.restart_on_crash:
+                                    raise RuntimeError("server crash/client timeout: stopping run")
+                                # Reap the old process before opening another database session.
+                                stop_server(process)
+                                print(f"Restarting MDB after query={query.query_id}; failed attempt preserved", flush=True)
+                                process = subprocess.Popen(command, stdout=server_log, stderr=server_log)
+                                wait_server(process, args.startup_timeout)
+                                generation += 1
+                                first_after_restart = True
+    finally:
+        stop_server(process)
+        write_summary(args.results / "results.csv", queries, rows, args.count)
+    mismatch = any(len({r["actual"] for r in rows if r["query_id"] == q.query_id and r["status"] == "ok"}) > 1 for q in queries)
+    expected = len(queries) * (args.warmup + args.count)
+    return int(len(rows) != expected or any(r["status"] != "ok" for r in rows) or mismatch)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, RuntimeError) as error:
+        print(f"bench: {error}", file=sys.stderr)
+        sys.exit(1)
+

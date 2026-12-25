@@ -1,0 +1,45 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 ?x2 WHERE {
+    ?x1 (<P101>|<P425>) ?x2 .
+  }
+}
+
+Cancellation: 22 978d22ab-fbb9-43cf-8882-e7bd993e7bf2
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1, ?x2)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, ?x2, (:P101|:P425))
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1, ?x2)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, ?x2, (:P101|:P425))
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, ?x2, fixed_vars: ?x1, ?x2)
+      DistinctHash()
+        Paths::UnfixedComposite()
+          Paths::Any::BFSEnum<false>()
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 221805, reset: 0, results: 221804]
+    SubSelect(proj_vars: ?x1, ?x2, fixed_vars: ?x1, ?x2)
+      [begin: 1, next: 221805, reset: 0, results: 221804, processed: 221804]
+      DistinctHash()
+        [begin: 1, next: 221805, reset: 0, results: 221804, idx_searches: 2]
+        Paths::UnfixedComposite()
+          [begin: 1, next: 392972, reset: 171167, results: 221804, idx_searches: 342336]
+          Paths::Any::BFSEnum<false>()
+
+Results            : 1
+Parser duration    : 0.316794 ms
+Optimizer duration : 0.28246 ms
+Execution duration : 1676.86 ms

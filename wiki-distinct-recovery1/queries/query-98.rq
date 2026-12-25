@@ -1,0 +1,5 @@
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT (1 AS ?exists) WHERE {
+    <Q64> (<P31>/(<P279>)*) <Q811430> .
+  }
+}

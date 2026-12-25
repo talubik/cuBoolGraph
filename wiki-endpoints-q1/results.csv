@@ -1,0 +1,2 @@
+query_id,query_line,kind,status,successful_runs,repeat,actual,median_execution_ms,p95_execution_ms,median_optimizer_ms,median_query_ms,median_client_wall_ms
+1,1,con-any,incomplete,0,3,,,,,,

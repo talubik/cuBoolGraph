@@ -79,7 +79,10 @@ fixed point with `VxM`, vector union, and an inverted vector mask. The default
 By default, `median_ms` measures the compute phase and excludes final answer
 counting. Use `--download-output yes` to include final-state projection,
 answer counting and GPU-to-CPU transfer, although the extracted pairs are
-currently discarded. Graph labels are loaded separately for each query and
+discarded unless `--time-scope stages --output-pairs DIR` is used. That mode
+exports zero-based source/target IDs to `DIR/query-N.tsv` in one extra untimed
+run; existing output files are not overwritten. See
+[staged benchmark details](docs/benchmark-stages.md). Graph labels are loaded separately for each query and
 remain outside `median_ms`. A `query_graph` stderr row reports its label count,
 the retained forward/transposed orientations, and their load times. This keeps
 the peak graph footprint bounded by one query; repeated labels are not cached
@@ -132,6 +135,19 @@ accepting states, `Nvals`, synchronization and answer cleanup. `setup_ms` is a
 diagnostic subset of `median_ms` in this mode. Graph loading and transfer
 remain outside the timer. The default `--time-scope compute` preserves older
 compute-only measurements.
+
+For separate RAM/backend/answer timings, use
+`--time-scope stages --download-output yes` with any supported engine.
+It parses the graph once into host COO arrays, rebuilds backend graph
+structures on every repetition, and separately times graph build/upload,
+transposition, planning, complete RPQ answer construction, host allocation,
+answer extraction, pair restoration and cleanup. Disk I/O and parsing are
+excluded from the independently measured `total_memory_ms`. The legacy CSV
+columns keep their positions; staged columns are appended only in this mode.
+Raw per-repetition phase timings are written as `stage_run` lines to stderr.
+cuBool build/extraction API timings are **not pure PCIe copy timings**.
+See [the staged benchmark guide](docs/benchmark-stages.md) for commands,
+column definitions, memory requirements and CPU comparison caveats.
 
 ```bash
 ./build/benchmark/rpq_bench \

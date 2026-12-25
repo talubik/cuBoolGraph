@@ -1,0 +1,84 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    <Q2> ((((((<P31>/(<P279>)?)/(<P279>)?)/(<P279>)?)/(<P279>)?)/(<P279>)?)/(<P279>)?) ?x1 .
+  }
+}
+
+Cancellation: 20 e136f01d-a297-46d7-8ed4-79e095f74f29
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, <Q2>, ?x1, ((((((:P31/(:P279)?)/(:P279)?)/(:P279)?)/(:P279)?)/(:P279)?)/(:P279)?))
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpTriple(<Q2> <P31> ?.11)
+      OpPath(DEFAULT, .2, ?.1, ?x1, (:P279)?)
+      OpPath(DEFAULT, .4, ?.3, ?.1, (:P279)?)
+      OpPath(DEFAULT, .6, ?.5, ?.3, (:P279)?)
+      OpPath(DEFAULT, .8, ?.7, ?.5, (:P279)?)
+      OpPath(DEFAULT, .10, ?.9, ?.7, (:P279)?)
+      OpPath(DEFAULT, .12, ?.11, ?.9, (:P279)?)
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1, ?.3, ?.5, ?.7, ?.9, ?.11)
+      DistinctHash()
+        IndexNestedLoopJoin()
+          IndexNestedLoopJoin()
+            IndexNestedLoopJoin()
+              IndexNestedLoopJoin()
+                IndexNestedLoopJoin()
+                  IndexNestedLoopJoin()
+                    IndexScan(ranges: <Q2> <P31> ?.11)
+                    Paths::Any::BFSEnum<true>()
+                  Paths::Any::BFSEnum<true>()
+                Paths::Any::BFSEnum<true>()
+              Paths::Any::BFSEnum<true>()
+            Paths::Any::BFSEnum<true>()
+          Paths::Any::BFSEnum<true>()
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 21, reset: 0, results: 20]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1, ?.1, ?.3, ?.5, ?.7, ?.9, ?.11)
+      [begin: 1, next: 21, reset: 0, results: 20, processed: 769]
+      DistinctHash()
+        [begin: 1, next: 770, reset: 0, results: 769]
+        IndexNestedLoopJoin()
+          [begin: 1, next: 293, reset: 0, results: 292]
+          IndexNestedLoopJoin()
+            [begin: 1, next: 110, reset: 0, results: 109]
+            IndexNestedLoopJoin()
+              [begin: 1, next: 41, reset: 0, results: 40]
+              IndexNestedLoopJoin()
+                [begin: 1, next: 16, reset: 0, results: 15]
+                IndexNestedLoopJoin()
+                  [begin: 1, next: 7, reset: 0, results: 6]
+                  IndexNestedLoopJoin()
+                    [begin: 1, next: 3, reset: 0, results: 2, bpt_searches: 1]
+                    IndexScan(ranges: <Q2> <P31> ?.11)
+                    [begin: 1, next: 8, reset: 1, results: 6, idx_searches: 2]
+                    Paths::Any::BFSEnum<true>()
+                  [begin: 1, next: 21, reset: 5, results: 15, idx_searches: 6]
+                  Paths::Any::BFSEnum<true>()
+                [begin: 1, next: 55, reset: 14, results: 40, idx_searches: 15]
+                Paths::Any::BFSEnum<true>()
+              [begin: 1, next: 149, reset: 39, results: 109, idx_searches: 40]
+              Paths::Any::BFSEnum<true>()
+            [begin: 1, next: 401, reset: 108, results: 292, idx_searches: 109]
+            Paths::Any::BFSEnum<true>()
+          [begin: 1, next: 1061, reset: 291, results: 769, idx_searches: 292]
+          Paths::Any::BFSEnum<true>()
+
+Results            : 1
+Parser duration    : 0.249528 ms
+Optimizer duration : 0.555252 ms
+Execution duration : 2.64628 ms

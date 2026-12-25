@@ -1,0 +1,5 @@
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?src ?dst WHERE {
+    ?src (((((<P279>/<P279>)/<P279>)/<P279>)/<P279>)/<P279>) ?dst .
+  }
+}

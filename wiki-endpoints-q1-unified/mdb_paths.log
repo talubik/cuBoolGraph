@@ -1,0 +1,4 @@
+[0;33mWARNING: Could not open database config: /mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Databases/MillenniumDB/Databases/wikidata/db.config
+[0mInitializing RDF Model...
+[0;31mUnsupported MillenniumDB Version, must create the database again.
+[0m

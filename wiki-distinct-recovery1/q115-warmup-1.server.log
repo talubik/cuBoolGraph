@@ -1,0 +1,42 @@
+New client connected
+Dispatching HTTPSession
+
+Query received:
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    ?x1 (((((((((((<P19>|<P159>)|<P740>)|<P551>)|<P27>)|<P1416>)|<P276>)|<P131>)|<P115>)|<P1532>)|(<P17>/(<P131>)*)))* <Q858> .
+  }
+}
+
+Cancellation: 1 443eaf0f-8c25-4356-8d30-7fbb0e33d908
+Initial logical plan:
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, <Q858>, (((((((((((:P19|:P159)|:P740)|:P551)|:P27)|:P1416)|:P276)|:P131)|:P115)|:P1532)|(:P17/(:P131)*)))*)
+
+OpSelect(?c=COUNT(*))
+  OpSubSelect(DISTINCT, ?x1)
+    OpBasicGraphPattern()
+      OpPath(DEFAULT, .0, ?x1, <Q858>, (((((((((((:P19|:P159)|:P740)|:P551)|:P27)|:P1416)|:P276)|:P131)|:P115)|:P1532)|(:P17/(:P131)*)))*)
+
+CSVSelectExecutor(?c)
+  Aggregation(aggregations: ?c=COUNT(*))
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1)
+      DistinctHash()
+        Paths::Any::BFSEnum<false>()
+
+CSVSelectExecutor(?c)
+  [begin: 1, next: 2, reset: 0, results: 1]
+  Aggregation(aggregations: ?c=COUNT(*))
+    [begin: 1, next: 23051, reset: 0, results: 23050]
+    SubSelect(proj_vars: ?x1, fixed_vars: ?x1)
+      [begin: 1, next: 23051, reset: 0, results: 23050, processed: 23050]
+      DistinctHash()
+        [begin: 1, next: 23051, reset: 0, results: 23050, idx_searches: 253550]
+        Paths::Any::BFSEnum<false>()
+
+Results            : 1
+Parser duration    : 0.266741 ms
+Optimizer duration : 3.41963 ms
+Execution duration : 729.718 ms

@@ -1,0 +1,2 @@
+query_id,query_line,kind,phase,repeat,status,actual,optimizer_ms,execution_ms,query_ms,client_wall_ms,exit_code,error,artifact_prefix
+117,112,any-any,warmup,1,error,,,,,124063.5387399816,52,client exited with status 52; inspect stderr,q117-warmup-1

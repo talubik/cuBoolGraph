@@ -1,0 +1,32 @@
+{
+  "semantics": "unique independent endpoint pairs; no path output",
+  "database_identity": "assumed by user; not verified",
+  "database": "/mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Databases/MillenniumDB/Databases/wikidata",
+  "query_file": "/mnt/jblab2-disk/Georgiy/la-rpq/Databases/MillenniumDB/wikidata-sparql-queries-mdb-safe-all_new.txt",
+  "query_sha256": "c572be950ec134a1c14b797071cf12d2fe53fb3ec8ac6a00c93b35d3aef947be",
+  "harness_sha256": "c60621fdd91ab314a1fcea885587174cf97ee8f1843ded81bf23c968e6e4aa6a",
+  "server_command": [
+    "/mnt/jblab2-disk/Georgiy/la-rpq/Databases/MillenniumDB/MilleniumDB/build/bin/mdb-server",
+    "/mnt/jblab2-disk/Georgiy/la-rpq/Experiments/Databases/MillenniumDB/Databases/wikidata",
+    "--timeout",
+    "600",
+    "--tensor-buffer",
+    "4GB",
+    "--strings-static",
+    "10GB",
+    "--strings-dynamic",
+    "10GB",
+    "--no-browser",
+    "--path-mode",
+    "BFS"
+  ],
+  "client": "/mnt/jblab2-disk/Georgiy/la-rpq/Databases/MillenniumDB/query",
+  "warmup": 1,
+  "repeat": 3,
+  "port": 1234,
+  "query_ids": [
+    1
+  ],
+  "timing": "server Execution and Optimizer separately; client wall includes process/transport",
+  "prepared_only": false
+}

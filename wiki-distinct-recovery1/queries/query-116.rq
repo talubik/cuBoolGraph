@@ -1,0 +1,5 @@
+SELECT (COUNT(*) AS ?c) WHERE {
+  SELECT DISTINCT ?x1 WHERE {
+    ?x1 ((((((((<P171>|<P273>)|<P75>)|<P77>)|<P70>)|<P71>)|<P74>)|<P89>))* <Q729> .
+  }
+}
